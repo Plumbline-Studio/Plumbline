@@ -1,0 +1,14 @@
+# Security headers for the static pages (Workers static assets read this file).
+# They do not apply to responses made by src/worker.js (/o/, /book/, /u/).
+# The content policy is report-only: the browser only notes what it would block.
+# Outside hosts the pages load: Google Fonts, Calendly, Cloudflare Web Analytics,
+# and the Orchestrator form on the home page.
+# frame-ancestors is left out of the report-only policy (browsers ignore it there);
+# X-Frame-Options does that job.
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://assets.calendly.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://assets.calendly.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; frame-src https://calendly.com; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'self' https://calendly.com https://orchestrator.plumblinestudio.dev; object-src 'none'

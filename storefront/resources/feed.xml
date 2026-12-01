@@ -4,8 +4,14 @@
   <title>Plumbline Studio resources</title>
   <link>https://plumblinestudio.dev/resources/</link>
   <atom:link href="https://plumblinestudio.dev/resources/feed.xml" rel="self" type="application/rss+xml"/>
-  <description>How we build software you can trust, with examples you can run.</description>
+  <description>Short, plain articles on how we build software you can trust, and on the tools our partners use.</description>
   <language>en-us</language>
-
+  <item>
+    <title>Keep your meeting tool. Fix what it can't do.</title>
+    <link>https://plumblinestudio.dev/resources/keep-your-meeting-tool/</link>
+    <guid isPermaLink="true">https://plumblinestudio.dev/resources/keep-your-meeting-tool/</guid>
+    <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+    <description>The software teams use for the weekly meeting and the 90-day plan, and when a small build is worth it.</description>
+  </item>
 </channel>
 </rss>

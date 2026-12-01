@@ -1,9 +1,16 @@
 # Resources: the contract
 
-`/resources/` holds short articles on how Plumbline builds software you can trust. Each article
-tells one real change to how we build: what went wrong, what we changed, and what the numbers
-said after. Each one links to a small example anyone can run, in the public repo
-[Plumbline-Studio/clean-code-examples](https://github.com/Plumbline-Studio/clean-code-examples).
+`/resources/` holds short, plain articles of two kinds:
+
+- **How we build.** Each tells one real change to how Plumbline builds software you can trust:
+  what went wrong, what we changed, and what the numbers said after. Each links to a small example
+  anyone can run, in the public repo
+  [Plumbline-Studio/clean-code-examples](https://github.com/Plumbline-Studio/clean-code-examples).
+- **Plain guides** for partners and clients, like the software EOS teams use and where a build fits
+  beside it. These have no code, so they leave out `code` and `run`, and the page shows no
+  "Try it yourself" box. Prices in a guide are checked that day on each company's own site, and
+  the article says the date.
+
 Kyle picked the Resources page as their home on 2026-11-24.
 
 ## Writing one
@@ -30,9 +37,10 @@ og: /og/resources/every-fix-becomes-a-check.png
 - `visibility`: `public` (listed, in the feed and sitemap) or `unlisted` (a page with
   `noindex`, reachable by its link, for a preview). There is no hidden state: an unfinished
   article waits in Drive (18 Plumbline / 12 Clean Code / 03 Articles).
-- `code`: must point into the public examples repo. Nothing from a private repo, no client data.
-- `run`: the command shown in the "Try it yourself" box.
-- An article ships only after the change it describes is finished and measured. No made-up
+- `code`: optional. When set, it must point into the public examples repo. Nothing from a private
+  repo, no client data. Leave it out for a plain guide.
+- `run`: optional; the command shown in the "Try it yourself" box (only with `code`).
+- A how-we-build article ships only after the change it describes is finished and measured. No made-up
   numbers. While there are none, the list shows a "coming soon" note with the next topics.
 
 Body: `##` and `###` headings, paragraphs, `- ` and `1. ` lists, images on their own line

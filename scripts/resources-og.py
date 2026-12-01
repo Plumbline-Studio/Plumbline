@@ -109,7 +109,13 @@ def card(path: Path, eyebrow: str, title: str, sub: str, f: dict[str, Path]) -> 
         y += int(size * 1.18)
     sf = ImageFont.truetype(str(f["body"]), 27)
     y += 14
-    for ln in wrap(d, sub, sf, 700)[:2]:
+    sub_lines = wrap(d, sub, sf, 700)
+    if len(sub_lines) > 2:  # end on a whole word with an ellipsis, never mid-sentence with no mark
+        last = sub_lines[1].split()
+        while last and d.textlength(" ".join(last) + "…", font=sf) > 700:
+            last.pop()
+        sub_lines = [sub_lines[0], " ".join(last).rstrip(",;:") + "…"]
+    for ln in sub_lines:
         d.text((125, y), ln, font=sf, fill=MUTED)
         y += 38
     d.text((80, 552), "plumblinestudio.dev/resources", font=ImageFont.truetype(str(f["mono"]), 20), fill=MUTED)
@@ -121,11 +127,11 @@ def card(path: Path, eyebrow: str, title: str, sub: str, f: dict[str, Path]) -> 
 def main() -> None:
     f = fonts()
     card(SITE / "og" / "resources.png", "Resources", "How we build it true",
-         "Short articles, each with an example you can run.", f)
+         "Short, plain articles on how we build, and the tools teams use.", f)
     for md in sorted((SITE / "content" / "resources").glob("*.md")):
         fm = front_matter(md.read_text())
         card(SITE / "og" / "resources" / f"{md.stem}.png", "Resources", fm.get("title", md.stem),
-             fm.get("summary", "")[:110], f)
+             fm.get("summary", ""), f)
 
 
 if __name__ == "__main__":
