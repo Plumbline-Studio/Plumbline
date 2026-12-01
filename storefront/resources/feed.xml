@@ -7,11 +7,32 @@
   <description>Short, plain articles on how we build software you can trust, and on the tools our partners use.</description>
   <language>en-us</language>
   <item>
+    <title>I built it so they wouldn't need me.</title>
+    <link>https://plumblinestudio.dev/resources/built-so-they-wouldnt-need-me/</link>
+    <guid isPermaLink="true">https://plumblinestudio.dev/resources/built-so-they-wouldnt-need-me/</guid>
+    <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+    <description>A good system leaves a business more able to run itself, not more tied to the person who built it. Here is how that looked at Renaissance.</description>
+  </item>
+  <item>
     <title>Keep your meeting tool. Fix what it can't do.</title>
     <link>https://plumblinestudio.dev/resources/keep-your-meeting-tool/</link>
     <guid isPermaLink="true">https://plumblinestudio.dev/resources/keep-your-meeting-tool/</guid>
     <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
     <description>The software teams use for the weekly meeting and the 90-day plan, and when a small build is worth it.</description>
+  </item>
+  <item>
+    <title>One brand file. Everything I make reads it.</title>
+    <link>https://plumblinestudio.dev/resources/one-brand-file/</link>
+    <guid isPermaLink="true">https://plumblinestudio.dev/resources/one-brand-file/</guid>
+    <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+    <description>How my reports and website all look the same without a designer, and why it is the same idea as a process everyone follows.</description>
+  </item>
+  <item>
+    <title>How I run my one-person shop on a pocket recorder and AI</title>
+    <link>https://plumblinestudio.dev/resources/pocket-recorder-and-ai/</link>
+    <guid isPermaLink="true">https://plumblinestudio.dev/resources/pocket-recorder-and-ai/</guid>
+    <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+    <description>I meet a lot of people. Here is how nothing they say gets lost, and what the same setup could do for a team that runs on EOS®.</description>
   </item>
 </channel>
 </rss>
