@@ -149,6 +149,7 @@
   .note{background:var(--surface); border:1px dashed var(--line); border-radius:var(--r-md); padding:var(--s5) var(--s6); font-size:.98rem;}
   .note p{margin:0 0 var(--s3);} .note p:last-child{margin:0;}
   .note a{overflow-wrap:anywhere;}
+  .points.two-up{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));}
   .faq h3{font:500 1.2rem/1.3 var(--f-display); margin:var(--s5) 0 var(--s2);}
   .faq p{color:var(--muted); margin:0;}
   .sent{background:var(--paper); color:var(--paper-ink); border-radius:var(--r-md); padding:var(--s6); margin-top:var(--s8);}
@@ -177,7 +178,7 @@
   <section id="signs">
     <p class="kicker">Four signs</p>
     <h2>Send someone when you hear one of these</h2>
-    <div class="points">
+    <div class="points two-up">
       <div class="point"><b>The weekly numbers are typed in by hand, and no one trusts them.</b></div>
       <div class="point"><b>A 90-day priority is stuck because a tool doesn't exist yet.</b></div>
       <div class="point"><b>The same problem comes back to the issues list quarter after quarter, and the fix is a tool.</b></div>
