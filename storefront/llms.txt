@@ -53,6 +53,13 @@ An Integrator who was sent by their Implementer starts here: https://orchestrato
 Partner terms: https://plumblinestudio.dev/partners/
 Guide: Keep your meeting tool. Fix what it can't do. https://plumblinestudio.dev/resources/keep-your-meeting-tool/
 
+Short answers:
+- When should an EOS Implementer bring in a builder? The four signs, what the Implementer keeps,
+  and the intro note: https://plumblinestudio.dev/answers/when-to-bring-in-a-builder/
+- How to stop filling in the EOS Scorecard by hand: pull each weekly number from where it
+  already lives, have each owner check it, and test it for three Mondays in a row:
+  https://plumblinestudio.dev/answers/stop-filling-the-scorecard-by-hand/
+
 ## The Orchestrator (start here, free)
 
 The Plumbline Orchestrator is a free tool at https://orchestrator.plumblinestudio.dev/ .
