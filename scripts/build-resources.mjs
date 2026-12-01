@@ -7,7 +7,7 @@
 //   node scripts/build-resources.mjs --check  fail if a committed page is out of date
 //
 // Writes: /resources/ (the list, or a friendly "coming soon" while there are no articles),
-// /resources/<slug>/ (one article each, with share links and a "run the example" box),
+// /resources/<slug>/ (one article each, with share links, and a "run the example" box when it has code),
 // /resources/feed.xml (RSS), and the resources blocks in sitemap.xml and llms.txt.
 // Share links are plain links to each network's own share page. No tracking script, no cookie.
 
@@ -267,13 +267,13 @@ ${COMING.map(([t, s]) => `      <li><b>${esc(t)}</b><span>${esc(s)}</span></li>`
     </ol>
     <p class="muted-note">Want to know when the first one is out? <a href="/resources/feed.xml">Follow the RSS feed</a>, or watch the <a href="${EXAMPLES}">examples on GitHub</a>.</p>
   </section>`;
-  return `${head({ title: 'Resources — Plumbline Studio', description: 'How we build software you can trust: short articles, each with a small example you can run and a link to the code.', canonical: `${ORIGIN}/resources/`, type: 'website', jsonld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: 'Resources', url: `${ORIGIN}/resources/`, publisher: ORG }, crumbs([['Home', ORIGIN + '/'], ['Resources', `${ORIGIN}/resources/`]])] } })}
+  return `${head({ title: 'Resources — Plumbline Studio', description: 'Short, plain articles on how we build software you can trust, and on the tools our partners use. Some come with a small example you can run.', canonical: `${ORIGIN}/resources/`, type: 'website', jsonld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: 'Resources', url: `${ORIGIN}/resources/`, publisher: ORG }, crumbs([['Home', ORIGIN + '/'], ['Resources', `${ORIGIN}/resources/`]])] } })}
 <main class="wide index">
   <div class="plumb" aria-hidden="true"><div class="line"></div><div class="bob"></div></div>
   <header class="index-head">
     <p class="eyebrow">Resources</p>
     <h1>How we build it true</h1>
-    <p class="lede">Short articles on making software you can trust. Each one comes with a small example you can run yourself, and a link to the code.</p>
+    <p class="lede">Short, plain articles on how we build software you can trust, and on the tools our partners use. When an article has code, it comes with a small example you can run yourself.</p>
   </header>
 ${list.length ? `  <div class="grid">\n${cards}\n  </div>` : empty}
 ${CTA}
@@ -298,7 +298,7 @@ function feed(list) {
   <title>Plumbline Studio resources</title>
   <link>${ORIGIN}/resources/</link>
   <atom:link href="${ORIGIN}/resources/feed.xml" rel="self" type="application/rss+xml"/>
-  <description>How we build software you can trust, with examples you can run.</description>
+  <description>Short, plain articles on how we build software you can trust, and on the tools our partners use.</description>
   <language>en-us</language>
 ${items}
 </channel>
@@ -335,8 +335,8 @@ outputs.set(sitemapFile, replaceBlock(fs.readFileSync(sitemapFile, 'utf8'), 'res
 
 const llmsFile = path.join(SITE, 'llms.txt');
 outputs.set(llmsFile, replaceBlock(fs.readFileSync(llmsFile, 'utf8'), 'resources',
-  ['## Resources', '', `How we build, with runnable examples: ${ORIGIN}/resources/ (RSS: ${ORIGIN}/resources/feed.xml). Example code: ${EXAMPLES}`]
-    .concat(pub.length ? pub.map((a) => `- ${a.title}: ${a.summary} ${ORIGIN}/resources/${a.slug}/ — Markdown: ${ORIGIN}/content/resources/${a.slug}.md`) : ['- No articles yet. The first is on the way.']).join('\n'), llmsFile));
+  ['## Resources', '', `Short, plain articles on how we build and on the tools our partners use; articles with code link a runnable example: ${ORIGIN}/resources/ (RSS: ${ORIGIN}/resources/feed.xml). Example code: ${EXAMPLES}`]
+    .concat(pub.length ? pub.map((a) => `- ${a.title}${/[.!?]$/.test(a.title) ? '' : ':'} ${a.summary} ${ORIGIN}/resources/${a.slug}/ — Markdown: ${ORIGIN}/content/resources/${a.slug}.md`) : ['- No articles yet. The first is on the way.']).join('\n'), llmsFile));
 
 // A folder for an article that no longer exists in content is stale: --check flags it, a build removes it.
 const keep = new Set(all.map((a) => a.slug));
