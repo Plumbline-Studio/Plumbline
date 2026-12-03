@@ -39,7 +39,7 @@
    "legalName": "Plumbline Studio LLC",
    "foundingDate": "2026-03",
    "slogan": "Build it true.",
-   "description": "A US-based build partner for EOS Implementers. Implementers and Visionaries introduce their Integrators, who start with the free Plumbline Orchestrator (https://orchestrator.plumblinestudio.dev/?eos=on), which asks questions, maps what is stuck and names three moves. Plumbline then builds the app, portal or AI tool the moves call for. AI consultants, ad agencies and IT firms also bring builds: the partner keeps the client and the plan; Plumbline builds the app, portal or AI tool, tests it, and hands it back white-label, co-branded, or working alongside the partner's team. Each job has a one-page scope with its price, paid before work starts. Also builds for business owners directly: https://plumblinestudio.dev/owners/",
+   "description": "A US-based build partner for EOS Implementers. Implementers and Visionaries introduce their Integrators, who start with the free Plumbline Orchestrator (https://orchestrator.plumblinestudio.dev/?eos=on), which asks questions, maps what is stuck and names three moves. Plumbline then builds the app, portal or AI tool the moves call for. AI consultants, ad agencies and IT firms also bring builds: the partner keeps the client and the plan; Plumbline builds the app, portal or AI tool, tests it, and hands it back white-label, co-branded, or working alongside the partner's team. Each job has a one-page scope with its price, paid half to start and half when it is done. Also builds for business owners directly: https://plumblinestudio.dev/owners/",
    "url": "https://plumblinestudio.dev/",
    "email": "kyle@plumblinestudio.dev",
    "logo": "https://plumblinestudio.dev/icon-512.png",
@@ -399,6 +399,43 @@ Tell it what is stuck, and it maps it in your words. If a build would help, Kyle
   });
 })();
 </script>
+<!-- Picture zoom: hover with a mouse, or tap, to see a thumbnail near full size. -->
+<style>
+.zoombox{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:2vh 2vw;background:rgba(16,18,28,.72);opacity:0;visibility:hidden;transition:opacity .15s ease}
+.zoombox.on{opacity:1;visibility:visible}
+.zoombox.hover{pointer-events:none;background:rgba(16,18,28,.4)}
+.zoombox img{max-width:94vw;max-height:92vh;width:auto;height:auto;object-fit:contain;border-radius:8px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.zoombox .zx{position:absolute;top:14px;right:16px;font:600 15px/1 system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.55);border:0;border-radius:999px;padding:10px 16px;cursor:pointer}
+.zoombox.hover .zx{display:none}
+img.zoomable{cursor:zoom-in}
+@media (prefers-reduced-motion:reduce){.zoombox{transition:none}}
+</style>
+<script>
+(function(){
+  var FULL={approvals:'/case-studies/fabricator-order-portal/img/waiting.jpg',catalog:'/case-studies/renaissance-site-furnishings/img/products.jpg',intake:'/case-studies/maker-storefront/img/inquire.jpg',seatjob:'/case-studies/hr-position-finalization/img/hr-queue.jpg',playbook:'/case-studies/renaissance-hospitality/img/home.jpg',truth:'/case-studies/fabricator-order-portal/img/design-tracker.jpg',workflow:'/case-studies/stipend-automation/img/staff.jpg',docintake:'/case-studies/vendor-enrollment/img/dashboard.jpg',onerecord:'/case-studies/renaissance-content-system/img/content-model.jpg',rock:'/case-studies/hr-position-finalization/img/hr-edit.jpg'};
+  var thumbs=document.querySelectorAll('img[src^="/solutions/img/"]'); if(!thumbs.length) return;
+  var box=document.createElement('div'); box.className='zoombox';
+  box.setAttribute('role','dialog'); box.setAttribute('aria-modal','true'); box.setAttribute('aria-label','Larger picture');
+  box.innerHTML='<img alt=""><button type="button" class="zx" aria-label="Close the larger picture">Close</button>';
+  document.body.appendChild(box);
+  var big=box.querySelector('img'), btn=box.querySelector('.zx'), timer, last;
+  var canHover=window.matchMedia&&window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  function full(img){ var m=img.getAttribute('src').match(/\/solutions\/img\/([a-z]+)\.jpg/); return (m&&FULL[m[1]])||img.getAttribute('src'); }
+  function show(img,mode){ clearTimeout(timer); var s=full(img); if(big.getAttribute('src')!==s) big.src=s; big.alt=img.alt||''; box.className='zoombox on '+mode; }
+  function hide(){ clearTimeout(timer); box.className='zoombox'; if(last){ try{ last.focus({preventScroll:true}); }catch(e){} last=null; } }
+  thumbs.forEach(function(img){
+    img.classList.add('zoomable');
+    if(canHover){
+      img.addEventListener('mouseenter',function(){ timer=setTimeout(function(){ show(img,'hover'); },250); });
+      img.addEventListener('mouseleave',function(){ clearTimeout(timer); if(box.classList.contains('hover')) box.className='zoombox'; });
+    }
+    img.addEventListener('click',function(ev){ ev.preventDefault(); ev.stopPropagation(); last=document.activeElement; show(img,'click'); btn.focus({preventScroll:true}); });
+  });
+  box.addEventListener('click',hide);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&box.classList.contains('on')) hide(); });
+})();
+</script>
+
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a95101c74d0f4101aeef196ecb64de1e"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
