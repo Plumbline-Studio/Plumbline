@@ -1,7 +1,7 @@
 ---
 title: AI staff that never act in my name
 summary: A roster of AI workers, each with a written contract of what it may read, write and must stop before, plus a memory that carries every session into the next.
-client: Plumbline Studio (my own studio)
+client: My own studio
 visibility: public
 date: 2026-11-15
 role: Founder and builder
@@ -10,6 +10,7 @@ reaches: The studio's daily operations
 order: 14
 series: studio-operating-system
 tags: [AI agents, Python, Knowledge management]
+listing: behind
 source: Facts from the studio's worker registry, session notes, Linear run logs, the drive-sorter repo and the knowledge vault, checked November 15, 2026. "Unknown" means none of them shows it. No client or personal content is shown.
 ---
 

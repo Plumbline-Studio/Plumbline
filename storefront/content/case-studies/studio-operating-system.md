@@ -1,15 +1,16 @@
 ---
 title: The studio's own operating system
-summary: The system Plumbline runs on: a method every project follows, one container for the whole studio, a checker for "should this exist?", and AI staff that never act in my name. Built in the open, with its records shown as they are.
-client: Plumbline Studio (my own studio)
+summary: This is how my own studio runs. It is not client work. It is still being built, and the page shows where it stands.
+client: My own studio
 visibility: public
 date: 2026-11-15
 role: Founder and builder
 stack: Django · TypeScript · Supabase · Claude Code
-reaches: Every client project, and later other AI consultants
+reaches: Every client project
 order: 10.5
 thumb: /case-studies/studio-operating-system/img/core-map.jpg
 tags: [Method, AI agents, Operating system]
+listing: behind
 source: Facts from the studio's repos, Linear, and its blueprint and worker records, checked November 15, 2026. The Core Map pictures are a snapshot of November 10, 2026; the live map reads private records and isn't public.
 ---
 

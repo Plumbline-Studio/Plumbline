@@ -1,6 +1,6 @@
 ---
-title: A lead-time clock that waits for the customer
-summary: A fabricator's due dates started the day a deposit cleared, before anyone knew what was ordered or where it shipped. Now customers confirm their order through a private link, and the clock starts then.
+title: Approvals Portal: the lead-time clock waits for the customer's yes
+summary: Jobs sat waiting on the customer, and due dates slipped. Now each customer gets a private link. They check their order and say yes. The lead time starts that day.
 client: A commercial fabricator
 visibility: public
 date: 2026-09-09
@@ -12,6 +12,13 @@ og: /case-studies/fabricator-order-portal/img/og.jpg
 thumb: /case-studies/fabricator-order-portal/img/waiting.jpg
 thumb_alt: The customer order page, with steps to confirm before the lead-time clock starts. Sample data.
 tags: [Customer portal, Google Sheets, AppSheet]
+card: 1
+solutions_line: This is the [Approvals Portal](/solutions/#approvals) on the Solutions page.
+also: 6
+also_title: One Truth: 39 of 39 jobs kept their date
+also_summary: Due dates follow one rule now. I rewired 171 cells on the live tracker. All 39 open jobs kept their date to the day.
+also_thumb: /case-studies/fabricator-order-portal/img/design-tracker.jpg
+also_thumb_alt: The tracker gains new columns and keeps every old one. Sample data.
 source: Facts from the project repo, its pull requests, the Linear project and the blueprint, checked November 16, 2026. "Unknown" means none of them shows it. Screenshots show the real portal page with a fake order, with the client's name, logo and contact details blurred.
 ---
 
@@ -31,6 +38,10 @@ Each customer gets a private link to their own order. They see where it stands, 
 
 :::
 
+## Also on this job: One Truth
+
+Due dates follow one rule now. I rewired 171 cells on the live tracker. All 39 open jobs kept their date to the day. This is [One Truth](/solutions/#one-truth) on the Solutions page.
+
 ## What the client got
 
 - A due date that means something, because it starts when the order is actually ready to build.
@@ -45,7 +56,7 @@ Each customer gets a private link to their own order. They see where it stands, 
 
 ## What I built
 
-- **The re-anchor.** The tracker's `Due` formula moved from the deposit date to a new `Confirmation Complete` anchor. 171 cells were rewritten on the live tracker by script, after a backup, and checked against it: 39 of 39 open jobs kept their due date to the day. A dry-run tool now catches any new row that arrives on the old formula.
+- **One rule for due dates (the re-anchor).** The tracker's `Due` formula moved from the deposit date to a new `Confirmation Complete` anchor. 171 cells were rewritten on the live tracker by script, after a backup, and checked against it: 39 of 39 open jobs kept their due date to the day. A dry-run tool now catches any new row that arrives on the old formula.
 - **A portal with no database of its own.** A static page plus Vercel serverless functions in Node. The client's Google Sheet, behind their AppSheet app, stays the system of record. The portal reads it and writes single cells back through the Sheets API.
 - **Private links without accounts.** Each order link carries an HMAC token. A wrong token gets a bare 404, so a probe can't tell "no such order" from "wrong link".
 - **An allow-list, not a copy.** The order response is built field by field from an allow-list, so a new internal column on the tracker can never reach a customer by default.

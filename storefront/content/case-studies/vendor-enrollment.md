@@ -1,7 +1,7 @@
 ---
-title: A safe inbox for vendor bank details
-summary: New vendors send their W-9 and bank documents through a link that works once. The files delete themselves after Accounts Payable has the vendor set up.
-client: A nonprofit finance team
+title: Safe Doc Drop: vendor bank papers no longer sit in email forever
+summary: Vendors sent bank papers to a portal with one shared password, and nothing was ever deleted. Now each vendor gets a link that works once. The papers are deleted 7 days after setup.
+client: A nonprofit's finance team
 visibility: public
 date: 2026-11-05
 role: Outside developer
@@ -11,6 +11,8 @@ order: 33
 series: staff-platform-tools
 thumb: /case-studies/vendor-enrollment/img/dashboard.jpg
 tags: [Django, Security, AWS KMS]
+card: 8
+solutions_line: This is [Safe Doc Drop](/solutions/#secure-intake) on the Solutions page.
 source: Facts from the client repo's git history and pull requests, checked November 15, 2026. "Unknown" means the repo doesn't show it. Screenshots use fake demo data, with the client's name, logo and contact details blurred.
 ---
 

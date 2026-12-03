@@ -1,6 +1,6 @@
 ---
-title: A storefront that sorts the work first
-summary: A one-person metal and wood shop gets three clear doors for the work it wants, one intake that asks the right questions, and a portfolio of every finished piece.
+title: Smart Intake: the wrong work is turned away before it costs an hour
+summary: Wrong leads ate the week. Now the site has one door for each kind of work the shop wants. One short form asks only what is needed. The wrong work is turned away kindly.
 client: A custom metal and wood shop
 visibility: public
 date: 2026-10-02
@@ -11,6 +11,8 @@ order: 1
 thumb: /case-studies/maker-storefront/img/home.jpg
 thumb_alt: The shop's home page: "Wood and iron, made by hand," with three pieces of selected work. Names blurred.
 tags: [Next.js, Storefront, Intake]
+card: 3
+solutions_line: This is [Smart Intake](/solutions/#intake) on the Solutions page.
 source: Facts from the project repo, its pull requests, the Linear project and the blueprint, checked November 15, 2026. "Unknown" means none of them shows it. Screenshots are of the live site, with the owner's name, the shop's name and logo, and the town blurred.
 ---
 

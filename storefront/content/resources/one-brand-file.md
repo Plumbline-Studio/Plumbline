@@ -49,6 +49,6 @@ This is what I would build for a client. It is not a product you buy off a shelf
 - **Fix the file, not a copy.** A fix made in a copy gets lost.
 - **Start small.** Colors, fonts and logo first. Add more as you need it.
 
-Want this for your company? Book a 30-minute call. I'll show you my brand file and everything that reads it.
+Want this for your company? Book a 30-minute call. I'll show you my brand file and everything that reads it. You can also see [every tool I build](/solutions/).
 
 EOS® and its tool names belong to EOS Worldwide. Plumbline Studio is not part of EOS Worldwide and uses these names only to say who we work with.

@@ -195,7 +195,7 @@ ${JSON.stringify(jsonld, null, 1)}
 <body>
 <header class="top wide">
   <a class="brand" href="/">Plumbline <b>Studio</b></a>
-  <a class="book" href="https://calendly.com/plumblinestudio/30min">Book a call</a><nav class="links" aria-label="Site"><a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/">Proof</a><a href="/resources/" aria-current="page">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a></nav>
+  <a class="book" href="https://calendly.com/plumblinestudio/30min">Book a call</a><nav class="links" aria-label="Site"><a href="/solutions/">Solutions</a><a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/">Proof</a><a href="/resources/" aria-current="page">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a></nav>
 </header>`;
 }
 
@@ -219,7 +219,7 @@ function articlePage(a) {
     <p>The example for this article is small and runs on your own computer. No account needed.</p>
 ${a.run ? `    <pre class="code"><code>${esc(a.run)}</code></pre>\n` : ''}    <a class="cta" href="${a.code}" target="_blank" rel="noopener">See the code on GitHub</a>
   </aside>` : '';
-  return `${head({ title: `${a.title} — Plumbline Studio`, description: a.summary, canonical: url, noindex: a.visibility === 'unlisted', image: a.og, type: 'article', jsonld: { '@context': 'https://schema.org', '@graph': [
+  return `${head({ title: `${a.title} · Plumbline Studio`, description: a.summary, canonical: url, noindex: a.visibility === 'unlisted', image: a.og, type: 'article', jsonld: { '@context': 'https://schema.org', '@graph': [
     { '@type': 'Article', headline: a.title, description: a.summary, url, datePublished: a.date, image: ORIGIN + (a.og || DEFAULT_OG),
       author: { '@type': 'Person', name: 'Kyle Knight', url: ORIGIN + '/#kyle' }, publisher: ORG },
     crumbs([['Home', ORIGIN + '/'], ['Resources', ORIGIN + '/resources/'], [a.title, url]]),
@@ -249,6 +249,19 @@ ${FOOT}
 `;
 }
 
+// "Behind the work": case studies about how my own studio runs. Their pages stay under /case-studies/,
+// but they are listed here, not on the Proof index (their front matter says `listing: behind`).
+const CASES = path.join(SITE, 'content', 'case-studies');
+function behindTheWork() {
+  if (!fs.existsSync(CASES)) return [];
+  return fs.readdirSync(CASES).filter((f) => f.endsWith('.md')).map((f) => {
+    const m = /^---\n([\s\S]*?)\n---/.exec(fs.readFileSync(path.join(CASES, f), 'utf8'));
+    const d = {};
+    for (const line of (m ? m[1] : '').split('\n')) { const kv = /^([a-z_]+):\s*(.*)$/.exec(line); if (kv) d[kv[1]] = unquote(kv[2]); }
+    return { ...d, slug: f.replace(/\.md$/, ''), order: Number(d.order) };
+  }).filter((c) => c.listing === 'behind' && c.visibility === 'public').sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug));
+}
+
 function indexPage(list) {
   const cards = list.map((a) => `  <a class="card" href="/resources/${a.slug}/">
     <span class="cbody">
@@ -258,6 +271,7 @@ function indexPage(list) {
       <span class="pills">${a.code ? '<span class="pill k">Runnable example</span>' : ''}${(a.tags || []).map((t) => `<span class="pill">${esc(t)}</span>`).join('')}</span>
     </span>
   </a>`).join('\n');
+  const behind = behindTheWork();
   const empty = `  <section class="soon" aria-label="Coming soon">
     <p class="eyebrow">Coming soon</p>
     <h2>The first articles are being written now</h2>
@@ -267,7 +281,7 @@ ${COMING.map(([t, s]) => `      <li><b>${esc(t)}</b><span>${esc(s)}</span></li>`
     </ol>
     <p class="muted-note">Want to know when the first one is out? <a href="/resources/feed.xml">Follow the RSS feed</a>, or watch the <a href="${EXAMPLES}">examples on GitHub</a>.</p>
   </section>`;
-  return `${head({ title: 'Resources — Plumbline Studio', description: 'Short, plain articles on how we build software you can trust, and on the tools our partners use. Some come with a small example you can run.', canonical: `${ORIGIN}/resources/`, type: 'website', jsonld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: 'Resources', url: `${ORIGIN}/resources/`, publisher: ORG }, crumbs([['Home', ORIGIN + '/'], ['Resources', `${ORIGIN}/resources/`]])] } })}
+  return `${head({ title: 'Resources · Plumbline Studio', description: 'Short, plain articles on how we build software you can trust, and on the tools our partners use. Some come with a small example you can run.', canonical: `${ORIGIN}/resources/`, type: 'website', jsonld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: 'Resources', url: `${ORIGIN}/resources/`, publisher: ORG }, crumbs([['Home', ORIGIN + '/'], ['Resources', `${ORIGIN}/resources/`]])] } })}
 <main class="wide index">
   <div class="plumb" aria-hidden="true"><div class="line"></div><div class="bob"></div></div>
   <header class="index-head">
@@ -276,6 +290,19 @@ ${COMING.map(([t, s]) => `      <li><b>${esc(t)}</b><span>${esc(s)}</span></li>`
     <p class="lede">Short, plain articles on how we build software you can trust, and on the tools our partners use. When an article has code, it comes with a small example you can run yourself.</p>
   </header>
 ${list.length ? `  <div class="grid">\n${cards}\n  </div>` : empty}
+${behind.length ? `  <section class="index-head" id="behind-the-work" style="margin-top:var(--s7, 56px)">
+    <h2>Behind the work</h2>
+    <p>How my own studio runs. This is not client work. Some of it is still being built, and each page shows where it stands.</p>
+  </section>
+  <div class="grid">
+${behind.map((c) => `  <a class="card" href="/case-studies/${c.slug}/">
+    <span class="cbody">
+      <span class="client">${esc(c.client)}</span>
+      <h2>${esc(c.title)}</h2>
+      <p>${esc(c.summary)}</p>
+    </span>
+  </a>`).join('\n')}
+  </div>` : ''}
 ${CTA}
 </main>
 ${FOOT}
@@ -336,7 +363,7 @@ outputs.set(sitemapFile, replaceBlock(fs.readFileSync(sitemapFile, 'utf8'), 'res
 const llmsFile = path.join(SITE, 'llms.txt');
 outputs.set(llmsFile, replaceBlock(fs.readFileSync(llmsFile, 'utf8'), 'resources',
   ['## Resources', '', `Short, plain articles on how we build and on the tools our partners use; articles with code link a runnable example: ${ORIGIN}/resources/ (RSS: ${ORIGIN}/resources/feed.xml). Example code: ${EXAMPLES}`]
-    .concat(pub.length ? pub.map((a) => `- ${a.title}${/[.!?]$/.test(a.title) ? '' : ':'} ${a.summary} ${ORIGIN}/resources/${a.slug}/ — Markdown: ${ORIGIN}/content/resources/${a.slug}.md`) : ['- No articles yet. The first is on the way.']).join('\n'), llmsFile));
+    .concat(pub.length ? pub.map((a) => `- ${a.title}${/[.!?]$/.test(a.title) ? '' : ':'} ${a.summary} ${ORIGIN}/resources/${a.slug}/. Markdown: ${ORIGIN}/content/resources/${a.slug}.md`) : ['- No articles yet. The first is on the way.']).join('\n'), llmsFile));
 
 // A folder for an article that no longer exists in content is stale: --check flags it, a build removes it.
 const keep = new Set(all.map((a) => a.slug));

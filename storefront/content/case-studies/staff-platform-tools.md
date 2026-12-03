@@ -1,15 +1,18 @@
 ---
-title: Three tools inside a nonprofit's own staff platform
-summary: A stipend check that runs itself, a hiring handoff from HR to Communications, and a safe inbox for vendor bank details. All three were built inside a platform the client's own developer runs, and handed back to that developer.
-client: A nonprofit staff platform
+title: Rock Build: three tools landed Oct 22, Oct 28 and Nov 5
+summary: Each tool was one small job, done inside the quarter. Each came with its own tests. Each was handed back to the client's own developer.
+client: A nonprofit
 visibility: public
 date: 2026-11-05
 role: Outside developer
 stack: Django · ADP · AWS S3 + KMS
-reaches: Employees, ministry leaders, HR, Finance and new vendors
+reaches: Employees, team leaders, HR, Finance and new vendors
 order: -1
 thumb: /case-studies/vendor-enrollment/img/dashboard.jpg
 tags: [Django, Workflow, Security]
+card: 10
+solutions_line: This is a [Rock Build](/solutions/#one-rock) on the Solutions page.
+eos_note: Rock is a term of EOS Worldwide. I am not an EOS Implementer.
 source: Facts from the client repo's git history and pull requests, checked November 15, 2026. "Unknown" means the repo doesn't show it. Screenshots use fake demo data, with the client's name and logo blurred.
 ---
 
@@ -21,9 +24,9 @@ A nonprofit runs its staff work on one internal web app: 33 parts under one sign
 
 Between October and November 2026 I built three tools inside it, each one replacing a job that people had been doing by hand:
 
-- **A stipend check that runs itself.** Employees with a phone and internet stipend confirm a few times a year that they still qualify. The forms, reminders and escalation now go out on their own.
-- **From approved request to job posting.** Once a new position is approved, HR finalizes it and sends a ready job description to Communications without leaving the app.
-- **A safe inbox for vendor bank details.** New vendors send their W-9 and bank documents through a link that works once, and the files delete themselves after Accounts Payable has the vendor set up.
+- **Guided Workflow: a stipend check that runs itself.** Employees with a phone and internet stipend confirm a few times a year that they still qualify. The forms, reminders and escalation now go out on their own.
+- **Seat to Post: from approved seat to job posting.** Once a new position is approved, HR finalizes it and sends a ready job description to Communications without leaving the app.
+- **Safe Doc Drop: a safe inbox for vendor bank papers.** New vendors send their W-9 and bank documents through a link that works once, and the files delete themselves after Accounts Payable has the vendor set up.
 
 ## Why it's one story
 
