@@ -66,6 +66,9 @@
   .paper-band .kicker{color:var(--paper-accent);}
   .paper-band .point p, .paper-band .muted{color:var(--paper-muted);}
   .paper-band .point{border-color:var(--paper-line);}
+  .who .point b{font:500 1.35rem/1.25 var(--f-display); display:block; margin-bottom:var(--s2);}
+  .who .lab{display:block; font:400 .74rem var(--f-mono); letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:var(--s2);}
+  .who .go{margin-top:var(--s3);}
   .contact{text-align:center; padding-bottom:var(--s6);}
   .contact h2{margin-bottom:var(--s5);}
   footer{margin-top:var(--s8); border-top:1px solid var(--line); padding:var(--s6) 24px var(--s7); text-align:center; color:var(--muted); font-size:.88rem;}
@@ -81,7 +84,7 @@
 <header class="top wide">
   <a class="brand" href="/">Plumbline <b>Studio</b></a>
   <!-- partner call: swap to the partner-only Calendly event type when Kyle makes it -->
-  <a class="book" href="https://calendly.com/plumblinestudio/30min" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/plumblinestudio/30min'});return false;}">Book a call</a><nav class="links" aria-label="Site"><a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a><a href="/about/">About</a><a href="/partners/" aria-current="page">How we work</a><a href="/case-studies/">Proof</a><a href="/resources/">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a></nav>
+  <a class="book" href="https://calendly.com/plumblinestudio/30min" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/plumblinestudio/30min'});return false;}">Book a call</a><nav class="links" aria-label="Site"><a href="/solutions/">Solutions</a><a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a><a href="/about/">About</a><a href="/partners/" aria-current="page">How we work</a><a href="/case-studies/">Proof</a><a href="/resources/">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a></nav>
 </header>
 <header class="hero wrap">
   <div class="plumb" aria-hidden="true"><div class="line"></div><div class="bob"></div></div>
@@ -90,6 +93,7 @@
   <p class="lede">You teach the system. I build what it's missing. We start small, so you can see how I work before you commit to more.</p>
   <a class="cta" href="https://calendly.com/plumblinestudio/30min" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/plumblinestudio/30min'});return false;}">Book a 30-minute partner call</a>
   <span class="subcta">Or <a href="/#intro-note">get the two-minute intro note</a> to send a client. Prefer email? <a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a></span>
+  <span class="subcta">Want to see what I build first? <a href="/solutions/">See the list of problems and tools →</a></span>
 </header>
 </div>
 
@@ -108,6 +112,16 @@
   </div>
   <p class="muted" style="margin-top:var(--s4)">Your client keeps the meeting tool they already use with you. I build what it can't do on its own. <a href="/resources/keep-your-meeting-tool/">Keep your meeting tool →</a></p>
   <p class="muted">Ready to send someone? <a href="/#intro-note">Copy the two-minute intro note →</a></p>
+</section>
+
+<section class="wrap" id="ways">
+  <p class="kicker">Which one are you?</p>
+  <h2>Three ways in</h2>
+  <div class="points who">
+    <div class="point"><span class="lab">EOS Implementers</span><b>You teach the system. I build the tools.</b><p>I don't teach EOS, and I don't replace your coaching. When a client's Integrator needs something built, send them to me. You keep the coaching relationship.</p><p class="go"><a href="/#intro-note">Get the intro note →</a></p></div>
+    <div class="point"><span class="lab">Integrators</span><b>You make the plan run. Bring me what is stuck.</b><p>Start with the Orchestrator. It asks what is stuck and maps it in your words. If a tool would fix it, I build it.</p><p class="go"><a href="https://orchestrator.plumblinestudio.dev/?eos=on">Try the Orchestrator →</a></p></div>
+    <div class="point"><span class="lab">Visionaries</span><b>You see where it should go. Your Integrator makes it run.</b><p>When the plan needs a tool, send your Integrator my way. I build it with them, not around them.</p><p class="go"><a href="mailto:kyle@plumblinestudio.dev?subject=An%20intro%20to%20my%20Integrator">Send an intro →</a></p></div>
+  </div>
 </section>
 
 <section class="wrap" id="roles">
@@ -194,7 +208,7 @@
   <h2>Work that shows how I fit in</h2>
   <div class="cards">
     <a class="link-card" href="/case-studies/staff-platform-tools/"><span class="body"><b>Built inside their system</b><p>Three tools inside a nonprofit's own staff app, handed back to their developer to keep.</p><span class="go">Read the case study</span></span></a>
-    <a class="link-card" href="/case-studies/fabricator-order-portal/"><span class="body"><b>"Done" written down first</b><p>A customer portal for a fabricator, held to a short list agreed in writing. Open items are shown as open.</p><span class="go">Read the case study</span></span></a>
+    <a class="link-card" href="/case-studies/fabricator-order-portal/"><span class="body"><b>Customer approvals, for a commercial fabricator</b><p>Customers confirm their order through a private link. The clock starts then. "Done" was written down first.</p><span class="go">Read the case study</span></span></a>
     <a class="link-card" href="/case-studies/renaissance/"><span class="body"><b>Run by their own people</b><p>Two websites and one content system, handed over with a staff handbook. Their staff run it now.</p><span class="go">Read the case study</span></span></a>
   </div>
   <p class="muted" style="margin-top:var(--s4)"><a href="/case-studies/">All case studies →</a></p>
@@ -211,7 +225,7 @@
   <p class="tag">Build it true.</p>
   <p>Plumbline Studio LLC · Roanoke, Virginia · <a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a></p>
   <p class="area"><a href="/about/">Meet Kyle</a> · <a href="/trust/">Trust</a> · <a href="/trust/#privacy">Privacy</a> · Own a business? <a href="/owners/">Start here</a>. In the Roanoke area? <a href="/owners/#roanoke">We can meet in person</a>.</p>
-  <p class="credit">EOS and its role names, like Integrator, Visionary and EOS Implementer, belong to EOS Worldwide. I use them only to say who I work with. Plumbline Studio is not part of EOS Worldwide.</p>
+  <p class="credit">EOS®, and its role and tool names like Integrator, Visionary, EOS Implementer, Scorecard and Rocks, belong to EOS Worldwide. I use them only to say who I work with. Plumbline Studio is not part of EOS Worldwide.</p>
 </footer>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a95101c74d0f4101aeef196ecb64de1e"}'></script><!-- End Cloudflare Web Analytics -->

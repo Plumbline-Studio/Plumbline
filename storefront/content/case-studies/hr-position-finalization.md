@@ -1,16 +1,19 @@
 ---
-title: From approved request to job posting
-summary: Once a new position is approved, HR finalizes it and sends a ready job description to Communications without leaving the app.
-client: A nonprofit staff platform
+title: Seat to Post: an approved seat becomes a job post in one queue
+summary: A new seat was approved, then sat for weeks. Now HR has one queue. They confirm the details, the app drafts the job description, and one click sends it on.
+client: A nonprofit's HR team
 visibility: public
 date: 2026-10-28
 role: Outside developer
 stack: Django · email
-reaches: Ministry leaders, coordinators and HR
+reaches: Team leaders, coordinators and HR
 order: 32
 series: staff-platform-tools
 thumb: /case-studies/hr-position-finalization/img/hr-queue.jpg
 tags: [Django, Workflow, Roles]
+card: 4
+solutions_line: This is [Seat to Post](/solutions/#hiring) on the Solutions page.
+eos_note: Seat and the Accountability Chart are terms of EOS Worldwide. I am not an EOS Implementer.
 source: Facts from the client repo's git history and pull requests, checked November 15, 2026. "Unknown" means the repo doesn't show it. Screenshots use fake demo data, with the client's name and logo blurred; pay shows "[sample]" on purpose.
 ---
 
@@ -77,7 +80,7 @@ This built on a first version the client's in-house developer wrote in August, w
 Before the build, the client and I agreed in writing what "done" would mean: a short list of conditions, each one either true or not. This is that list as of November 15, 2026, with what is still open shown as open. Agreed October 22, 2026.
 
 ::: blueprint
-- met | Oct 23, 2026 | Only ministry leaders can open or submit the request form. Everyone else, superusers included, is refused and sees no link. |
+- met | Oct 23, 2026 | Only team leaders can open or submit the request form. Everyone else, superusers included, is refused and sees no link. |
 - met | Oct 23, 2026 | An HR Coordinator role exists, and HR has a queue of approved requests that no one else can open. |
 - met | Oct 23, 2026 | HR can correct the leader's details and add the final title, pay, benefits, duties and qualifications. The leader's original answers are kept beside HR's version. |
 - met | Oct 23, 2026 | One click builds a job description from the request, HR's fields and standard text, with no AI. HR can edit it before sending. |

@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A lead-time clock that waits for the customer — Plumbline Studio</title>
-<meta name="description" content="A fabricator's due dates started the day a deposit cleared, before anyone knew what was ordered or where it shipped. Now customers confirm their order through a private link, and the clock starts then.">
+<title>Approvals Portal: the lead-time clock waits for the customer's yes · Plumbline Studio</title>
+<meta name="description" content="Jobs sat waiting on the customer, and due dates slipped. Now each customer gets a private link. They check their order and say yes. The lead time starts that day.">
 <link rel="canonical" href="https://plumblinestudio.dev/case-studies/fabricator-order-portal/">
-<meta property="og:title" content="A lead-time clock that waits for the customer — Plumbline Studio">
-<meta property="og:description" content="A fabricator's due dates started the day a deposit cleared, before anyone knew what was ordered or where it shipped. Now customers confirm their order through a private link, and the clock starts then.">
+<meta property="og:title" content="Approvals Portal: the lead-time clock waits for the customer's yes · Plumbline Studio">
+<meta property="og:description" content="Jobs sat waiting on the customer, and due dates slipped. Now each customer gets a private link. They check their order and say yes. The lead time starts that day.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://plumblinestudio.dev/case-studies/fabricator-order-portal/">
 <meta property="og:image" content="https://plumblinestudio.dev/case-studies/fabricator-order-portal/img/og.jpg">
@@ -24,8 +24,8 @@
  "@graph": [
   {
    "@type": "Article",
-   "headline": "A lead-time clock that waits for the customer",
-   "description": "A fabricator's due dates started the day a deposit cleared, before anyone knew what was ordered or where it shipped. Now customers confirm their order through a private link, and the clock starts then.",
+   "headline": "Approvals Portal: the lead-time clock waits for the customer's yes",
+   "description": "Jobs sat waiting on the customer, and due dates slipped. Now each customer gets a private link. They check their order and say yes. The lead time starts that day.",
    "url": "https://plumblinestudio.dev/case-studies/fabricator-order-portal/",
    "datePublished": "2026-09-09",
    "image": "https://plumblinestudio.dev/case-studies/fabricator-order-portal/img/waiting.jpg",
@@ -60,7 +60,7 @@
     {
      "@type": "ListItem",
      "position": 3,
-     "name": "A lead-time clock that waits for the customer",
+     "name": "Approvals Portal: the lead-time clock waits for the customer's yes",
      "item": "https://plumblinestudio.dev/case-studies/fabricator-order-portal/"
     }
    ]
@@ -78,15 +78,16 @@
 <body>
 <header class="top wide">
   <a class="brand" href="/">Plumbline <b>Studio</b></a>
-  <a class="book" href="https://calendly.com/plumblinestudio/30min">Book a call</a><nav class="links" aria-label="Site"><a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/" aria-current="page">Proof</a><a href="/resources/">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a></nav>
+  <a class="book" href="https://calendly.com/plumblinestudio/30min">Book a call</a><nav class="links" aria-label="Site"><a href="/solutions/">Solutions</a><a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/" aria-current="page">Proof</a><a href="/resources/">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a></nav>
 </header>
 <main class="wrap case">
   <div class="plumb" aria-hidden="true"><div class="line"></div><div class="bob"></div></div>
   <a class="back" href="/case-studies/">← All case studies</a>
   <header class="case-head">
     <p class="eyebrow">A commercial fabricator</p>
-    <h1>A lead-time clock that waits for the customer</h1>
-    <p class="lede">A fabricator's due dates started the day a deposit cleared, before anyone knew what was ordered or where it shipped. Now customers confirm their order through a private link, and the clock starts then.</p>
+    <h1>Approvals Portal: the lead-time clock waits for the customer's yes</h1>
+    <p class="lede">Jobs sat waiting on the customer, and due dates slipped. Now each customer gets a private link. They check their order and say yes. The lead time starts that day.</p>
+    <p>This is the <a href="/solutions/#approvals">Approvals Portal</a> on the Solutions page.</p>
   </header>
   <div class="switch" role="group" aria-label="Choose a version">
     <span class="switch-label">Read it as</span>
@@ -109,6 +110,9 @@
 <p>Each customer gets a private link to their own order. They see where it stands, open their estimate, and confirm the details the PDF used to collect. The lead time starts the day they confirm. Until then the due date reads &quot;Set on confirmation&quot;, on the customer's screen and in the shop's tracker alike, so a blank date means one thing everyone understands: waiting on the customer.</p>
 </div>
 </div>
+<h2>Also on this job: One Truth</h2>
+<hr class="rule">
+<p>Due dates follow one rule now. I rewired 171 cells on the live tracker. All 39 open jobs kept their date to the day. This is <a href="/solutions/#one-truth">One Truth</a> on the Solutions page.</p>
 <h2>What the client got</h2>
 <hr class="rule">
 <ul class="diamond"><li>A due date that means something, because it starts when the order is actually ready to build.</li><li>No new system for the team. They keep working in the tracker they already use; the portal reads from it and writes back to it.</li><li>One link per order, no passwords, and no customer ever sees another customer's order.</li><li>Reminders that go out on their own, and every customer change logged where the team can see it.</li><li>The switch made safely: every job's existing due date stayed exactly where it was.</li></ul>
@@ -116,7 +120,7 @@
 <div class="version" data-version="technical">
 <h2>What I built</h2>
 <hr class="rule">
-<ul class="diamond"><li><strong>The re-anchor.</strong> The tracker's <code>Due</code> formula moved from the deposit date to a new <code>Confirmation Complete</code> anchor. 171 cells were rewritten on the live tracker by script, after a backup, and checked against it: 39 of 39 open jobs kept their due date to the day. A dry-run tool now catches any new row that arrives on the old formula.</li><li><strong>A portal with no database of its own.</strong> A static page plus Vercel serverless functions in Node. The client's Google Sheet, behind their AppSheet app, stays the system of record. The portal reads it and writes single cells back through the Sheets API.</li><li><strong>Private links without accounts.</strong> Each order link carries an HMAC token. A wrong token gets a bare 404, so a probe can't tell &quot;no such order&quot; from &quot;wrong link&quot;.</li><li><strong>An allow-list, not a copy.</strong> The order response is built field by field from an allow-list, so a new internal column on the tracker can never reach a customer by default.</li><li><strong>Documents without exposing Drive.</strong> Estimates and drawings stream through the server after the token and ownership checks, so the Drive link never reaches the browser.</li><li><strong>Mail and reminders.</strong> SendGrid from the client's own domain, a daily cron for invites, confirmation nudges and shipping reminders, and a review mode that sends every message to the client's reviewers instead of customers, with a pass-through so named customers can receive their own order's mail.</li><li><strong>Estimate auto-fill.</strong> A tool that reads the estimate and fills only empty tracker cells, never overwriting what a person typed, and flags disagreements instead of picking a winner.</li><li><strong>Safety rails.</strong> A health endpoint that turns red on missing settings, tabs or columns, an audit log of every portal change, and tests that keep customer documents out of the public site.</li></ul>
+<ul class="diamond"><li><strong>One rule for due dates (the re-anchor).</strong> The tracker's <code>Due</code> formula moved from the deposit date to a new <code>Confirmation Complete</code> anchor. 171 cells were rewritten on the live tracker by script, after a backup, and checked against it: 39 of 39 open jobs kept their due date to the day. A dry-run tool now catches any new row that arrives on the old formula.</li><li><strong>A portal with no database of its own.</strong> A static page plus Vercel serverless functions in Node. The client's Google Sheet, behind their AppSheet app, stays the system of record. The portal reads it and writes single cells back through the Sheets API.</li><li><strong>Private links without accounts.</strong> Each order link carries an HMAC token. A wrong token gets a bare 404, so a probe can't tell &quot;no such order&quot; from &quot;wrong link&quot;.</li><li><strong>An allow-list, not a copy.</strong> The order response is built field by field from an allow-list, so a new internal column on the tracker can never reach a customer by default.</li><li><strong>Documents without exposing Drive.</strong> Estimates and drawings stream through the server after the token and ownership checks, so the Drive link never reaches the browser.</li><li><strong>Mail and reminders.</strong> SendGrid from the client's own domain, a daily cron for invites, confirmation nudges and shipping reminders, and a review mode that sends every message to the client's reviewers instead of customers, with a pass-through so named customers can receive their own order's mail.</li><li><strong>Estimate auto-fill.</strong> A tool that reads the estimate and fills only empty tracker cells, never overwriting what a person typed, and flags disagreements instead of picking a winner.</li><li><strong>Safety rails.</strong> A health endpoint that turns red on missing settings, tabs or columns, an audit log of every portal change, and tests that keep customer documents out of the public site.</li></ul>
 <h2>Connects to</h2>
 <hr class="rule">
 <ul class="diamond"><li>Google Sheets and Google Drive (the client's own)</li><li>AppSheet (the client's app, via its webhook)</li><li>SendGrid</li><li>Vercel hosting and cron</li></ul>
@@ -159,6 +163,7 @@
 <section class="ctaband">
   <h2>Got a workflow like this?</h2>
   <a class="cta" href="https://calendly.com/plumblinestudio/30min">Book the free 30-minute scoping call</a>
+  <p>Coach an EOS client who hits this wall? <a href="/solutions/#intro">Send me the two-minute intro note.</a></p>
 </section>
 </main>
 <footer>

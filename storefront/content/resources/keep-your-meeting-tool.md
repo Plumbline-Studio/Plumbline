@@ -54,6 +54,8 @@ A small build beside the tool makes sense when one of these is true.
 
 The team still meets in the tool they know. The build does the part the tool can't, and the meeting stays the same.
 
+See the [Auto Scorecard](/solutions/#scorecard) that fills itself and other tools on my list.
+
 ## When the off-the-shelf tool is the better call
 
 Pick the tool and skip the build when:

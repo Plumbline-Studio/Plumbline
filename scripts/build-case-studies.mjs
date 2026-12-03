@@ -60,6 +60,9 @@ function validate(cs, file) {
   }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(cs.date)) fail(file, 'date must be YYYY-MM-DD');
   if (!/^[a-z0-9-]+$/.test(cs.slug)) fail(file, 'file name must be a lowercase slug');
+  if (cs.listing && !LISTINGS.includes(cs.listing)) fail(file, `listing must be ${LISTINGS.join(', ')}`);
+  for (const k of ['card', 'also']) if (cs[k] !== undefined && !/^\d+(\.\d+)?$/.test(cs[k])) fail(file, `${k} must be a number (its place on the Proof index)`);
+  if (cs.also && !cs.also_title) fail(file, 'also needs also_title');
 }
 
 // ---------- a small markdown renderer: the subset the contract allows ----------
@@ -222,7 +225,7 @@ ${jsonld ? `<script type="application/ld+json">\n${JSON.stringify(jsonld, null, 
 <body>
 <header class="top wide">
   <a class="brand" href="/">Plumbline <b>Studio</b></a>
-  <a class="book" href="https://calendly.com/plumblinestudio/30min">Book a call</a><nav class="links" aria-label="Site"><a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/" aria-current="page">Proof</a><a href="/resources/">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a></nav>
+  <a class="book" href="https://calendly.com/plumblinestudio/30min">Book a call</a><nav class="links" aria-label="Site"><a href="/solutions/">Solutions</a><a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/" aria-current="page">Proof</a><a href="/resources/">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a></nav>
 </header>`;
 }
 
@@ -235,9 +238,18 @@ const FOOT = `<footer>
 const CTA = `<section class="ctaband">
   <h2>Got a workflow like this?</h2>
   <a class="cta" href="https://calendly.com/plumblinestudio/30min">Book the free 30-minute scoping call</a>
+  <p>Coach an EOS client who hits this wall? <a href="/solutions/#intro">Send me the two-minute intro note.</a></p>
 </section>`;
 
-const clientLabel = (cs) => cs.client_name || cs.client;
+// A named client reads "Name, a kind of business"; an anonymized one reads just the kind.
+const clientLabel = (cs) => cs.client_name ? `${cs.client_name}, ${cs.client.charAt(0).toLowerCase()}${cs.client.slice(1)}` : cs.client;
+// Where a page is listed. "proof" pages get a card on the Proof index (in `card` order), "method" pages sit in
+// its lower "How I run every build" section, and "behind" pages (how my own studio runs) are listed on the
+// Resources index under "Behind the work" instead. Every page keeps its URL whatever its listing.
+const LISTINGS = ['proof', 'method', 'behind'];
+const listingOf = (cs) => cs.listing || 'proof';
+const ownStudio = (cs) => cs.client === 'My own studio';
+const EOS_NOTE = 'EOS, Rocks, seats and the Scorecard are terms of EOS Worldwide. I am not an EOS Implementer.';
 
 // A series is an umbrella case study plus the case studies whose `series:` names it. The umbrella
 // tells how the parts fit; each part stays a whole case study and links back to its siblings.
@@ -275,24 +287,26 @@ function casePage(cs) {
   const html = render(cs.body, cs.slug, lead);
   const hasPlain = html.includes('data-version="plain"');
   const hasTech = html.includes('data-version="technical"');
-  const signoff = cs.client_name ? `Named. Sign-off: ${cs.signoff_by}, ${fmtDate(cs.signoff_date)}` : 'Anonymized until the client signs off';
+  const signoff = ownStudio(cs) ? 'My own studio' : cs.client_name ? `Named. Sign-off: ${cs.signoff_by}, ${fmtDate(cs.signoff_date)}` : 'Anonymized until the client signs off';
+  const behind = listingOf(cs) === 'behind';
+  const home = behind ? ['Resources', '/resources/', '← All resources'] : ['Case studies', '/case-studies/', '← All case studies'];
   const meta = [['Client', clientLabel(cs)], ['Role', cs.role], ['Landed', fmtDate(cs.date)], ['Stack', cs.stack]]
     .concat(cs.reaches ? [['Reaches', cs.reaches]] : []).concat([['Naming', signoff]]);
   const toc = [['the-story', 'The story']].concat([...html.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)].map((x) => [x[1], x[2].replace(/<[^>]+>/g, '')]));
-  return `${head({ title: `${cs.title} — Plumbline Studio`, description: cs.summary, canonical: url, noindex: cs.visibility === 'unlisted', image: (cs.og || cs.thumb) ? ORIGIN + (cs.og || cs.thumb) : null, jsonld: { '@context': 'https://schema.org', '@graph': [
+  return `${head({ title: `${cs.title} · Plumbline Studio`, description: cs.summary, canonical: url, noindex: cs.visibility === 'unlisted', image: (cs.og || cs.thumb) ? ORIGIN + (cs.og || cs.thumb) : null, jsonld: { '@context': 'https://schema.org', '@graph': [
     { '@type': 'Article', headline: cs.title, description: cs.summary, url, datePublished: cs.date, image: cs.thumb ? ORIGIN + cs.thumb : undefined,
       author: { '@type': 'Person', name: 'Kyle Knight', url: ORIGIN + '/#kyle' }, publisher: ORG, about: clientLabel(cs) },
-    crumbs([['Home', ORIGIN + '/'], ['Case studies', ORIGIN + '/case-studies/']].concat(cs.parent ? [[cs.parent.title, `${ORIGIN}/case-studies/${cs.parent.slug}/`]] : []).concat([[cs.title, url]])),
+    crumbs([['Home', ORIGIN + '/'], [home[0], ORIGIN + home[1]]].concat(cs.parent ? [[cs.parent.title, `${ORIGIN}/case-studies/${cs.parent.slug}/`]] : []).concat([[cs.title, url]])),
   ] } })}
 <main class="wrap case">
   <div class="plumb" aria-hidden="true"><div class="line"></div><div class="bob"></div></div>
-  <a class="back" href="/case-studies/">← All case studies</a>${cs.parent ? `
+  <a class="back" href="${home[1]}">${home[2]}</a>${cs.parent ? `
   <p class="back">Part of the series <a href="/case-studies/${cs.parent.slug}/">${esc(cs.parent.title)}</a></p>` : ''}
   <header class="case-head">
     <p class="eyebrow">${esc(clientLabel(cs))}</p>
     <h1>${esc(cs.title)}</h1>
     <p class="lede">${esc(cs.summary)}</p>
-  </header>
+${cs.solutions_line ? `    <p>${inline(cs.solutions_line)}</p>\n` : ''}  </header>
 ${hasPlain && hasTech ? `  <div class="switch" role="group" aria-label="Choose a version">
     <span class="switch-label">Read it as</span>
     <button type="button" data-show="plain" aria-pressed="true">Plain-language</button>
@@ -306,7 +320,7 @@ ${lead.show ? '  ' + shot(lead.src, '', lead.cap, lead.live, 'lead-shot') : ''}
 ${html}
   </article>
 ${seriesBlock(cs) ? seriesBlock(cs) + '\n' : ''}  <p class="source">${esc(cs.source || '')} <a href="/content/case-studies/${cs.slug}.md">Get this case study as Markdown</a>.</p>
-${CTA}
+${cs.eos_note ? `  <p class="source">${esc(cs.eos_note)}</p>\n` : ''}${CTA}
 </main>
 ${FOOT}
 <script src="/case-studies/switch.js" defer></script>
@@ -315,27 +329,54 @@ ${FOOT}
 `;
 }
 
-function indexPage(list) {
-  const cards = list.map((cs) => `  <a class="card" href="/case-studies/${cs.slug}/">
-    ${cs.thumb ? `<span class="thumb"><img src="${cs.thumb}" alt="${esc(cs.thumb_alt || '')}" loading="lazy"></span>` : '<span class="thumb blank"><span></span></span>'}
+// One card per tool. A card's title is "Tool: result"; the client sits under it, then the first line.
+// A part of a series links to its whole story; a page with `also` shows a second card for a second tool on the same job.
+function card(c) {
+  const href = `/case-studies/${c.slug}/`;
+  const plain = 'color:inherit;text-decoration:none';
+  return `  <div class="card">
+    <a href="${href}" tabindex="-1" aria-hidden="true" style="${plain}">${c.thumb ? `<span class="thumb"><img src="${c.thumb}" alt="${esc(c.thumb_alt || '')}" loading="lazy"></span>` : '<span class="thumb blank"><span></span></span>'}</a>
     <span class="cbody">
-      <span class="client">${esc(clientLabel(cs))}</span>
-      <h2>${esc(cs.title)}</h2>
-      <p>${esc(cs.summary)}</p>
-      <span class="pills">${cs.members && cs.members.length ? `<span class="pill">Series · ${cs.members.length} case studies</span>` : ''}${(cs.tags || []).map((t) => `<span class="pill">${esc(t)}</span>`).join('')}</span>
+      <h2><a href="${href}" style="${plain}">${esc(c.title)}</a></h2>
+      <span class="client">${esc(c.client)}</span>
+      <p>${esc(c.summary)}</p>
+      ${c.whole ? `<span class="pills"><a class="pill" href="/case-studies/${c.whole.slug}/">Read the whole story</a></span>` : ''}
     </span>
-  </a>`).join('\n');
-  return `${head({ title: 'Case studies — Plumbline Studio', description: 'What Plumbline has built, told twice: plainly for owners, technically for the people who maintain it.', canonical: `${ORIGIN}/case-studies/`, jsonld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: 'Case studies', url: `${ORIGIN}/case-studies/`, publisher: ORG }, crumbs([['Home', ORIGIN + '/'], ['Case studies', `${ORIGIN}/case-studies/`]])] } })}
+  </div>`;
+}
+
+function cardsFor(pub) {
+  const out = [];
+  for (const cs of pub) {
+    const whole = cs.parent && listingOf(cs.parent) !== 'behind' ? cs.parent : null;
+    if (cs.card !== undefined) out.push({ n: Number(cs.card), slug: cs.slug, title: cs.title, client: clientLabel(cs), summary: cs.summary, thumb: cs.thumb, thumb_alt: cs.thumb_alt, whole });
+    if (cs.also !== undefined) out.push({ n: Number(cs.also), slug: cs.slug, title: cs.also_title, client: clientLabel(cs), summary: cs.also_summary || cs.summary, thumb: cs.also_thumb || cs.thumb, thumb_alt: cs.also_thumb_alt || '', whole });
+  }
+  return out.sort((a, b) => a.n - b.n || a.slug.localeCompare(b.slug));
+}
+
+function indexPage(pub) {
+  const proof = cardsFor(pub.filter((cs) => listingOf(cs) === 'proof'));
+  const method = cardsFor(pub.filter((cs) => listingOf(cs) === 'method'));
+  return `${head({ title: 'Proof · Plumbline Studio', description: 'Each card is one wall a client hit, the tool I built for it, and the kind of client it was for.', canonical: `${ORIGIN}/case-studies/`, jsonld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: 'Proof', url: `${ORIGIN}/case-studies/`, publisher: ORG }, crumbs([['Home', ORIGIN + '/'], ['Case studies', `${ORIGIN}/case-studies/`]])] } })}
 <main class="wide index">
   <div class="plumb" aria-hidden="true"><div class="line"></div><div class="bob"></div></div>
   <header class="index-head">
-    <p class="eyebrow">Case studies</p>
-    <h1>Real problems, taken off real desks</h1>
-    <p class="lede">Each one is told twice on the same page: a plain-language version for owners, and a technical version for the people who'll maintain it. Switch between them at the top of any case study.</p>
+    <p class="eyebrow">Proof</p>
+    <h1>Proof: the tool, the wall it fixed, and who it was for</h1>
+    <p class="lede">Your clients keep hitting walls that are not about people. A tool is missing. Each card here is one wall, the tool I built for it, and the kind of client. I don't teach EOS, and I don't replace you. <a href="/solutions/">See every wall and tool on the Solutions page.</a></p>
   </header>
   <div class="grid">
-${cards}
+${proof.map(card).join('\n')}
   </div>
+${method.length ? `  <section class="index-head" style="margin-top:var(--s7, 56px)">
+    <h2>How I run every build</h2>
+    <p>How my own studio runs, under the hood, is on the <a href="/resources/#behind-the-work">Resources page</a>.</p>
+  </section>
+  <div class="grid">
+${method.map(card).join('\n')}
+  </div>` : ''}
+  <p class="source">${EOS_NOTE}</p>
 ${CTA}
 </main>
 ${FOOT}
@@ -375,11 +416,11 @@ for (const cs of all) {
 const byOrder = (a, b) => a.order - b.order || a.slug.localeCompare(b.slug);
 for (const cs of all) cs.members = all.filter((m) => m.parent === cs && m.visibility === 'public').sort(byOrder);
 const pub = all.filter((cs) => cs.visibility === 'public').sort(byOrder);
-// The index and the home page list whole stories: an umbrella stands for its parts.
-const listed = pub.filter((cs) => !cs.parent);
+// The home page row lists whole stories of client work: an umbrella stands for its parts.
+const listed = pub.filter((cs) => !cs.parent && !ownStudio(cs));
 
 const outputs = new Map();
-outputs.set(path.join(OUT, 'index.html'), indexPage(listed));
+outputs.set(path.join(OUT, 'index.html'), indexPage(pub));
 for (const cs of all) outputs.set(path.join(OUT, cs.slug, 'index.html'), casePage(cs));
 
 const sitemapFile = path.join(SITE, 'sitemap.xml');
@@ -388,13 +429,15 @@ outputs.set(sitemapFile, replaceBlock(fs.readFileSync(sitemapFile, 'utf8'), 'cas
 
 const llmsFile = path.join(SITE, 'llms.txt');
 outputs.set(llmsFile, replaceBlock(fs.readFileSync(llmsFile, 'utf8'), 'case-studies',
-  ['## Case studies', '', `All case studies: ${ORIGIN}/case-studies/`].concat(pub.map((cs) => `- ${cs.title} (${clientLabel(cs)}): ${cs.summary} ${ORIGIN}/case-studies/${cs.slug}/ — Markdown: ${ORIGIN}/content/case-studies/${cs.slug}.md`)).join('\n'), llmsFile));
+  ['## Case studies', '', `All case studies: ${ORIGIN}/case-studies/`].concat(pub.map((cs) => `- ${cs.title} (${clientLabel(cs)}): ${cs.summary} ${ORIGIN}/case-studies/${cs.slug}/. Markdown: ${ORIGIN}/content/case-studies/${cs.slug}.md`)).join('\n'), llmsFile));
 
 // The home page shows this case study in full above the fold, and its row of three shows client work only.
 const HOME_FEATURE = 'staff-platform-tools';
 const homeFile = path.join(SITE, 'index.html');
-outputs.set(homeFile, replaceBlock(fs.readFileSync(homeFile, 'utf8'), 'case-studies',
-  `  <div class="cards">\n${listed.filter((cs) => cs.slug !== HOME_FEATURE && !/^Plumbline Studio/.test(cs.client)).slice(0, 3).map((cs) => `    <a class="link-card" href="/case-studies/${cs.slug}/">${cs.thumb ? `<span class="thumb"><img src="${cs.thumb}" alt="${esc(cs.thumb_alt || '')}" loading="lazy"></span>` : ''}<span class="body"><span class="label">${esc(clientLabel(cs))}</span><b>${esc(cs.title)}</b><p>${esc(cs.summary)}</p><span class="go">Read the case study</span></span></a>`).join('\n')}\n  </div>\n  <p style="margin-top:var(--s4)"><a href="/case-studies/">All case studies →</a></p>`, homeFile));
+const homeText = fs.readFileSync(homeFile, 'utf8');
+// The home page may drop its row of case studies; then there is nothing to write there.
+if (homeText.includes('<!-- case-studies:start')) outputs.set(homeFile, replaceBlock(homeText, 'case-studies',
+  `  <div class="cards">\n${listed.filter((cs) => cs.slug !== HOME_FEATURE).slice(0, 3).map((cs) => `    <a class="link-card" href="/case-studies/${cs.slug}/">${cs.thumb ? `<span class="thumb"><img src="${cs.thumb}" alt="${esc(cs.thumb_alt || '')}" loading="lazy"></span>` : ''}<span class="body"><span class="label">${esc(clientLabel(cs))}</span><b>${esc(cs.title)}</b><p>${esc(cs.summary)}</p><span class="go">Read the case study</span></span></a>`).join('\n')}\n  </div>\n  <p style="margin-top:var(--s4)"><a href="/case-studies/">All case studies →</a></p>`, homeFile));
 
 // A folder for a case study that no longer exists in content is stale, screenshots included:
 // --check flags it, a build removes it, so nothing of a withdrawn case stays in this public repo.

@@ -1,7 +1,7 @@
 ---
-title: Two websites and one content system for a lighting and furniture maker
-summary: A Roanoke manufacturer with two brands, hotel lighting and outdoor site furniture, moved from old static sites to two catalogs fed by one content system its own staff run.
-client: A lighting and furniture manufacturer
+title: Two websites and the admin backend staff build on
+summary: Renaissance makes custom lighting and furniture in Roanoke. It sells under two brands. I built both websites and the admin backend its staff use to build on them. Staff now run it without me.
+client: A custom lighting and furniture maker
 client_name: Renaissance Contract Lighting & Furnishings
 signoff_by: Kyle Knight, studio decision (no written OK from the company)
 signoff_date: 2026-11-15
@@ -15,6 +15,7 @@ thumb: /case-studies/renaissance/img/hospitality-home.jpg
 thumb_alt: The Renaissance hospitality site's home page, with pendant lights over a hotel bar.
 thumb_link: https://www.rclfinc.com/
 tags: [Next.js, Sanity, Catalog, Content system]
+solutions_line: Each part is one tool on the [Solutions page](/solutions/).
 source: Facts from the two website repos (now owned by the company), their live sites and my design notes, checked November 15, 2026. "Unknown" means none of them shows it. Product pages shown; pages naming the client's customers are left out.
 ---
 
@@ -28,9 +29,9 @@ I did this work as a Renaissance employee, not as a Plumbline client engagement.
 
 ## The three parts in this series
 
-- **The hospitality site:** the main brand's catalog and portfolio, about 2,400 product pages.
-- **The site furnishings site:** 262 outdoor models in 13 categories, each with a spec sheet built on request.
-- **The content system:** one Studio that feeds both sites, with the tools staff use to bring products and photos in.
+- **Spec Catalog (site furnishings):** 262 outdoor models in 13 categories, each with a spec sheet built on request.
+- **Seat Playbook: staff run the site themselves (hospitality):** the main brand's catalog and portfolio, about 2,400 product pages.
+- **One Record, many places (the admin backend):** one Studio that feeds both sites, with the tools staff use to bring products and photos in.
 
 :::
 

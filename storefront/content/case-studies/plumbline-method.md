@@ -1,7 +1,7 @@
 ---
-title: The method behind every build
-summary: Every project starts from one template. It has to earn a yes before it is built, write down what "done" means, and pass the same automated gate on every change before a person merges it.
-client: Plumbline Studio (my own studio)
+title: How every build is run: done is written down before the build starts
+summary: Before I build, your client and I write down what done means. Nothing is sent in their name without a person pressing the button. Every change is checked the same way.
+client: My own studio
 visibility: public
 date: 2026-10-08
 role: Founder and builder
@@ -10,6 +10,9 @@ reaches: Every client project the studio builds
 order: 11
 series: studio-operating-system
 tags: [Method, Quality gates, Claude Code]
+listing: method
+card: 12
+solutions_line: [See how a job goes, start to finish](/solutions/#how).
 source: Facts from the plumbline-template repo, the client repos that use it, and the studio's blueprint records, checked November 15, 2026. "Unknown" means none of them shows it.
 ---
 
@@ -35,6 +38,7 @@ Every project starts from one template. Before anything is built it has to earn 
 - The important flows written as numbered steps a non-engineer can read, each ending with the one thing the system must never do.
 - Shortcuts recorded where they can be seen, instead of hidden.
 - No surprise emails, shares or invitations sent in anyone's name.
+- My AI helpers never send, post, pay or publish anything in anyone's name.
 
 :::
 

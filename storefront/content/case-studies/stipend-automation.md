@@ -1,7 +1,7 @@
 ---
-title: A stipend check that runs itself
-summary: Employees with a phone and internet stipend confirm a few times a year that they still qualify. The forms, reminders and escalation now go out on their own.
-client: A nonprofit staff platform
+title: Guided Workflow: a stipend check that runs itself
+summary: The process was written down, but someone had to chase every reply. Now the app sends each request, reminds every week, and tells the supervisor at two weeks.
+client: A nonprofit
 visibility: public
 date: 2026-10-22
 role: Outside developer
@@ -11,6 +11,8 @@ order: 31
 series: staff-platform-tools
 thumb: /case-studies/stipend-automation/img/form.jpg
 tags: [Django, ADP, Scheduled job]
+card: 7
+solutions_line: This is the [Guided Workflow](/solutions/#guided-workflow) on the Solutions page.
 source: Facts from the client repo's git history and pull requests, checked November 15, 2026. "Unknown" means the repo doesn't show it. Screenshots use fake demo data, with the client's name and logo blurred.
 ---
 

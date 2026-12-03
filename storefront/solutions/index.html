@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solutions for EOS Implementers · Plumbline Studio</title>
+<meta name="description" content="The walls EOS clients keep hitting, and the product I build for each one. Approvals first.">
+<link rel="canonical" href="https://plumblinestudio.dev/solutions/">
+<meta property="og:title" content="Solutions for EOS Implementers · Plumbline Studio">
+<meta property="og:description" content="The walls EOS clients keep hitting, and the product I build for each one. Approvals first.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://plumblinestudio.dev/solutions/">
+<meta property="og:image" content="https://plumblinestudio.dev/og/plumbline-studio-eos.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://plumblinestudio.dev/og/plumbline-studio-eos.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#2c1f33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/site.css">
+<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+<style>
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{transition:none!important;} }
+  body{margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 var(--f-body); -webkit-font-smoothing:antialiased;}
+  a{color:var(--accent-bright);}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+  .wrap{max-width:var(--col-text); margin:0 auto; padding-inline:24px;}
+  .wide{max-width:var(--col-wide); margin:0 auto; padding-inline:24px;}
+  p{max-width:var(--measure);}
+  header.hero{padding-bottom:var(--s7);}
+  h1{font:500 clamp(2.2rem,7vw,3.4rem)/1.12 var(--f-display); margin:0 0 var(--s5); text-wrap:balance;}
+  .lede{font-size:1.13rem; color:var(--muted); margin:0 0 var(--s4); text-wrap:pretty;}
+  .promise{font-weight:600; margin:0 0 var(--s6);}
+  .btns{display:flex; flex-wrap:wrap; gap:var(--s3);}
+  .cta{display:inline-flex; align-items:center; min-height:48px; background:var(--accent); color:var(--on-accent); font-weight:600; text-decoration:none; padding:0 28px; border-radius:var(--r-sm);}
+  .cta:hover{background:var(--accent-bright);}
+  .cta.ghost{background:transparent; color:var(--accent-bright); border:1px solid var(--accent);}
+  section{padding-block:var(--s8) var(--s1);}
+  h2{font:500 1.7rem/1.2 var(--f-display); margin:0 0 var(--s4); text-wrap:balance;}
+  .muted{color:var(--muted);}
+  /* the featured fix */
+  .feature{background:var(--surface); border:1px solid var(--accent); border-radius:var(--r-md); padding:var(--s6);}
+  .feature h2{font-size:2rem; margin-bottom:var(--s3);}
+  .feature .prob{font-size:1.12rem; font-weight:600; margin:0 0 var(--s4);}
+  .feature p{margin:0 0 var(--s3);}
+  .feature .turn{font:500 1.15rem/1.45 var(--f-display); color:var(--accent-bright); border-left:2px solid var(--accent); padding-left:var(--s4); margin:var(--s5) 0;}
+  /* the two views of one job */
+  .views{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr)); gap:var(--s4); margin-top:var(--s5);}
+  .view{background:var(--cream); color:var(--paper-ink); border-radius:var(--r-md); overflow:hidden; min-width:0;}
+  .view .vh{background:var(--paper); font:400 .74rem var(--f-mono); letter-spacing:.08em; text-transform:uppercase; color:var(--paper-accent); padding:var(--s2) var(--s4); border-bottom:1px solid var(--paper-line);}
+  .view .vb{padding:var(--s4);}
+  .view .vb b{display:block; font:500 1.05rem var(--f-display); margin-bottom:var(--s2);}
+  .view .row{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--s2); border-top:1px solid var(--paper-line); padding:var(--s3) 0; font-size:.92rem;}
+  .view .row span{min-width:0;}
+  .pill{font:600 .78rem var(--f-body); border:1px solid var(--paper-ink); border-radius:var(--r-pill); padding:2px 10px; white-space:nowrap;}
+  .pill.go{background:var(--paper-ink); color:var(--cream);}
+  .tag{font:400 .74rem var(--f-mono); color:var(--paper-muted); white-space:nowrap;}
+  .tag.wait{color:#9a4b2c;}
+  .tag.ok{color:#3f6b45;}
+  .sample{font-size:.82rem; color:var(--muted); margin-top:var(--s3);}
+  .steps.six{grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));}
+  /* the other fixes, grouped by EOS part */
+  .group{margin-top:var(--s7);}
+  .ghead .kicker{margin-bottom:var(--s1);}
+  .gh{font:500 1.35rem/1.25 var(--f-display); margin:0 0 var(--s4);}
+  .fixes{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:var(--s4);}
+  .fix{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); padding:var(--s5); min-width:0; display:flex; flex-direction:column; gap:var(--s2);}
+  .fix p{margin:0; font-size:.94rem;}
+  .fix .label{font:400 .72rem var(--f-mono); color:var(--accent); letter-spacing:.08em; text-transform:uppercase;}
+  .fix h3{font:500 1.3rem/1.25 var(--f-display); margin:0;}
+  .fix .prob{font-weight:600;}
+  .hear{color:var(--muted); font-style:italic;}
+  .hear span{font-style:normal; font:400 .72rem var(--f-mono); letter-spacing:.06em; text-transform:uppercase; color:var(--accent); margin-right:.4em;}
+  .fix .seen{color:var(--muted); font-size:.88rem; border-top:1px solid var(--line); padding-top:var(--s2); margin-top:auto;}
+  .jump{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr)); gap:var(--s3) var(--s5); font-size:.9rem;}
+  .jump div{display:flex; flex-direction:column; gap:2px;}
+  .jump b{font:400 .72rem var(--f-mono); color:var(--accent); letter-spacing:.08em; text-transform:uppercase;}
+  .jump a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--line); padding:3px 0;}
+  .jump a:hover{color:var(--accent-bright);}
+  .mini{font:400 .72rem var(--f-mono); color:var(--accent); letter-spacing:.08em; text-transform:uppercase; margin:0 0 var(--s2);}
+  .tool{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); padding:var(--s6); margin-bottom:var(--s5); scroll-margin-top:16px;}
+  .tool .label{font:400 .72rem var(--f-mono); color:var(--accent); letter-spacing:.08em; text-transform:uppercase; margin:0 0 var(--s2);}
+  .tool h3{font:500 1.6rem/1.2 var(--f-display); margin:0 0 var(--s3);}
+  .tool .prob{font-weight:600; font-size:1.05rem; margin:0 0 var(--s3);}
+  .tool .hear{margin:0 0 var(--s5);}
+  .tool-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr)); gap:var(--s5); margin-bottom:var(--s5);}
+  .how{margin:0; padding-left:1.3em;} .how li{margin:0 0 var(--s2); padding-left:.2em;}
+  .how li::marker{color:var(--accent); font-family:var(--f-mono);}
+  .fits ul{list-style:none; margin:0; padding:0;} .fits li{margin:0 0 var(--s2); font-size:.94rem;}
+  .fits li b{color:var(--ink);}
+  .feature .fits{margin-top:var(--s5);}
+  .proof-card{display:grid; grid-template-columns:minmax(0,180px) 1fr; gap:var(--s4); align-items:center; background:var(--deep); border:1px solid var(--line); border-radius:var(--r-md); padding:var(--s3); color:var(--ink); text-decoration:none; margin-top:var(--s4);}
+  .proof-card:hover{border-color:var(--accent);}
+  .proof-card img,.nothumb{width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top; border-radius:var(--r-sm); display:block; background:var(--cream);}
+  .nothumb{display:flex; align-items:center; justify-content:center; background:var(--surface);}
+  .nothumb i{width:14px; height:14px; background:var(--accent); transform:rotate(45deg);}
+  .pc{display:flex; flex-direction:column; gap:4px; font-size:.9rem; min-width:0;}
+  .pc b{font:500 1.08rem/1.3 var(--f-display);}
+  .pc span{color:var(--muted);} .pc .label{color:var(--accent); margin:0;} .pc .go{color:var(--accent-bright); font-weight:600;}
+  @media (max-width:520px){ .proof-card{grid-template-columns:1fr;} }
+
+  /* one card per product, opens in place */
+  .prods{display:flex; flex-direction:column; gap:var(--s3); margin-top:var(--s5);}
+  .prod{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); scroll-margin-top:56px; transition:border-color .15s;}
+  .prod:hover,.prod[open]{border-color:var(--accent);}
+  .prod summary{list-style:none; cursor:pointer; display:grid; grid-template-columns:132px minmax(0,1fr) 34px; gap:var(--s4); align-items:center; padding:var(--s4);}
+  .prod summary::-webkit-details-marker{display:none;}
+  .prod summary:focus-visible{outline:2px solid var(--accent); outline-offset:-2px; border-radius:var(--r-md);}
+  .sthumb{width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top; border-radius:var(--r-sm); background:var(--cream); display:block;}
+  .sthumb.nothumb{display:flex; align-items:center; justify-content:center; background:var(--deep);}
+  .stext{display:flex; flex-direction:column; gap:4px; min-width:0;}
+  .prod .label{font:400 .72rem var(--f-mono); color:var(--accent); letter-spacing:.08em; text-transform:uppercase; margin:0;}
+  .lead{margin-left:.8em; background:var(--accent); color:var(--on-accent); border-radius:var(--r-pill); padding:1px 8px; letter-spacing:.04em;}
+  .pname{font:500 1.45rem/1.2 var(--f-display); color:var(--ink);}
+  .pwhat{color:var(--ink); font-size:.98rem;}
+  .pprice{display:inline-block; margin-left:.6em; font:600 .78rem var(--f-body); color:var(--accent-bright); border:1px solid var(--line); border-radius:var(--r-pill); padding:1px 10px; vertical-align:middle; white-space:nowrap;}
+  .price-row{border-top:1px solid var(--line); margin-top:var(--s4); padding-top:var(--s4);}
+  .price-row p:last-child{margin:0;}
+  .ptable{width:100%; border-collapse:collapse; font-size:.95rem; margin-top:var(--s4);}
+  .ptable th,.ptable td{text-align:left; padding:10px 8px; border-bottom:1px solid var(--line); vertical-align:top;}
+  .ptable th{font:400 .72rem var(--f-mono); letter-spacing:.06em; text-transform:uppercase; color:var(--muted);}
+  .ptable a{color:var(--ink); text-decoration:none; font-weight:600;}
+  .ptable td.n{white-space:nowrap;}
+  .pfacts{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr)); gap:var(--s4); margin-top:var(--s4);}
+  .pfacts div{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); padding:var(--s4);}
+  .pfacts b{display:block; font:500 1.15rem var(--f-display); margin-bottom:var(--s1);}
+  .pfacts p{margin:0; color:var(--muted); font-size:.92rem;}
+  .pprob{color:var(--muted); font-size:.92rem;}
+  .pprob span{font:400 .7rem var(--f-mono); color:var(--accent); letter-spacing:.06em; text-transform:uppercase; margin-right:.4em;}
+  .ptog{width:32px; height:32px; border:1px solid var(--accent); border-radius:50%; position:relative; justify-self:end;}
+  .ptog::before,.ptog::after{content:""; position:absolute; left:50%; top:50%; width:12px; height:2px; background:var(--accent-bright); transform:translate(-50%,-50%); transition:transform .2s;}
+  .ptog::after{transform:translate(-50%,-50%) rotate(90deg);}
+  .prod[open] .ptog::after{transform:translate(-50%,-50%) rotate(0deg);}
+  .prod[open] summary{grid-template-columns:minmax(0,1fr) 34px; border-bottom:1px solid var(--line);}
+  .prod[open] summary .sthumb{display:none;}
+  .pbody{padding:var(--s5) var(--s6) var(--s6);}
+  .pbody > p{margin:0 0 var(--s3);}
+  .pbody .hear{margin-bottom:var(--s4);}
+  .pbody h4{font:500 1.2rem/1.3 var(--f-display); margin:var(--s6) 0 var(--s3);}
+  .pbody .turn{font:500 1.15rem/1.45 var(--f-display); color:var(--accent-bright); border-left:2px solid var(--accent); padding-left:var(--s4); margin:var(--s5) 0;}
+  .pbody .tool-grid{margin:var(--s5) 0 0;}
+  @media (max-width:560px){
+    .prod summary{grid-template-columns:84px minmax(0,1fr) 30px; gap:var(--s3); padding:var(--s3);}
+    .pname{font-size:1.2rem;} .pwhat{font-size:.92rem;} .pprob{display:none;}
+    .pbody{padding:var(--s4);}
+  }
+  .soon{margin-top:var(--s6); color:var(--muted); font-size:.95rem;}
+  .check{background:var(--deep); border:1px dashed var(--line); border-radius:var(--r-md); padding:var(--s6);}
+  .check p{margin:0;}
+  .note{background:var(--surface); border:1px dashed var(--line); border-radius:var(--r-md); padding:var(--s5) var(--s6); font-size:.98rem;}
+  .note p{margin:0 0 var(--s3);} .note p:last-child{margin:0;}
+  .note a{overflow-wrap:anywhere;}
+  footer{margin-top:var(--s8); border-top:1px solid var(--line); padding:var(--s6) 24px var(--s7); text-align:center; color:var(--muted); font-size:.88rem;}
+  footer p{margin:0 auto;}
+  footer .bob{display:inline-block; width:8px; height:8px; background:var(--accent); transform:rotate(45deg); margin-bottom:var(--s3);}
+  footer .tagline{font:500 1.15rem var(--f-display); color:var(--accent); margin:0 auto var(--s2);}
+  footer .area{font-size:.82rem; margin-top:var(--s2);}
+</style>
+</head>
+<body>
+<div style="position:relative">
+<header class="top wide">
+  <a class="brand" href="/">Plumbline <b>Studio</b></a>
+  <a class="book" href="https://calendly.com/plumblinestudio/30min" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/plumblinestudio/30min'});return false;}">Book a call</a><nav class="links" aria-label="Site"><a href="/solutions/" aria-current="page">Solutions</a><a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/">Proof</a><a href="/resources/">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a></nav>
+</header>
+<header class="hero wrap">
+  <div class="plumb" aria-hidden="true"><div class="line"></div><div class="bob"></div></div>
+  <p class="kicker">For EOS Implementers</p>
+  <h1>The wall your client keeps hitting has a fix.</h1>
+  <p class="lede">You coach the people. Some walls are not about people. They are a missing tool. Here are the ones I see most, and the product I build for each. Tap a product to see how it works.</p>
+  <p class="promise">I don’t teach EOS. I don’t replace you. Your client stays yours.</p>
+  <p class="muted" style="font-size:.95rem">Built for the kinds of companies Implementers coach most: IT firms, contractors, accounting firms, home services, manufacturers, dental and care practices, agencies and distributors.</p>
+  <div class="btns"><a class="cta btn" href="#products">See the products</a><a class="cta ghost btn" href="https://calendly.com/plumblinestudio/30min">Book 30 minutes</a></div>
+</header>
+</div>
+
+<main class="wrap">
+  <section id="products">
+    <p class="kicker">The products</p>
+    <h2>One product for each wall</h2>
+    <p class="muted">Each card names a wall an Implementer hears in a session and the product that fixes it. Open one to see how it works, where you see it, and the real build behind it.</p>
+    <div class="prods">
+      <details class="prod" id="approvals">
+        <summary><img class="sthumb" src="/solutions/img/approvals.jpg" alt="" loading="lazy"><span class="stext"><span class="label">Issues<span class="lead">Most asked for</span></span><span class="pname">Approvals Portal<span class="pprice">From $6,000</span></span><span class="pwhat">A private page where customers see the specs, ask questions and say yes.</span><span class="pprob"><span>The wall</span> Jobs stall waiting on the customer’s yes. Project managers and customers are not on the same page.</span></span><span class="ptog" aria-hidden="true"></span></summary>
+        <div class="pbody">
+          <p class="hear"><span>You hear</span> “Half our open jobs are waiting on the customer to approve drawings. We chase them by email, and we go back and forth for weeks on what they want.”</p>
+          <p><b>What I build.</b> One private link per job. The customer sees what is waiting on them, approves drawings and specs, and confirms what they need from what you offer. Reminders go out until they do. The team keeps working in its own tracker.</p>
+                <p class="turn">That isn’t a people problem. It’s a missing tool. So you say, “I know a guy.”</p>
+    <h4>Every project company runs the same six steps</h4>
+    <p class="muted">Contractors, home services, agencies, fabricators, custom makers and sign shops all call them something different. The steps are the same. Most jobs stall at the last one.</p>
+    <div class="steps six">
+        <div><b>Pick</b><p>The customer chooses from what you offer: finishes, materials, options. Trade words: selections.</p></div>
+        <div><b>Show</b><p>You show exactly what you will make: a drawing, a sample or a proof. Submittals, shop drawings, proofs.</p></div>
+        <div><b>Answer</b><p>The customer says yes, yes with notes, or change it. Approved, approved as noted, revise and resubmit.</p></div>
+        <div><b>Lock</b><p>The yes is written down, and the clock starts. Sign-off, acknowledgment, order confirmation.</p></div>
+        <div><b>Change</b><p>Anything new after that is a priced change. Change order.</p></div>
+        <div><b>Remind</b><p>Someone chases what is still waiting. This is where most jobs break.</p></div>
+    </div>
+
+    <h4>One job, two views</h4>
+    <p class="muted">What the customer sees on their private link, and what your client’s team sees for every job at once.</p>
+    <div class="views">
+      <div class="view">
+        <div class="vh">What the customer sees</div>
+        <div class="vb">
+          <b>Job 1042: kitchen remodel</b>
+          <div class="row"><span>Waiting on you: 2 items. Please answer by Dec 10.</span></div>
+          <div class="row"><span>Cabinets: white oak</span><span><span class="pill go">Approve</span> <span class="pill">Ask for a change</span></span></div>
+          <div class="row"><span>Floor plan, version B</span><span><span class="pill go">Approve</span> <span class="pill">Approve with notes</span></span></div>
+          <div class="row"><span>Tile layout</span><span class="tag ok">Approved Nov 28</span></div>
+        </div>
+      </div>
+      <div class="view">
+        <div class="vh">What your team sees</div>
+        <div class="vb">
+          <b>All jobs: 14 approvals open</b>
+          <div class="row"><span>Job 1042: 2 waiting, 6 days</span><span class="tag wait">Crew on hold</span></div>
+          <div class="row"><span>Job 1039: plan approved today</span><span class="tag ok">Crew booked</span></div>
+          <div class="row"><span>Job 1031: customer asked to change the tile</span><span class="tag">Back to design</span></div>
+          <div class="row"><span>Reminders sent this week</span><span class="tag">9</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="sample">A sample job, not a real customer.</p>
+
+          <div class="tool-grid"><div class="fits"><p class="mini">Where you see it</p><ul><li><b>Contractors.</b> The crew is ready to build the kitchen. The owner has not picked the cabinets yet. The job sits for a week while the office calls and texts.</li><li><b>Agencies.</b> The ad is done. The client needs to say yes. The email gets lost, and the launch date slips.</li><li><b>Home services.</b> A roofer sends a quote. The homeowner says yes by text and then goes quiet. The crew does not know if the job is on.</li></ul></div></div>
+          <div class="price-row"><p class="mini">What it costs</p><p><b>$6,000 to $12,000 to build.</b>  Care plan from $400 a month, only if you want it.</p></div>
+          <a class="proof-card" href="/case-studies/fabricator-order-portal/"><img src="/solutions/img/approvals.jpg" alt="A customer's order page. The lead time has not started yet. Sample data." loading="lazy"><span class="pc"><span class="label">Real build</span><b>Customer approvals for a commercial fabricator</b><span>A commercial fabricator. Each customer gets a private link to their order. The lead time starts the day they confirm, so a due date means something. Live with real customers.</span><span class="go">Read the case study →</span></span></a>
+        </div>
+      </details>
+      <details class="prod" id="catalog">
+        <summary><img class="sthumb" src="/solutions/img/catalog.jpg" alt="" loading="lazy"><span class="stext"><span class="label">Vision</span><span class="pname">Spec Catalog<span class="pprice">From $7,500</span></span><span class="pwhat">Every product you make, with its options and a spec sheet to print.</span><span class="pprob"><span>The wall</span> Customers ask for things you don’t make, so every job starts from scratch.</span></span><span class="ptog" aria-hidden="true"></span></summary>
+        <div class="pbody">
+          <p class="hear"><span>You hear</span> “We end up redesigning it on the phone. Half our quoting time is figuring out what they mean.”</p>
+          <p><b>What I build.</b> A catalog of what you really make, with the options and finishes you offer, and a spec sheet a buyer can print. Buyers pick from what you can do.</p>
+          
+          <div class="tool-grid"><div><p class="mini">How it works</p><ol class="how"><li>List what you really make, with the sizes, finishes and options you offer.</li><li>Each item gets its own page and a spec sheet a buyer can print.</li><li>Buyers pick from what you offer and send a clean request.</li><li>Your team quotes from a real model, not a guess on the phone.</li></ol></div><div class="fits"><p class="mini">Where you see it</p><ul><li><b>Distributors.</b> A plumber calls to ask if a valve fits their pipe. The counter staff digs for the sheet. The phone line backs up.</li><li><b>Manufacturers.</b> A buyer asks for a size you do not make. Sales spends an hour on a call just to say no.</li><li><b>Home services.</b> A homeowner asks which furnaces you install and what they cost. The office has to look it up and call back.</li></ul></div></div>
+          <div class="price-row"><p class="mini">What it costs</p><p><b>$7,500 to $15,000 to build.</b>  Care plan from $400 a month, only if you want it.</p></div>
+          <a class="proof-card" href="/case-studies/renaissance-site-furnishings/"><img src="/solutions/img/catalog.jpg" alt="The outdoor furniture catalog, grouped by kind of product." loading="lazy"><span class="pc"><span class="label">Real build</span><b>A product catalog for a custom lighting and furniture maker</b><span>Renaissance Contract Lighting &amp; Furnishings. 262 outdoor models in 13 categories, 34 finishes, and a spec sheet on every product page. A landscape architect can specify without a phone call.</span><span class="go">Read the case study →</span></span></a>
+        </div>
+      </details>
+      <details class="prod" id="intake">
+        <summary><img class="sthumb" src="/solutions/img/intake.jpg" alt="" loading="lazy"><span class="stext"><span class="label">Vision</span><span class="pname">Smart Intake<span class="pprice">From $3,000</span></span><span class="pwhat">A front door that sends good fits through and turns the rest away kindly.</span><span class="pprob"><span>The wall</span> The wrong leads eat the week, and the right ones wait.</span></span><span class="ptog" aria-hidden="true"></span></summary>
+        <div class="pbody">
+          <p class="hear"><span>You hear</span> “We quote jobs we never wanted. Leads go to whoever is free, not whoever fits.”</p>
+          <p><b>What I build.</b> A front door with one path for each kind of work you want. It asks only what you need, sorts the lead, and sends it to the right seat. It turns the rest away kindly.</p>
+          
+          <div class="tool-grid"><div><p class="mini">How it works</p><ol class="how"><li>One door for each kind of work you want.</li><li>A short form asks only what you need to know.</li><li>Good fits go straight to the right person.</li><li>The rest get a kind no, so no one spends an hour on them.</li></ol></div><div class="fits"><p class="mini">Where you see it</p><ul><li><b>IT firms (MSPs).</b> A one-person shop books a sales call. The IT firm only serves offices of 20 or more. That hour is gone.</li><li><b>Law firms.</b> People call about cases the firm does not take. The front desk spends all day on calls that go nowhere.</li><li><b>Home services.</b> Calls come in from towns outside the service area. The office books visits the techs cannot reach.</li></ul></div></div>
+          <div class="price-row"><p class="mini">What it costs</p><p><b>$3,000 to $6,000 to build.</b>  Care plan from $200 a month, only if you want it.</p></div>
+          <a class="proof-card" href="/case-studies/maker-storefront/"><img src="/solutions/img/intake.jpg" alt="The shop's start-a-project form. Names blurred." loading="lazy"><span class="pc"><span class="label">Real build</span><b>Smart intake for a custom metal and wood shop</b><span>A custom metal and wood shop. Three doors over one intake, so the wrong work is turned away before it costs an hour.</span><span class="go">Read the case study →</span></span></a>
+        </div>
+      </details>
+      <details class="prod" id="hiring">
+        <summary><img class="sthumb" src="/solutions/img/seatjob.jpg" alt="" loading="lazy"><span class="stext"><span class="label">People</span><span class="pname">Seat to Post<span class="pprice">From $3,500</span></span><span class="pwhat">An approved seat becomes a job post, in one queue.</span><span class="pprob"><span>The wall</span> Filling an open seat drags on.</span></span><span class="ptog" aria-hidden="true"></span></summary>
+        <div class="pbody">
+          <p class="hear"><span>You hear</span> “The new seat was approved a month ago, and the job post still isn’t up.”</p>
+          <p><b>What I build.</b> One queue from an approved seat to a posted job. HR confirms the details, the app drafts the job description, and it goes to the next person with one click.</p>
+          
+          <div class="tool-grid"><div><p class="mini">How it works</p><ol class="how"><li>A new seat is approved.</li><li>It lands in one HR queue, not someone's inbox.</li><li>HR confirms the title, pay and duties. The job description drafts itself.</li><li>One click sends it on to be posted.</li></ol></div><div class="fits"><p class="mini">Where you see it</p><ul><li><b>Contractors.</b> The team agreed to hire a new project manager. Six weeks later, there is still no job ad. One person carries every job.</li><li><b>Dental and care practices.</b> The dental office agreed to add a hygienist. Nobody wrote the ad. Patients wait weeks for a cleaning.</li><li><b>Multi-location businesses.</b> A new store opens next month. The manager job is approved, but no post is up yet.</li></ul></div></div>
+          <div class="price-row"><p class="mini">What it costs</p><p><b>$3,500 to $6,000 to build.</b>  Care plan from $200 a month, only if you want it.</p></div>
+          <a class="proof-card" href="/case-studies/hr-position-finalization/"><img src="/solutions/img/seatjob.jpg" alt="The HR queue of approved positions. Sample data." loading="lazy"><span class="pc"><span class="label">Real build</span><b>Seat to job posting for a nonprofit's HR team</b><span>A nonprofit’s HR team. Approved positions now wait in one queue, and the job description drafts itself from what HR confirms.</span><span class="go">Read the case study →</span></span></a>
+        </div>
+      </details>
+      <details class="prod" id="playbook">
+        <summary><img class="sthumb" src="/solutions/img/playbook.jpg" alt="" loading="lazy"><span class="stext"><span class="label">People</span><span class="pname">Seat Playbook<span class="pprice">From $4,000</span></span><span class="pwhat">Each seat's steps in plain words, kept next to the work.</span><span class="pprob"><span>The wall</span> Know-how walks out the door when people leave.</span></span><span class="ptog" aria-hidden="true"></span></summary>
+        <div class="pbody">
+          <p class="hear"><span>You hear</span> “Only one person knows how to do that, and she’s out this week.”</p>
+          <p><b>What I build.</b> One place where each seat’s steps and numbers live, in words the team can change without calling a developer.</p>
+          
+          <div class="tool-grid"><div><p class="mini">How it works</p><ol class="how"><li>Write down each seat's steps in plain words, with pictures.</li><li>Keep the steps next to the tool the seat uses.</li><li>The team changes the steps themselves. No developer needed.</li><li>A new person learns the seat from it in days, not months.</li></ol></div><div class="fits"><p class="mini">Where you see it</p><ul><li><b>Accounting firms.</b> The person who ran payroll for 30 clients leaves. Nobody knows the steps for each client.</li><li><b>IT firms (MSPs).</b> The tech who knew every client's network quits. All the notes were in their head.</li><li><b>Distributors.</b> The buyer who knew which vendor to call for each part retires. Orders slow down for months.</li></ul></div></div>
+          <div class="price-row"><p class="mini">What it costs</p><p><b>$4,000 to $8,000 to build.</b>  Care plan from $250 a month, only if you want it.</p></div>
+          <a class="proof-card" href="/case-studies/renaissance-hospitality/"><img src="/solutions/img/playbook.jpg" alt="The lighting brand's home page, which staff now run themselves." loading="lazy"><span class="pc"><span class="label">Real build</span><b>Staff who run their own website, with a 13-page handbook</b><span>Renaissance. Staff now run both websites themselves, with a 13-page handbook. It was built so they would not need the builder.</span><span class="go">Read the case study →</span></span></a>
+        </div>
+      </details>
+      <details class="prod" id="scorecard">
+        <summary><span class="sthumb nothumb" aria-hidden="true"><i></i></span><span class="stext"><span class="label">Data</span><span class="pname">Auto Scorecard<span class="pprice">From $4,000</span></span><span class="pwhat">The weekly numbers fill themselves before the meeting.</span><span class="pprob"><span>The wall</span> The weekly numbers are typed in by hand, and no one trusts them.</span></span><span class="ptog" aria-hidden="true"></span></summary>
+        <div class="pbody">
+          <p class="hear"><span>You hear</span> “Monday morning is me copying numbers into a spreadsheet.”</p>
+          <p><b>What I build.</b> Each number pulled from where it already lives, like QuickBooks, the field app or the phone system. Each owner checks their number before the meeting.</p>
+          
+          <div class="tool-grid"><div><p class="mini">How it works</p><ol class="how"><li>List each weekly number and where it lives today.</li><li>Connect each place, like QuickBooks or the job app.</li><li>The numbers fill in before the weekly meeting.</li><li>Each owner checks their number and flags anything odd.</li></ol></div><div class="fits"><p class="mini">Where you see it</p><ul><li><b>Home services.</b> Every Monday the office manager counts calls, jobs and sales by hand. If they are out sick, there are no numbers.</li><li><b>IT firms (MSPs).</b> Someone copies ticket counts from one screen into a spreadsheet each week. It takes an hour and has typos.</li><li><b>Dental and care practices.</b> The office manager adds up new patients and missed visits by hand before the weekly meeting.</li></ul></div></div>
+          <div class="price-row"><p class="mini">What it costs</p><p><b>$4,000 to $8,000 to build.</b>  Care plan from $300 a month, only if you want it.</p></div>
+          <a class="proof-card" href="/answers/stop-filling-the-scorecard-by-hand/"><span class="nothumb" aria-hidden="true"><i></i></span><span class="pc"><span class="label">Real build</span><b>How a Scorecard fills itself</b><span>The closest build: a fabricator’s tool that reads each estimate and fills the empty fields in their tracker, and never types over what a person entered. The method is written up on this site.</span><span class="go">Read how it works →</span></span></a>
+        </div>
+      </details>
+      <details class="prod" id="one-truth">
+        <summary><img class="sthumb" src="/solutions/img/truth.jpg" alt="" loading="lazy"><span class="stext"><span class="label">Data</span><span class="pname">One Truth<span class="pprice">From $3,500</span></span><span class="pwhat">One rule for each number, checked every day.</span><span class="pprob"><span>The wall</span> Two systems give two answers for the same number.</span></span><span class="ptog" aria-hidden="true"></span></summary>
+        <div class="pbody">
+          <p class="hear"><span>You hear</span> “Sales says 40 jobs. Accounting says 32. Which one is right?”</p>
+          <p><b>What I build.</b> Pick one rule. Rewire the data to follow it. Add a check that catches a mistake the day it shows up.</p>
+          
+          <div class="tool-grid"><div><p class="mini">How it works</p><ol class="how"><li>Find every place the number lives.</li><li>Agree on one rule for what it means.</li><li>Rewire the data to follow that rule.</li><li>A daily check flags a mismatch the day it shows up.</li></ol></div><div class="fits"><p class="mini">Where you see it</p><ul><li><b>Contractors.</b> The job schedule is on a whiteboard, in a spreadsheet and in the project manager's phone. All three show different dates.</li><li><b>Multi-location businesses.</b> Each store keeps its own price list. A customer gets two prices for the same thing.</li><li><b>Accounting firms.</b> Client due dates live in email, a sheet and the tax software. One of them gets missed.</li></ul></div></div>
+          <div class="price-row"><p class="mini">What it costs</p><p><b>$3,500 to $6,000 to build.</b>  Care plan from $250 a month, only if you want it.</p></div>
+          <a class="proof-card" href="/case-studies/fabricator-order-portal/"><img src="/solutions/img/truth.jpg" alt="The tracker gains new columns and keeps every old one. Sample data." loading="lazy"><span class="pc"><span class="label">Real build</span><b>One rule for due dates at a commercial fabricator</b><span>A commercial fabricator. Due dates were moved to start when the customer confirms. 171 cells were rewired on the live tracker, and all 39 open jobs kept their date to the day.</span><span class="go">Read the case study →</span></span></a>
+        </div>
+      </details>
+      <details class="prod" id="meeting-notes">
+        <summary><span class="sthumb nothumb" aria-hidden="true"><i></i></span><span class="stext"><span class="label">Issues</span><span class="pname">Meeting to Done<span class="pprice">From $2,500</span></span><span class="pwhat">Meeting to-dos land in your tools, each with an owner.</span><span class="pprob"><span>The wall</span> To-dos from the weekly meeting fall through the cracks.</span></span><span class="ptog" aria-hidden="true"></span></summary>
+        <div class="pbody">
+          <p class="hear"><span>You hear</span> “We agreed on that two weeks ago. Who had it?”</p>
+          <p><b>What I build.</b> Record the meeting. AI pulls out the to-dos, decisions and issues and puts them in the tool the team already uses.</p>
+          
+          <div class="tool-grid"><div><p class="mini">How it works</p><ol class="how"><li>Record the meeting on a pocket recorder or the call app.</li><li>AI pulls out the to-dos, decisions and issues.</li><li>They land in the tool the team already uses, each with an owner.</li><li>Next week, each to-do is done or it shows up again.</li></ol></div><div class="fits"><p class="mini">Where you see it</p><ul><li><b>Agencies.</b> The team agrees to fix a client's ad. Nobody writes down who will do it. Next week it is still broken.</li><li><b>Law firms.</b> The partners decide to change how they bill. A month later, nothing has changed.</li><li><b>Nonprofits.</b> The board decides to call ten donors. Nobody knows who is calling whom.</li></ul></div></div>
+          <div class="price-row"><p class="mini">What it costs</p><p><b>$2,500 to $4,000 to build.</b> Or $1,500 when added to another build. Care plan from $150 a month, only if you want it.</p></div>
+          <a class="proof-card" href="/resources/pocket-recorder-and-ai/"><span class="nothumb" aria-hidden="true"><i></i></span><span class="pc"><span class="label">Real build</span><b>How my own shop turns calls into to-dos</b><span>My own shop runs this way. A pocket recorder and AI turn every call into to-dos, decisions and open issues. It is written up on Resources.</span><span class="go">Read how it works →</span></span></a>
+        </div>
+      </details>
+      <details class="prod" id="guided-workflow">
+        <summary><img class="sthumb" src="/solutions/img/workflow.jpg" alt="" loading="lazy"><span class="stext"><span class="label">Process</span><span class="pname">Guided Workflow<span class="pprice">From $5,000</span></span><span class="pwhat">Your written process, run by the tool, with reminders.</span><span class="pprob"><span>The wall</span> The process is written down, but no one follows it.</span></span><span class="ptog" aria-hidden="true"></span></summary>
+        <div class="pbody">
+          <p class="hear"><span>You hear</span> “It’s in the binder. No one opens the binder.”</p>
+          <p><b>What I build.</b> The process runs inside the tool. It sends the request, reminds people, and tells the supervisor when something stalls.</p>
+          
+          <div class="tool-grid"><div><p class="mini">How it works</p><ol class="how"><li>Turn the steps in the binder into a flow inside the tool.</li><li>The tool sends each request to the right person.</li><li>It reminds them every week until it is done.</li><li>If it stalls, the supervisor hears about it.</li></ol></div><div class="fits"><p class="mini">Where you see it</p><ul><li><b>Accounting firms.</b> The month-end close has 20 steps on paper. The manager still asks each person, one by one, if they are done.</li><li><b>Dental and care practices.</b> New patient setup is written down. Someone still has to chase the forms, the insurance and the first visit.</li><li><b>Contractors.</b> The job closeout list exists. The project manager still calls each crew boss to get the final papers.</li></ul></div></div>
+          <div class="price-row"><p class="mini">What it costs</p><p><b>$5,000 to $9,000 to build.</b>  Care plan from $300 a month, only if you want it.</p></div>
+          <a class="proof-card" href="/case-studies/stipend-automation/"><img src="/solutions/img/workflow.jpg" alt="The stipend check screen, with who has answered and who is waiting. Sample data." loading="lazy"><span class="pc"><span class="label">Real build</span><b>A stipend check that runs itself, for a nonprofit</b><span>A nonprofit. A stipend check now runs itself: it sends each request, reminds every week, tells the supervisor at two weeks, and lets HR and Finance know when someone finishes.</span><span class="go">Read the case study →</span></span></a>
+        </div>
+      </details>
+      <details class="prod" id="secure-intake">
+        <summary><img class="sthumb" src="/solutions/img/docintake.jpg" alt="" loading="lazy"><span class="stext"><span class="label">Process</span><span class="pname">Safe Doc Drop<span class="pprice">From $4,500</span></span><span class="pwhat">A one-time link for sensitive papers, so they never sit in email.</span><span class="pprob"><span>The wall</span> Sensitive papers travel by email.</span></span><span class="ptog" aria-hidden="true"></span></summary>
+        <div class="pbody">
+          <p class="hear"><span>You hear</span> “Vendors email us their bank details, and we keep them forever.”</p>
+          <p><b>What I build.</b> A link that works once. Papers are checked, then deleted on a schedule, and every view is logged.</p>
+          
+          <div class="tool-grid"><div><p class="mini">How it works</p><ol class="how"><li>Send a link that works once.</li><li>The person uploads their papers there, not by email.</li><li>Your team checks them and copies only what it needs.</li><li>The papers are deleted on a schedule, and every view is logged.</li></ol></div><div class="fits"><p class="mini">Where you see it</p><ul><li><b>Accounting firms.</b> Clients email tax forms and bank statements. Those files sit in inboxes for years.</li><li><b>Law firms.</b> Clients send medical records and photo IDs by email. Anyone who opens that inbox can see them.</li><li><b>Financial advisors.</b> A new client emails a picture of their driver's license and their account numbers to sign up.</li></ul></div></div>
+          <div class="price-row"><p class="mini">What it costs</p><p><b>$4,500 to $8,000 to build.</b>  Care plan from $300 a month, only if you want it.</p></div>
+          <a class="proof-card" href="/case-studies/vendor-enrollment/"><img src="/solutions/img/docintake.jpg" alt="The vendor sign-up screen. Sample data." loading="lazy"><span class="pc"><span class="label">Real build</span><b>Safe vendor sign-up for a nonprofit's finance team</b><span>A nonprofit’s finance team. No bank or tax numbers are stored, and the papers are deleted 7 days after setup.</span><span class="go">Read the case study →</span></span></a>
+        </div>
+      </details>
+      <details class="prod" id="one-record">
+        <summary><img class="sthumb" src="/solutions/img/onerecord.jpg" alt="" loading="lazy"><span class="stext"><span class="label">Process</span><span class="pname">One Record<span class="pprice">From $5,000</span></span><span class="pwhat">Type it once, and it changes everywhere.</span><span class="pprob"><span>The wall</span> The same thing is typed into two or three places.</span></span><span class="ptog" aria-hidden="true"></span></summary>
+        <div class="pbody">
+          <p class="hear"><span>You hear</span> “We changed the price in three places and missed one.”</p>
+          <p><b>What I build.</b> One record that feeds every place it shows up, so a change is made once.</p>
+          
+          <div class="tool-grid"><div><p class="mini">How it works</p><ol class="how"><li>Find the info that is typed into more than one place.</li><li>Make one record for it.</li><li>Every place reads from that one record.</li><li>Change it once, and it changes everywhere.</li></ol></div><div class="fits"><p class="mini">Where you see it</p><ul><li><b>IT firms (MSPs).</b> A new client is typed into the ticket system and then again into billing. One typo means a wrong bill.</li><li><b>Home services.</b> The office types each job into the scheduling app and then again into the books.</li><li><b>Distributors.</b> Every order is typed into the order system and then again into the shipping system.</li></ul></div></div>
+          <div class="price-row"><p class="mini">What it costs</p><p><b>$5,000 to $10,000 to build.</b>  Care plan from $300 a month, only if you want it.</p></div>
+          <a class="proof-card" href="/case-studies/renaissance-content-system/"><img src="/solutions/img/onerecord.jpg" alt="One content system feeding two websites." loading="lazy"><span class="pc"><span class="label">Real build</span><b>One content system for two websites</b><span>Renaissance. A product sold under both brands is one record, edited once. 99.7% of old photos were matched to the right project.</span><span class="go">Read the case study →</span></span></a>
+        </div>
+      </details>
+      <details class="prod" id="one-rock">
+        <summary><img class="sthumb" src="/solutions/img/rock.jpg" alt="" loading="lazy"><span class="stext"><span class="label">Traction</span><span class="pname">Rock Build<span class="pprice">From $5,000</span></span><span class="pwhat">One small build, sized to finish a 90-day Rock.</span><span class="pprob"><span>The wall</span> A 90-day priority is stuck because the tool it needs doesn’t exist.</span></span><span class="ptog" aria-hidden="true"></span></summary>
+        <div class="pbody">
+          <p class="hear"><span>You hear</span> “That Rock rolled over again.”</p>
+          <p><b>What I build.</b> One small job, shaped around the Rock, at a fixed price, done inside the quarter, with a note every week.</p>
+          
+          <div class="tool-grid"><div><p class="mini">How it works</p><ol class="how"><li>Name the Rock and the tool it is waiting on.</li><li>Shape one small job that fits inside the quarter.</li><li>A fixed price, and a short note in writing every week.</li><li>Done and handed back before the quarter ends.</li></ol></div><div class="fits"><p class="mini">Where you see it</p><ul><li><b>Accounting firms.</b> The 90-day goal is to set up new clients in one week. There is no tool to collect their papers, so the goal stalls.</li><li><b>Contractors.</b> The 90-day goal is to see each job's profit every week. Nothing pulls the numbers, so it never gets done.</li><li><b>Dental and care practices.</b> The 90-day goal is to cut missed visits in half. There is no simple way to send reminders and track them.</li></ul></div></div>
+          <div class="price-row"><p class="mini">What it costs</p><p><b>$5,000 to $12,000 to build.</b> One fixed price, set before I start. Care plan from $250 a month, only if you want it.</p></div>
+          <a class="proof-card" href="/case-studies/staff-platform-tools/"><img src="/solutions/img/rock.jpg" alt="A staff screen from one of the three tools. Sample data." loading="lazy"><span class="pc"><span class="label">Real build</span><b>Three tools in three weeks for a nonprofit</b><span>A nonprofit. Three tools landed on Oct 22, Oct 28 and Nov 5, each with its own tests, and each handed back to the client’s own developer.</span><span class="go">Read the case study →</span></span></a>
+        </div>
+      </details>
+    </div>
+    <p class="soon">Also in the works: a front-desk inbox for calls, texts and messages, and an owner dashboard. They join this page when they ship.</p>
+  </section>
+
+  <section id="tool-or-people">
+    <div class="check">
+      <p class="kicker">Is it a tool problem?</p>
+      <h2>Not every wall needs a tool</h2>
+      <p>A tool fits when the same work is typed twice, when numbers show up late or wrong, or when customers wait on your client’s team. If the wall is about people, roles or trust, that is your work, not mine. I will say so.</p>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <p class="kicker">What it costs</p>
+    <h2>Prices you can see before we talk</h2>
+    <p>Every build gets one fixed price, agreed in writing before I start. These are the usual ranges.</p>
+    <div class="pfacts">
+      <div><b>$500 to $2,000</b><p>A short diagnostic if we need one. It counts toward the build.</p></div>
+      <div><b>$2,500 to $15,000</b><p>The build. One fixed price for one tool.</p></div>
+      <div><b>From $150 a month</b><p>A care plan, only if you want it. Each month you see what I checked and fixed.</p></div>
+    </div>
+    <table class="ptable"><thead><tr><th>Product</th><th>To build</th><th>Care from</th></tr></thead><tbody>
+      <tr><td><a href="#approvals">Approvals Portal</a></td><td class="n">$6,000 to $12,000</td><td class="n">$400 a month</td></tr>
+      <tr><td><a href="#catalog">Spec Catalog</a></td><td class="n">$7,500 to $15,000</td><td class="n">$400 a month</td></tr>
+      <tr><td><a href="#intake">Smart Intake</a></td><td class="n">$3,000 to $6,000</td><td class="n">$200 a month</td></tr>
+      <tr><td><a href="#hiring">Seat to Post</a></td><td class="n">$3,500 to $6,000</td><td class="n">$200 a month</td></tr>
+      <tr><td><a href="#playbook">Seat Playbook</a></td><td class="n">$4,000 to $8,000</td><td class="n">$250 a month</td></tr>
+      <tr><td><a href="#scorecard">Auto Scorecard</a></td><td class="n">$4,000 to $8,000</td><td class="n">$300 a month</td></tr>
+      <tr><td><a href="#one-truth">One Truth</a></td><td class="n">$3,500 to $6,000</td><td class="n">$250 a month</td></tr>
+      <tr><td><a href="#meeting-notes">Meeting to Done</a></td><td class="n">$2,500 to $4,000</td><td class="n">$150 a month</td></tr>
+      <tr><td><a href="#guided-workflow">Guided Workflow</a></td><td class="n">$5,000 to $9,000</td><td class="n">$300 a month</td></tr>
+      <tr><td><a href="#secure-intake">Safe Doc Drop</a></td><td class="n">$4,500 to $8,000</td><td class="n">$300 a month</td></tr>
+      <tr><td><a href="#one-record">One Record</a></td><td class="n">$5,000 to $10,000</td><td class="n">$300 a month</td></tr>
+      <tr><td><a href="#one-rock">Rock Build</a></td><td class="n">$5,000 to $12,000</td><td class="n">$250 a month</td></tr>
+    </tbody></table>
+    <p class="muted" style="margin-top:var(--s4)">Bigger jobs are split into smaller ones, each with its own price. <a href="/how-a-build-runs/">How a build runs →</a></p>
+  </section>
+
+  <section id="how">
+    <p class="kicker">How it goes</p>
+    <h2>Four steps, and you stay the coach</h2>
+    <div class="steps">
+      <div><b>You send a short intro note.</b><p>Two lines about the client and the wall.</p></div>
+      <div><b>We look at the wall together.</b><p>In the Orchestrator. It is free.</p></div>
+      <div><b>One small job.</b><p>A fixed price, and a short note from me every week.</p></div>
+      <div><b>It is handed back.</b><p>The client owns it. With their okay, you hear how it went.</p></div>
+    </div>
+  </section>
+
+  <section id="intro">
+    <p class="kicker">The two-minute intro</p>
+    <h2>Seen one of these walls this week? Send this.</h2>
+    <p class="muted">Copy it as is. Put in the names. Send it to your client’s Integrator.</p>
+    <div class="note">
+      <p>Hi [name],</p>
+      <p>I’d like you to meet Kyle Knight at Plumbline Studio. He builds the tools a company’s plan needs, like a place where customers approve their jobs. He doesn’t coach. I still do that.</p>
+      <p>Start here. It’s free: <a href="https://orchestrator.plumblinestudio.dev/?eos=on">https://orchestrator.plumblinestudio.dev/?eos=on</a></p>
+      <p>Tell it what is stuck, and it maps it in your words. If a build would help, Kyle takes it from there.</p>
+      <p>[Your name]</p>
+    </div>
+    <p class="muted" style="margin-top:var(--s4)">Want to talk first? <a href="https://calendly.com/plumblinestudio/30min">Book 30 minutes</a> or read <a href="/partners/">how we work together</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <span class="bob" aria-hidden="true"></span>
+  <p class="tagline">Build it true.</p>
+  <p>Plumbline Studio LLC · Roanoke, Virginia · kyle@plumblinestudio.dev</p>
+  <p class="area"><a href="/about/">Meet Kyle</a> · <a href="/trust/">Trust</a> · Own a business? <a href="/owners/">Start here</a>.</p>
+  <p class="credit">EOS® and the EOS terms on this page, like Rocks, Scorecard, IDS and Integrator, belong to EOS Worldwide, LLC. I use them only to say who I work with and where a tool fits. Plumbline Studio is not part of EOS Worldwide and does not teach EOS.</p>
+</footer>
+<script>
+(function(){
+  function openFromHash(){
+    var h=location.hash.slice(1); if(!h) return;
+    var el=document.getElementById(h);
+    if(el&&el.tagName==='DETAILS'){ el.open=true; setTimeout(function(){ el.scrollIntoView({block:'start'}); },0); }
+  }
+  window.addEventListener('hashchange',openFromHash); openFromHash();
+  document.querySelectorAll('details.prod').forEach(function(d){
+    d.addEventListener('toggle',function(){ if(d.open&&history.replaceState){ history.replaceState(null,'','#'+d.id); } });
+  });
+})();
+</script>
+
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a95101c74d0f4101aeef196ecb64de1e"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,16 +1,17 @@
 ---
 title: The Factory, one container for the whole studio
 summary: The studio's tools, client work and AI workers folded into one Docker container and one Django app, with one gate and one set of rules. Five of nine build phases are done.
-client: Plumbline Studio (my own studio)
+client: My own studio
 visibility: public
 date: 2026-11-11
 role: Founder and builder, with a swarm of AI agents
 stack: Python · Django · Postgres · Docker
-reaches: The studio today; AI consultants later
+reaches: The studio today
 order: 12
 series: studio-operating-system
 thumb: /case-studies/plumbline-factory/img/desk.jpg
 tags: [Django, Docker, AI agents]
+listing: behind
 source: Facts from the plumbline-factory repo, its Linear project and the studio's blueprint and worker records, checked November 15, 2026. "Unknown" means none of them shows it. Screenshots use the app's test data, not real clients.
 ---
 
@@ -26,7 +27,7 @@ The studio ran on a dozen separate tools: a dashboard, a client portal, a CRM, a
 
 ### After
 
-One container runs one app with five places: a Desk for what needs me today, a Board, Clients, the Factory itself, and Staff for the AI workers. Every older tool is being folded in as a module with the same shape. A Control Room holds the switches, the worker roster and the audit log. The plan is to sell it later as one container per AI consultant.
+One container runs one app with five places: a Desk for what needs me today, a Board, Clients, the Factory itself, and Staff for the AI workers. Every older tool is being folded in as a module with the same shape. A Control Room holds the switches, the worker roster and the audit log.
 
 :::
 

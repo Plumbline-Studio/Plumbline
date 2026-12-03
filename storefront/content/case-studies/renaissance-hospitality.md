@@ -1,7 +1,7 @@
 ---
-title: A hospitality catalog staff can run themselves
-summary: The main brand's old static site became a 2,400-product catalog and 210-project portfolio on one content system, with copy and imagery the company's own staff now edit.
-client: A lighting and furniture manufacturer
+title: Seat Playbook: staff run their own website, no developer needed
+summary: Every change to the old site needed a developer. Now staff add and change 2,400 products and 210 projects themselves. A 13-page handbook shows them how. It was built so they would not need me.
+client: A custom lighting and furniture maker
 client_name: Renaissance Contract Lighting & Furnishings
 signoff_by: Kyle Knight, studio decision (no written OK from the company)
 signoff_date: 2026-11-15
@@ -15,6 +15,9 @@ series: renaissance
 thumb: /case-studies/renaissance-hospitality/img/pendants.jpg
 thumb_link: https://www.rclfinc.com/
 tags: [Next.js, Sanity, Catalog]
+card: 5
+solutions_line: This is the [Seat Playbook](/solutions/#playbook) on the Solutions page.
+eos_note: Seat is a term of EOS Worldwide. I am not an EOS Implementer.
 source: Facts from the renaissance-hospitality repo (now owned by the company), its handoff notes and the live site, checked November 15, 2026. "Unknown" means none of them shows it.
 ---
 
@@ -36,10 +39,10 @@ A catalog of about 2,400 products across lighting, furniture and fine art, a por
 
 ## What the company got
 
+- A 13-page staff handbook, and the code, hosting and content system in their own accounts.
 - Products and projects they can add and change themselves.
 - A portfolio that only shows a project once it is ready: staged on purpose, with a hero image.
 - Photos upscaled and cleaned up inside the Studio, with one-click undo.
-- A 13-page staff handbook, and the code, hosting and content system in their own accounts.
 
 :::
 

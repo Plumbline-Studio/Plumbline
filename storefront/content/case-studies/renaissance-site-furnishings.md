@@ -1,7 +1,7 @@
 ---
-title: An outdoor furniture catalog built for specifiers
-summary: A FrontPage-era site became a 262-model catalog for landscape architects and public agencies, with a spec sheet for every product built on request.
-client: A lighting and furniture manufacturer
+title: Spec Catalog: buyers pick from what the maker really makes
+summary: Buyers asked for things the shop does not make. Now 262 outdoor models sit in 13 groups, each with a spec sheet a buyer can print. A landscape architect can choose without a phone call.
+client: A custom lighting and furniture maker
 client_name: Renaissance Contract Lighting & Furnishings
 signoff_by: Kyle Knight, studio decision (no written OK from the company)
 signoff_date: 2026-11-15
@@ -15,6 +15,8 @@ series: renaissance
 thumb: /case-studies/renaissance-site-furnishings/img/products.jpg
 thumb_link: https://www.rclfsitefurnishings.com/
 tags: [Next.js, Sanity, PDF]
+card: 2
+solutions_line: This is the [Spec Catalog](/solutions/#catalog) on the Solutions page.
 source: Facts from the renaissance-site-furnishings repo (now owned by the company), the shared content schemas and the live site, checked November 15, 2026. "Unknown" means none of them shows it.
 ---
 

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Factory, one container for the whole studio — Plumbline Studio</title>
+<title>The Factory, one container for the whole studio · Plumbline Studio</title>
 <meta name="description" content="The studio's tools, client work and AI workers folded into one Docker container and one Django app, with one gate and one set of rules. Five of nine build phases are done.">
 <link rel="canonical" href="https://plumblinestudio.dev/case-studies/plumbline-factory/">
-<meta property="og:title" content="The Factory, one container for the whole studio — Plumbline Studio">
+<meta property="og:title" content="The Factory, one container for the whole studio · Plumbline Studio">
 <meta property="og:description" content="The studio's tools, client work and AI workers folded into one Docker container and one Django app, with one gate and one set of rules. Five of nine build phases are done.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://plumblinestudio.dev/case-studies/plumbline-factory/">
@@ -40,7 +40,7 @@
     "name": "Plumbline Studio",
     "url": "https://plumblinestudio.dev/"
    },
-   "about": "Plumbline Studio (my own studio)"
+   "about": "My own studio"
   },
   {
    "@type": "BreadcrumbList",
@@ -54,8 +54,8 @@
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "Case studies",
-     "item": "https://plumblinestudio.dev/case-studies/"
+     "name": "Resources",
+     "item": "https://plumblinestudio.dev/resources/"
     },
     {
      "@type": "ListItem",
@@ -84,14 +84,14 @@
 <body>
 <header class="top wide">
   <a class="brand" href="/">Plumbline <b>Studio</b></a>
-  <a class="book" href="https://calendly.com/plumblinestudio/30min">Book a call</a><nav class="links" aria-label="Site"><a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/" aria-current="page">Proof</a><a href="/resources/">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a></nav>
+  <a class="book" href="https://calendly.com/plumblinestudio/30min">Book a call</a><nav class="links" aria-label="Site"><a href="/solutions/">Solutions</a><a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/" aria-current="page">Proof</a><a href="/resources/">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a></nav>
 </header>
 <main class="wrap case">
   <div class="plumb" aria-hidden="true"><div class="line"></div><div class="bob"></div></div>
-  <a class="back" href="/case-studies/">← All case studies</a>
+  <a class="back" href="/resources/">← All resources</a>
   <p class="back">Part of the series <a href="/case-studies/studio-operating-system/">The studio's own operating system</a></p>
   <header class="case-head">
-    <p class="eyebrow">Plumbline Studio (my own studio)</p>
+    <p class="eyebrow">My own studio</p>
     <h1>The Factory, one container for the whole studio</h1>
     <p class="lede">The studio's tools, client work and AI workers folded into one Docker container and one Django app, with one gate and one set of rules. Five of nine build phases are done.</p>
   </header>
@@ -102,7 +102,7 @@
   </div>
   <div class="glance" aria-label="At a glance"><div class="fact"><b>5 of 9</b><span>build phases closed</span></div><div class="fact"><b>942</b><span>test functions</span></div><div class="fact"><b>8</b><span>modules</span></div></div>
   <figure class="lead-shot"><a class="shot" href="/case-studies/plumbline-factory/img/desk.jpg"><img src="/case-studies/plumbline-factory/img/desk.jpg" alt="" loading="lazy"></a><figcaption>The Desk: one queue of what needs me. Here a worker suggested filing a document, and the Factory refused to move it because Drive is connected read-only. Test data.</figcaption></figure>
-  <dl class="meta"><div><dt>Client</dt><dd>Plumbline Studio (my own studio)</dd></div><div><dt>Role</dt><dd>Founder and builder, with a swarm of AI agents</dd></div><div><dt>Landed</dt><dd>Nov 11, 2026</dd></div><div><dt>Stack</dt><dd>Python · Django · Postgres · Docker</dd></div><div><dt>Reaches</dt><dd>The studio today; AI consultants later</dd></div><div><dt>Naming</dt><dd>Anonymized until the client signs off</dd></div></dl>
+  <dl class="meta"><div><dt>Client</dt><dd>My own studio</dd></div><div><dt>Role</dt><dd>Founder and builder, with a swarm of AI agents</dd></div><div><dt>Landed</dt><dd>Nov 11, 2026</dd></div><div><dt>Stack</dt><dd>Python · Django · Postgres · Docker</dd></div><div><dt>Reaches</dt><dd>The studio today</dd></div><div><dt>Naming</dt><dd>My own studio</dd></div></dl>
   <nav class="toc" aria-label="On this page"><span>On this page</span><a href="#the-story">The story</a><a href="#the-blueprint">The blueprint</a><a href="#what-it-looks-like">What it looks like</a></nav>
   <article class="body" id="the-story" data-current="plain">
 <div class="version" data-version="plain">
@@ -113,7 +113,7 @@
 <p>The studio ran on a dozen separate tools: a dashboard, a client portal, a CRM, a document sorter, a set of AI workers on their own schedules. Each lived in its own repo with its own rules, and each drifted on its own.</p>
 </div>
 <div class="after"><span class="lab">After</span>
-<p>One container runs one app with five places: a Desk for what needs me today, a Board, Clients, the Factory itself, and Staff for the AI workers. Every older tool is being folded in as a module with the same shape. A Control Room holds the switches, the worker roster and the audit log. The plan is to sell it later as one container per AI consultant.</p>
+<p>One container runs one app with five places: a Desk for what needs me today, a Board, Clients, the Factory itself, and Staff for the AI workers. Every older tool is being folded in as a module with the same shape. A Control Room holds the switches, the worker roster and the audit log.</p>
 </div>
 </div>
 <h2>What it gives the studio</h2>
@@ -149,11 +149,12 @@
 <figure><a class="shot" href="/case-studies/plumbline-factory/img/blueprint.jpg"><img src="/case-studies/plumbline-factory/img/blueprint.jpg" alt="A blueprint in the Factory" loading="lazy"></a><figcaption>A blueprint inside the Factory: its terms, its conditions with evidence, and the worthiness check beside it. Test data.</figcaption></figure>
 <figure><a class="shot" href="/case-studies/plumbline-factory/img/control.jpg"><img src="/case-studies/plumbline-factory/img/control.jpg" alt="The Control Room" loading="lazy"></a><figcaption>The Control Room: switches, the worker roster, integrations and the audit log. Secret values are never shown here.</figcaption></figure>
   </article>
-  <section class="series"><h2>The rest of the series</h2><hr class="rule"><p>Part of <a href="/case-studies/studio-operating-system/">The studio's own operating system</a>.</p><div class="parts"><a class="part" href="/case-studies/plumbline-method/"><b>The method behind every build</b><span>Every project starts from one template. It has to earn a yes before it is built, write down what &quot;done&quot; means, and pass the same automated gate on every change before a person merges it.</span></a><a class="part" href="/case-studies/plumb-bob/"><b>Plumb-bob, a checker that asks whether it should exist</b><span>A GitHub Action that checks a change in three layers, from &quot;does it work?&quot; to &quot;should it exist this way?&quot;. It is built and released, and honestly not yet reliable enough to gate client work.</span></a><a class="part" href="/case-studies/ai-staff/"><b>AI staff that never act in my name</b><span>A roster of AI workers, each with a written contract of what it may read, write and must stop before, plus a memory that carries every session into the next.</span></a></div></section>
+  <section class="series"><h2>The rest of the series</h2><hr class="rule"><p>Part of <a href="/case-studies/studio-operating-system/">The studio's own operating system</a>.</p><div class="parts"><a class="part" href="/case-studies/plumbline-method/"><b>How every build is run: done is written down before the build starts</b><span>Before I build, your client and I write down what done means. Nothing is sent in their name without a person pressing the button. Every change is checked the same way.</span></a><a class="part" href="/case-studies/plumb-bob/"><b>Plumb-bob, a checker that asks whether it should exist</b><span>A GitHub Action that checks a change in three layers, from &quot;does it work?&quot; to &quot;should it exist this way?&quot;. It is built and released, and honestly not yet reliable enough to gate client work.</span></a><a class="part" href="/case-studies/ai-staff/"><b>AI staff that never act in my name</b><span>A roster of AI workers, each with a written contract of what it may read, write and must stop before, plus a memory that carries every session into the next.</span></a></div></section>
   <p class="source">Facts from the plumbline-factory repo, its Linear project and the studio's blueprint and worker records, checked November 15, 2026. &quot;Unknown&quot; means none of them shows it. Screenshots use the app's test data, not real clients. <a href="/content/case-studies/plumbline-factory.md">Get this case study as Markdown</a>.</p>
 <section class="ctaband">
   <h2>Got a workflow like this?</h2>
   <a class="cta" href="https://calendly.com/plumblinestudio/30min">Book the free 30-minute scoping call</a>
+  <p>Coach an EOS client who hits this wall? <a href="/solutions/#intro">Send me the two-minute intro note.</a></p>
 </section>
 </main>
 <footer>

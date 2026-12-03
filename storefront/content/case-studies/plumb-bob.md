@@ -1,7 +1,7 @@
 ---
 title: Plumb-bob, a checker that asks whether it should exist
 summary: A GitHub Action that checks a change in three layers, from "does it work?" to "should it exist this way?". It is built and released, and honestly not yet reliable enough to gate client work.
-client: Plumbline Studio (my own studio)
+client: My own studio
 visibility: public
 date: 2026-10-01
 role: Founder and builder
@@ -10,6 +10,7 @@ reaches: Open source; not yet in any client's CI
 order: 13
 series: studio-operating-system
 tags: [TypeScript, Testing, AI agents, Open source]
+listing: behind
 source: Facts from the public Plumb-bob repo, its evaluation history and the client repos' CI settings, checked November 15, 2026. "Unknown" means none of them shows it.
 ---
 
