@@ -99,13 +99,13 @@ Plumbline Studio is not part of EOS Worldwide.
 1. Bring one job for one client. The client is named up front and stays the partner's.
 2. A 30-minute scoping call, then a one-page scope: what gets built, what "done" means,
    the price and the start week.
-3. The partner signs and pays; Kyle builds and tests, with a written note every week.
+3. The partner signs; the partner or their client pays half to start and half at handover; Kyle builds and tests, with a written note every week.
 4. Handover: the working tool, plain-language notes and a walkthrough the partner can
    present as their own.
 
 Pilot first: one small job, then a short partner agreement. Price is stated per job on
 the scope; no hourly rate is published. You set your client's price. Changes are quoted
-in writing and paid before work starts. No referral fees or revenue share. 12-month
+in writing and approved before work starts. No referral fees or revenue share. 12-month
 no-poach of the partner's client; 30 days of fixes for anything that fails the agreed
 test; liability capped at the fees for the job; 30 days' notice to end the partnership.
 Details: https://plumblinestudio.dev/partners/
@@ -140,7 +140,7 @@ Roanoke. Details: https://plumblinestudio.dev/owners/
 ## How a build runs
 
 Free 30-minute call, then a one-page scope that defines "done" and fixes the price,
-paid in advance, then the build (AI drafts and checks; a person reviews and merges;
+paid half to start and half at handover, then the build (AI drafts and checks; a person reviews and merges;
 nothing is sent in the client's name by an AI), then handover with notes and a
 walkthrough. Details: https://plumblinestudio.dev/how-a-build-runs/
 
