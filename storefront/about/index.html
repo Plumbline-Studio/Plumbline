@@ -86,6 +86,35 @@
   .checks li{padding:var(--s3) 0 var(--s3) 22px; position:relative; border-top:1px solid var(--line);}
   .checks li:first-child{border-top:0;}
   .checks li::before{content:""; position:absolute; left:2px; top:1.25em; width:7px; height:7px; background:var(--accent); transform:rotate(45deg);}
+  .sixgrid{display:grid; grid-template-columns:1fr 1fr; gap:var(--s4); margin:var(--s5) 0 var(--s5);}
+  .sixgrid .grp{display:flex; flex-direction:column; gap:var(--s2);}
+  .sixgrid .lab{font:600 .78rem/1.35 var(--f-body); color:var(--accent); border-top:1px solid var(--accent); padding-top:var(--s2); margin:0; order:2;}
+  .sixgrid ol{list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--s2);}
+  .sixgrid li{border:1px solid var(--line); border-radius:var(--r-sm); padding:var(--s3) var(--s2); text-align:center; background:var(--surface);}
+  .sixgrid .first li{background:var(--accent); border-color:var(--accent); color:var(--on-accent);}
+  .sixgrid li span{display:block; font:400 .68rem var(--f-mono); letter-spacing:.06em; color:var(--accent);}
+  .sixgrid .first li span{color:var(--on-accent); opacity:.75;}
+  .sixgrid li b{display:block; font-weight:600; margin:2px 0;}
+  .sixgrid li small{display:block; font-size:.78rem; line-height:1.35; color:var(--muted);}
+  .sixgrid .first li small{color:var(--on-accent); opacity:.8;}
+  @media (max-width:640px){ .sixgrid{grid-template-columns:1fr;} }
+  ol.six{padding:0; margin:0; list-style:none; counter-reset:six;}
+  ol.six li{counter-increment:six; padding:var(--s3) 0 var(--s3) 36px; position:relative; border-top:1px solid var(--line); max-width:40em;}
+  ol.six li:first-child{border-top:0;}
+  ol.six li::before{content:counter(six); position:absolute; left:0; top:var(--s3); font:400 .85rem/1.9 var(--f-mono); color:var(--accent);}
+  .ladder{list-style:none; padding:0 0 var(--s5) 26px; margin:var(--s4) 0 0; position:relative;}
+  .ladder::before{content:""; position:absolute; left:5px; top:0; bottom:10px; width:1px; background:linear-gradient(to bottom, var(--line), var(--accent));}
+  .ladder::after{content:""; position:absolute; left:0; bottom:0; width:11px; height:11px; background:var(--accent); transform:rotate(45deg);}
+  .ladder li{display:grid; grid-template-columns:24px minmax(0,1fr) auto; gap:var(--s1) var(--s3); align-items:start; padding:var(--s3) 0; border-top:1px solid var(--line);}
+  .ladder li:first-child{border-top:0;}
+  .ladder .n{font:400 .85rem/1.6 var(--f-mono); color:var(--accent);}
+  .ladder b{display:block;}
+  .ladder p{margin:2px 0 0; color:var(--muted); font-size:.95rem;}
+  .st{font:600 .68rem var(--f-body); letter-spacing:.06em; text-transform:uppercase; border-radius:var(--r-pill); padding:3px 10px; white-space:nowrap; margin-top:3px;}
+  .st.done{background:var(--ink); color:var(--bg);}
+  .st.now{background:var(--accent); color:var(--on-accent);}
+  .st.later{border:1px solid var(--line); color:var(--muted);}
+  @media (max-width:520px){ .ladder li{grid-template-columns:20px minmax(0,1fr);} .ladder .st{grid-column:2; justify-self:start;} }
 </style>
 <script type="application/ld+json">
 {
@@ -124,14 +153,89 @@
 <header class="hero wrap">
   <div class="plumb" aria-hidden="true"><div class="line"></div><div class="bob"></div></div>
   <p class="kicker">Meet Kyle</p>
-  <h1>A real person, with a real track record.</h1>
+  <h1>I find what the rest depends on. Then I build it.</h1>
   <div class="me">
     <img src="/kyle.jpg" alt="Kyle Knight" width="120" height="120">
-    <p>I'm Kyle Knight. I run Plumbline Studio LLC from Roanoke, Virginia. Integrators bring me what is stuck. Visionaries and EOS Implementers send them my way. I build the tool, test it and hand it back.</p>
+    <p>I'm Kyle Knight. I run Plumbline Studio LLC in Roanoke, Virginia.</p>
   </div>
-  <p class="lede">I spent 16 years fixing how companies run: sales, operations, products and grants. Now I build the tools that keep the fix in place.</p>
+  <p class="lede">People bring me problems with a lot of moving parts. Before I build anything, I look for the one thing the rest depends on. Then I build the tool that holds it up. Then I hand it over, so it runs without me.</p>
 </header>
 </div>
+
+<section class="wrap" id="how">
+  <p class="kicker">How I work</p>
+  <h2>Six steps. The first three come before any build.</h2>
+  <div class="sixgrid" role="img" aria-label="Six steps. Before any build: Understand, Question, Line up. The build: Design, Build, Hand off.">
+    <div class="grp first">
+      <ol><li><span>STEP 1</span><b>Understand</b><small>your world and goal</small></li><li><span>STEP 2</span><b>Question</b><small>find what it rests on</small></li><li><span>STEP 3</span><b>Line up</b><small>money, people, tools</small></li></ol>
+      <p class="lab">Before any build: this is where most of the value is</p>
+    </div>
+    <div class="grp">
+      <ol><li><span>STEP 4</span><b>Design</b><small>written plan first</small></li><li><span>STEP 5</span><b>Build</b><small>test at checkpoints</small></li><li><span>STEP 6</span><b>Hand off</b><small>it runs without me</small></li></ol>
+      <p class="lab">The build: how the answer lasts</p>
+    </div>
+  </div>
+  <ol class="six">
+    <li><b>Understand.</b> I step into your world first. What are you trying to get done, and who is it for?</li>
+    <li><b>Question.</b> I ask "what do you mean by that?" a lot. It is not a test. It is how we find what is real, and what everything else rests on.</li>
+    <li><b>Line up.</b> Money, people and tools have to agree. When one changes, the others change too. I make them fit.</li>
+    <li><b>Design.</b> I write the plan down before I build. Who does what. What the tool does. What "done" looks like.</li>
+    <li><b>Build.</b> I build it and test it. You see it at each checkpoint, so nothing is a surprise.</li>
+    <li><b>Hand off.</b> You own it. Your team runs it. It keeps working after I leave.</li>
+  </ol>
+  <div class="quotebox"><p>Most of the value shows up in the first three steps. The build is how it lasts.</p></div>
+</section>
+
+<section class="wrap" id="name">
+  <p class="kicker">Why the name</p>
+  <h2>A plumb line shows what is true.</h2>
+  <p>A plumb line is a string with a weight on the end. Builders hang it next to a wall. The weight pulls the string straight down, so it shows if the wall is straight too. It doesn't argue. It just shows.</p>
+  <p>There is a story about this in the Bible. God shows the prophet Amos a plumb line held up against a wall (Amos 7:7-8). The wall looked fine. The line showed it wasn't.</p>
+  <p>That's the job I want. Not to make a business look right. To check if it is, and help fix what isn't.</p>
+  <h2 style="margin-top:var(--s6)">Build it true.</h2>
+  <p>To me, "Build it true" means a thing should be what it says it is.</p>
+  <ul class="plain">
+    <li>A business should make money the way it says it does.</li>
+    <li>A tool should do the job it says it does, without eating your time or attention.</li>
+    <li>A promise should have something real under it.</li>
+  </ul>
+  <p>A tool that takes your time or attention isn't finished yet.</p>
+</section>
+
+<section class="wrap" id="ask">
+  <p class="kicker">Where I learned to ask</p>
+  <h2>I studied the Bible. It taught me to read slowly.</h2>
+  <p>I have a degree in Bible from Taylor University. It shaped how I work more than any job title. You learn to ask: What does this word mean here? What is the writer taking for granted? Does the end really follow from the start?</p>
+  <p>I ask the same things about a business plan, a process or a spreadsheet. A lot of problems hide in a word everyone uses but no one has pinned down.</p>
+</section>
+
+<section class="wrap" id="for">
+  <p class="kicker">What I build for</p>
+  <h2>Owners shouldn't have to hold everything up.</h2>
+  <p>In a lot of good businesses, the owner is the system. Every answer, every okay and every fix runs through one person. That puts a ceiling on how big the business can get.</p>
+  <p>I build systems so a business can grow past what one person can carry. What people know gets written down. Everyday choices get made without the owner. Work moves on its own. The owner can still see all of it.</p>
+  <p>I want the same thing for my own studio. I am building it so it could run without me too.</p>
+</section>
+
+<section class="wrap" id="ai">
+  <p class="kicker">About AI</p>
+  <h2>AI is a tool. I use it when it earns its place.</h2>
+  <p>I build with AI every day. It lets one person do the work of a small team. But I take it out when it doesn't help. Sometimes a simple rule does the job better. It costs less, and it never makes things up.</p>
+  <p>The point is never the tool. The point is what you can do now that you couldn't do before.</p>
+</section>
+
+<section class="wrap" id="today">
+  <p class="kicker">Where Plumbline is today</p>
+  <h2>I test my own studio the same way I test yours.</h2>
+  <ol class="ladder">
+    <li><span class="n">1</span><div><b>Can I build it?</b><p>Yes. Real tools, used by real teams.</p></div><span class="st done">Done</span></li>
+    <li><span class="n">2</span><div><b>Can I build it again and again?</b><p>Yes. Every build follows the same written steps.</p></div><span class="st done">Done</span></li>
+    <li><span class="n">3</span><div><b>Does it run as a business?</b><p>The pieces are built. I am joining them now.</p></div><span class="st now">In progress</span></li>
+    <li><span class="n">4</span><div><b>Do the right people keep finding it?</b><p>Working on it now, with EOS Implementers.</p></div><span class="st now">In progress</span></li>
+    <li><span class="n">5</span><div><b>Could someone else run it?</b><p>Later. That is the last step for me too.</p></div><span class="st later">Later</span></li>
+  </ol>
+  <p class="muted" style="font-size:.92rem">You can see the limits. That's on purpose. It's the same reason my case studies show them.</p>
+</section>
 
 <section class="wrap" id="path">
   <p class="kicker">Where I come from</p>
@@ -146,25 +250,6 @@
     <div class="r"><span class="y">2010 to 2014</span><div><b>HOODZ and Republic Services</b><p>Built sales for a franchise. Helped land a $2.1M recycling contract in Roanoke.</p></div></div>
   </div>
   <p class="muted" style="margin-top:var(--s4)">B.A., Taylor University. Certified Scrum Product Owner and ScrumMaster.</p>
-</section>
-
-<section class="wrap" id="crew">
-  <p class="kicker">How Plumbline runs</p>
-  <h2>One builder, with a crew of AI helpers</h2>
-  <p>I lead every build and sign off on every change. AI helpers do much of the legwork. Each one has one job, and each one is clearly AI.</p>
-  <div class="points">
-    <div class="point"><b>Finding partners</b><p>Looks for firms I could build for, and drafts notes. I say yes before anything goes out.</p></div>
-    <div class="point"><b>Building</b><p>Drafts code and tests it. A person reviews every change before it goes in.</p></div>
-    <div class="point"><b>Keeping you informed</b><p>Writes the weekly note, so you always know what changed.</p></div>
-    <div class="point"><b>Checking the work</b><p>Checks each build against its scope before I hand it over.</p></div>
-  </div>
-  <p class="muted">I'm building Plumbline to run like a real company, with a scorecard and a weekly check. Some of that crew is still being built. I review everything it makes.</p>
-</section>
-
-<section class="wrap" id="believe">
-  <p class="kicker">What I believe</p>
-  <h2>Build it true.</h2>
-  <p>A good tool should make people more able, not more stuck. I build so a business can grow past what its owner can carry alone. If a tool steals people's time or attention, it isn't done yet.</p>
 </section>
 
 <section class="wrap" id="check">
