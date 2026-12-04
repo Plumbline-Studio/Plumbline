@@ -107,6 +107,14 @@
   .pc span{color:var(--muted);} .pc .label{color:var(--accent); margin:0;} .pc .go{color:var(--accent-bright); font-weight:600;}
   @media (max-width:520px){ .proof-card{grid-template-columns:1fr;} }
 
+  /* operating systems: their own class of product */
+  .osband{background:var(--deep); border:1px solid var(--accent); border-radius:var(--r-md); padding:var(--s5) var(--s4);}
+  .osband .prod{background:var(--surface);}
+  .soon-os{opacity:.78; border-style:dashed;}
+  .soon-os:hover{border-color:var(--line);}
+  .soon-os .sumrow{display:grid; grid-template-columns:132px minmax(0,1fr); gap:var(--s4); align-items:center; padding:var(--s4);}
+  .lead.dim{background:transparent; color:var(--accent-bright); border:1px solid var(--accent);}
+  @media (max-width:520px){ .soon-os .sumrow{grid-template-columns:1fr;} .osband{padding:var(--s4) var(--s3);} }
   /* one card per product, opens in place */
   .prods{display:flex; flex-direction:column; gap:var(--s3); margin-top:var(--s5);}
   .prod{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); scroll-margin-top:56px; transition:border-color .15s;}
@@ -361,13 +369,13 @@
     <p class="soon">Also in the works: a front-desk inbox for calls, texts and messages, and an owner dashboard. They join this page when they ship.</p>
   </section>
 
-  <section id="systems">
-    <p class="kicker">Ready-made systems</p>
-    <h2>Whole systems you can buy and run yourself</h2>
-    <p class="muted">These are finished systems, not custom builds. You buy one, it sets itself up on your own hosting, and a guided setup walks you through the rest.</p>
+  <section id="systems" class="osband">
+    <p class="kicker">Operating systems</p>
+    <h2>Whole systems you buy once and run yourself</h2>
+    <p class="muted">An operating system is not a single tool. It runs a whole kind of business. You buy it once, it sets itself up on your own hosting, and a guided setup walks you through the rest. Each one is built from parts, so we add or take away what your business needs. Each one comes with a free guide that shows exactly what it does.</p>
     <div class="prods">
       <details class="prod" id="toolwright">
-        <summary><img class="sthumb" src="/toolwright/img/home.png" alt="" loading="lazy"><span class="stext"><span class="label">System<span class="lead">New</span></span><span class="pname">Toolwright<span class="pprice">$4,950 once</span></span><span class="pwhat">The whole back office for an AI build business, under your own name.</span><span class="pprob"><span>The wall</span> Your client work lives in ten tools, and every new client eats your time.</span></span><span class="ptog" aria-hidden="true"></span></summary>
+        <summary><img class="sthumb" src="/toolwright/img/home.png" alt="" loading="lazy"><span class="stext"><span class="label">Operating system<span class="lead">Ready now</span></span><span class="pname">Toolwright<span class="pprice">$4,950 once</span></span><span class="pwhat">The whole back office for an AI build business, under your own name.</span><span class="pprob"><span>The wall</span> Your client work lives in ten tools, and every new client eats your time.</span></span><span class="ptog" aria-hidden="true"></span></summary>
         <div class="pbody">
           <p><b>What you get.</b> Clients, jobs, the written yes, invoices, a client portal and the posts that go out when a job is done, in one place. It runs on your own hosting and shows your brand, not ours.</p>
           <div class="tool-grid"><div><p class="mini">From purchase to set up</p><ol class="how"><li>Buy it and pay the first half.</li><li>Open your setup link and paste your hosting key. Your own copy is made for you.</li><li>A seven-step guide walks you through your AI model, Stripe, email, calendar and brand.</li><li>Run one practice job, then pay the second half and go live.</li></ol></div><div class="fits"><p class="mini">Who it is for</p><ul><li><b>AI builders.</b> You sell tools to small businesses and run the business side by hand.</li><li><b>Agencies.</b> You want one system for every client, and the right to resell it.</li><li><b>EOS Implementers.</b> An EOS pack is there for those who hold their own license.</li></ul></div></div>
@@ -375,6 +383,8 @@
           <a class="proof-card" href="/toolwright/"><img src="/toolwright/img/stage-board.png" alt="The Toolwright stage board. Practice data." loading="lazy"><span class="pc"><span class="label">See it</span><b>Toolwright, the AI Builder OS</b><span>Plumbline Studio runs on it every day. Read the free 15-page guide to see if it is right for you.</span><span class="go">See the product page →</span></span></a>
         </div>
       </details>
+      <div class="prod soon-os" id="tree-service-os"><div class="sumrow"><span class="sthumb nothumb" aria-hidden="true"><i></i></span><span class="stext"><span class="label">Operating system<span class="lead dim">Coming soon</span></span><span class="pname">Tree Service OS</span><span class="pwhat">Quotes, crews, jobs and follow-ups for a tree care company, in one place.</span></span></div></div>
+      <div class="prod soon-os" id="tradesmith-os"><div class="sumrow"><span class="sthumb nothumb" aria-hidden="true"><i></i></span><span class="stext"><span class="label">Operating system<span class="lead dim">Coming soon</span></span><span class="pname">Tradesmith OS</span><span class="pwhat">Orders, supplies, customers and the phones for a trade or supply business, in one place.</span></span></div></div>
     </div>
   </section>
 
