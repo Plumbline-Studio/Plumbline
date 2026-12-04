@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operating systems · Plumbline Studio</title>
+<meta name="description" content="Whole business systems you buy once and run on your own hosting. Each one sets itself up, walks you through setup, and comes with a free guide. Toolwright is ready now.">
+<link rel="canonical" href="https://plumblinestudio.dev/operating-systems/">
+<meta property="og:title" content="Operating systems · Plumbline Studio">
+<meta property="og:description" content="Whole business systems you buy once and run on your own hosting. Each one sets itself up, walks you through setup, and comes with a free guide. Toolwright is ready now.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://plumblinestudio.dev/operating-systems/">
+<meta property="og:image" content="https://plumblinestudio.dev/og/plumbline-studio-eos.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://plumblinestudio.dev/og/plumbline-studio-eos.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#2c1f33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/site.css">
+<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+<style>
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{transition:none!important;} }
+  body{margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 var(--f-body); -webkit-font-smoothing:antialiased;}
+  a{color:var(--accent-bright);}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+  .wrap{max-width:var(--col-text); margin:0 auto; padding-inline:24px;}
+  .wide{max-width:var(--col-wide); margin:0 auto; padding-inline:24px;}
+  p{max-width:var(--measure);}
+  header.hero{padding-bottom:var(--s7);}
+  h1{font:500 clamp(2.2rem,7vw,3.4rem)/1.12 var(--f-display); margin:0 0 var(--s5); text-wrap:balance;}
+  .lede{font-size:1.13rem; color:var(--muted); margin:0 0 var(--s4); text-wrap:pretty;}
+  .promise{font-weight:600; margin:0 0 var(--s6);}
+  .btns{display:flex; flex-wrap:wrap; gap:var(--s3);}
+  .cta{display:inline-flex; align-items:center; min-height:48px; background:var(--accent); color:var(--on-accent); font-weight:600; text-decoration:none; padding:0 28px; border-radius:var(--r-sm);}
+  .cta:hover{background:var(--accent-bright);}
+  .cta.ghost{background:transparent; color:var(--accent-bright); border:1px solid var(--accent);}
+  section{padding-block:var(--s8) var(--s1);}
+  h2{font:500 1.7rem/1.2 var(--f-display); margin:0 0 var(--s4); text-wrap:balance;}
+  .muted{color:var(--muted);}
+  /* the featured fix */
+  .feature{background:var(--surface); border:1px solid var(--accent); border-radius:var(--r-md); padding:var(--s6);}
+  .feature h2{font-size:2rem; margin-bottom:var(--s3);}
+  .feature .prob{font-size:1.12rem; font-weight:600; margin:0 0 var(--s4);}
+  .feature p{margin:0 0 var(--s3);}
+  .feature .turn{font:500 1.15rem/1.45 var(--f-display); color:var(--accent-bright); border-left:2px solid var(--accent); padding-left:var(--s4); margin:var(--s5) 0;}
+  /* the two views of one job */
+  .views{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr)); gap:var(--s4); margin-top:var(--s5);}
+  .view{background:var(--cream); color:var(--paper-ink); border-radius:var(--r-md); overflow:hidden; min-width:0;}
+  .view .vh{background:var(--paper); font:400 .74rem var(--f-mono); letter-spacing:.08em; text-transform:uppercase; color:var(--paper-accent); padding:var(--s2) var(--s4); border-bottom:1px solid var(--paper-line);}
+  .view .vb{padding:var(--s4);}
+  .view .vb b{display:block; font:500 1.05rem var(--f-display); margin-bottom:var(--s2);}
+  .view .row{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--s2); border-top:1px solid var(--paper-line); padding:var(--s3) 0; font-size:.92rem;}
+  .view .row span{min-width:0;}
+  .pill{font:600 .78rem var(--f-body); border:1px solid var(--paper-ink); border-radius:var(--r-pill); padding:2px 10px; white-space:nowrap;}
+  .pill.go{background:var(--paper-ink); color:var(--cream);}
+  .tag{font:400 .74rem var(--f-mono); color:var(--paper-muted); white-space:nowrap;}
+  .tag.wait{color:#9a4b2c;}
+  .tag.ok{color:#3f6b45;}
+  .sample{font-size:.82rem; color:var(--muted); margin-top:var(--s3);}
+  .steps.six{grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));}
+  /* the other fixes, grouped by EOS part */
+  .group{margin-top:var(--s7);}
+  .ghead .kicker{margin-bottom:var(--s1);}
+  .gh{font:500 1.35rem/1.25 var(--f-display); margin:0 0 var(--s4);}
+  .fixes{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:var(--s4);}
+  .fix{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); padding:var(--s5); min-width:0; display:flex; flex-direction:column; gap:var(--s2);}
+  .fix p{margin:0; font-size:.94rem;}
+  .fix .label{font:400 .72rem var(--f-mono); color:var(--accent); letter-spacing:.08em; text-transform:uppercase;}
+  .fix h3{font:500 1.3rem/1.25 var(--f-display); margin:0;}
+  .fix .prob{font-weight:600;}
+  .hear{color:var(--muted); font-style:italic;}
+  .hear span{font-style:normal; font:400 .72rem var(--f-mono); letter-spacing:.06em; text-transform:uppercase; color:var(--accent); margin-right:.4em;}
+  .fix .seen{color:var(--muted); font-size:.88rem; border-top:1px solid var(--line); padding-top:var(--s2); margin-top:auto;}
+  .jump{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr)); gap:var(--s3) var(--s5); font-size:.9rem;}
+  .jump div{display:flex; flex-direction:column; gap:2px;}
+  .jump b{font:400 .72rem var(--f-mono); color:var(--accent); letter-spacing:.08em; text-transform:uppercase;}
+  .jump a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--line); padding:3px 0;}
+  .jump a:hover{color:var(--accent-bright);}
+  .mini{font:400 .72rem var(--f-mono); color:var(--accent); letter-spacing:.08em; text-transform:uppercase; margin:0 0 var(--s2);}
+  .tool{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); padding:var(--s6); margin-bottom:var(--s5); scroll-margin-top:16px;}
+  .tool .label{font:400 .72rem var(--f-mono); color:var(--accent); letter-spacing:.08em; text-transform:uppercase; margin:0 0 var(--s2);}
+  .tool h3{font:500 1.6rem/1.2 var(--f-display); margin:0 0 var(--s3);}
+  .tool .prob{font-weight:600; font-size:1.05rem; margin:0 0 var(--s3);}
+  .tool .hear{margin:0 0 var(--s5);}
+  .tool-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr)); gap:var(--s5); margin-bottom:var(--s5);}
+  .how{margin:0; padding-left:1.3em;} .how li{margin:0 0 var(--s2); padding-left:.2em;}
+  .how li::marker{color:var(--accent); font-family:var(--f-mono);}
+  .fits ul{list-style:none; margin:0; padding:0;} .fits li{margin:0 0 var(--s2); font-size:.94rem;}
+  .fits li b{color:var(--ink);}
+  .feature .fits{margin-top:var(--s5);}
+  .proof-card{display:grid; grid-template-columns:minmax(0,180px) 1fr; gap:var(--s4); align-items:center; background:var(--deep); border:1px solid var(--line); border-radius:var(--r-md); padding:var(--s3); color:var(--ink); text-decoration:none; margin-top:var(--s4);}
+  .proof-card:hover{border-color:var(--accent);}
+  .proof-card img,.nothumb{width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top; border-radius:var(--r-sm); display:block; background:var(--cream);}
+  .nothumb{display:flex; align-items:center; justify-content:center; background:var(--surface);}
+  .nothumb i{width:14px; height:14px; background:var(--accent); transform:rotate(45deg);}
+  .pc{display:flex; flex-direction:column; gap:4px; font-size:.9rem; min-width:0;}
+  .pc b{font:500 1.08rem/1.3 var(--f-display);}
+  .pc span{color:var(--muted);} .pc .label{color:var(--accent); margin:0;} .pc .go{color:var(--accent-bright); font-weight:600;}
+  @media (max-width:520px){ .proof-card{grid-template-columns:1fr;} }
+
+  /* operating systems: their own class of product */
+  .osband{background:var(--deep); border:1px solid var(--accent); border-radius:var(--r-md); padding:var(--s5) var(--s4);}
+  .osband .prod{background:var(--surface);}
+  .soon-os{opacity:.78; border-style:dashed;}
+  .soon-os:hover{border-color:var(--line);}
+  .soon-os .sumrow{display:grid; grid-template-columns:132px minmax(0,1fr); gap:var(--s4); align-items:center; padding:var(--s4);}
+  .lead.dim{background:transparent; color:var(--accent-bright); border:1px solid var(--accent);}
+  @media (max-width:520px){ .soon-os .sumrow{grid-template-columns:1fr;} .osband{padding:var(--s4) var(--s3);} }
+  /* one card per product, opens in place */
+  .prods{display:flex; flex-direction:column; gap:var(--s3); margin-top:var(--s5);}
+  .prod{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); scroll-margin-top:56px; transition:border-color .15s;}
+  .prod:hover,.prod[open]{border-color:var(--accent);}
+  .prod summary{list-style:none; cursor:pointer; display:grid; grid-template-columns:132px minmax(0,1fr) 34px; gap:var(--s4); align-items:center; padding:var(--s4);}
+  .prod summary::-webkit-details-marker{display:none;}
+  .prod summary:focus-visible{outline:2px solid var(--accent); outline-offset:-2px; border-radius:var(--r-md);}
+  .sthumb{width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top; border-radius:var(--r-sm); background:var(--cream); display:block;}
+  .sthumb.nothumb{display:flex; align-items:center; justify-content:center; background:var(--deep);}
+  .stext{display:flex; flex-direction:column; gap:4px; min-width:0;}
+  .prod .label{font:400 .72rem var(--f-mono); color:var(--accent); letter-spacing:.08em; text-transform:uppercase; margin:0;}
+  .lead{margin-left:.8em; background:var(--accent); color:var(--on-accent); border-radius:var(--r-pill); padding:1px 8px; letter-spacing:.04em;}
+  .pname{font:500 1.45rem/1.2 var(--f-display); color:var(--ink);}
+  .pwhat{color:var(--ink); font-size:.98rem;}
+  .pprice{display:inline-block; margin-left:.6em; font:600 .78rem var(--f-body); color:var(--accent-bright); border:1px solid var(--line); border-radius:var(--r-pill); padding:1px 10px; vertical-align:middle; white-space:nowrap;}
+  .price-row{border-top:1px solid var(--line); margin-top:var(--s4); padding-top:var(--s4);}
+  .price-row p:last-child{margin:0;}
+  .ptable{width:100%; border-collapse:collapse; font-size:.95rem; margin-top:var(--s4);}
+  .ptable th,.ptable td{text-align:left; padding:10px 8px; border-bottom:1px solid var(--line); vertical-align:top;}
+  .ptable th{font:400 .72rem var(--f-mono); letter-spacing:.06em; text-transform:uppercase; color:var(--muted);}
+  .ptable a{color:var(--ink); text-decoration:none; font-weight:600;}
+  .ptable td.n{white-space:nowrap;}
+  .pfacts{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr)); gap:var(--s4); margin-top:var(--s4);}
+  .pfacts div{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); padding:var(--s4);}
+  .pfacts b{display:block; font:500 1.15rem var(--f-display); margin-bottom:var(--s1);}
+  .pfacts p{margin:0; color:var(--muted); font-size:.92rem;}
+  .pprob{color:var(--muted); font-size:.92rem;}
+  .pprob span{font:400 .7rem var(--f-mono); color:var(--accent); letter-spacing:.06em; text-transform:uppercase; margin-right:.4em;}
+  .ptog{width:32px; height:32px; border:1px solid var(--accent); border-radius:50%; position:relative; justify-self:end;}
+  .ptog::before,.ptog::after{content:""; position:absolute; left:50%; top:50%; width:12px; height:2px; background:var(--accent-bright); transform:translate(-50%,-50%); transition:transform .2s;}
+  .ptog::after{transform:translate(-50%,-50%) rotate(90deg);}
+  .prod[open] .ptog::after{transform:translate(-50%,-50%) rotate(0deg);}
+  .prod[open] summary{grid-template-columns:minmax(0,1fr) 34px; border-bottom:1px solid var(--line);}
+  .prod[open] summary .sthumb{display:none;}
+  .pbody{padding:var(--s5) var(--s6) var(--s6);}
+  .pbody > p{margin:0 0 var(--s3);}
+  .pbody .hear{margin-bottom:var(--s4);}
+  .pbody h4{font:500 1.2rem/1.3 var(--f-display); margin:var(--s6) 0 var(--s3);}
+  .pbody .turn{font:500 1.15rem/1.45 var(--f-display); color:var(--accent-bright); border-left:2px solid var(--accent); padding-left:var(--s4); margin:var(--s5) 0;}
+  .pbody .tool-grid{margin:var(--s5) 0 0;}
+  @media (max-width:560px){
+    .prod summary{grid-template-columns:84px minmax(0,1fr) 30px; gap:var(--s3); padding:var(--s3);}
+    .pname{font-size:1.2rem;} .pwhat{font-size:.92rem;} .pprob{display:none;}
+    .pbody{padding:var(--s4);}
+  }
+  .soon{margin-top:var(--s6); color:var(--muted); font-size:.95rem;}
+  .check{background:var(--deep); border:1px dashed var(--line); border-radius:var(--r-md); padding:var(--s6);}
+  .check p{margin:0;}
+  .note{background:var(--surface); border:1px dashed var(--line); border-radius:var(--r-md); padding:var(--s5) var(--s6); font-size:.98rem;}
+  .note p{margin:0 0 var(--s3);} .note p:last-child{margin:0;}
+  .note a{overflow-wrap:anywhere;}
+  footer{margin-top:var(--s8); border-top:1px solid var(--line); padding:var(--s6) 24px var(--s7); text-align:center; color:var(--muted); font-size:.88rem;}
+  footer p{margin:0 auto;}
+  footer .bob{display:inline-block; width:8px; height:8px; background:var(--accent); transform:rotate(45deg); margin-bottom:var(--s3);}
+  footer .tagline{font:500 1.15rem var(--f-display); color:var(--accent); margin:0 auto var(--s2);}
+  footer .area{font-size:.82rem; margin-top:var(--s2);}
+</style>
+</head>
+<body>
+<div style="position:relative">
+<header class="top wide">
+  <a class="brand" href="/">Plumbline <b>Studio</b></a>
+  <a class="book" href="https://calendly.com/plumblinestudio/30min" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/plumblinestudio/30min'});return false;}">Book a call</a><nav class="links" aria-label="Site"><a href="/solutions/">Solutions</a><a href="/operating-systems/" aria-current="page">Operating Systems</a><a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/">Proof</a><a href="/resources/">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a></nav>
+</header>
+<header class="hero wrap">
+  <div class="plumb" aria-hidden="true"><div class="line"></div><div class="bob"></div></div>
+  <p class="kicker">Operating systems</p>
+  <h1>A whole business, run from one system.</h1>
+  <p class="lede">A single tool fixes one wall. An operating system runs a whole kind of business: the clients, the jobs, the yes in writing, the billing and the follow-up. You buy it once and run it on your own hosting, under your own name.</p>
+  <p class="muted" style="font-size:.95rem">Each one is built from parts, so we add or take away what your business needs. Each one sets itself up, walks you through every step, and comes with a free guide that shows exactly what it does.</p>
+  <div class="btns"><a class="cta btn" href="#systems">See the systems</a><a class="cta ghost btn" href="/toolwright/toolwright-sales-guide.pdf" download>Get the Toolwright guide (PDF)</a></div>
+</header>
+</div>
+
+<main class="wrap">
+  <section id="systems" class="osband">
+    <p class="kicker">The systems</p>
+    <h2>Ready now, and coming next</h2>
+    <p class="muted">Toolwright is ready today. The next two are on the way, each with its own free guide when it ships.</p>
+    <div class="prods">
+      <details class="prod" id="toolwright">
+        <summary><img class="sthumb" src="/toolwright/img/home.png" alt="" loading="lazy"><span class="stext"><span class="label">Operating system<span class="lead">Ready now</span></span><span class="pname">Toolwright<span class="pprice">$4,950 once</span></span><span class="pwhat">The whole back office for an AI build business, under your own name.</span><span class="pprob"><span>The wall</span> Your client work lives in ten tools, and every new client eats your time.</span></span><span class="ptog" aria-hidden="true"></span></summary>
+        <div class="pbody">
+          <p><b>What you get.</b> Clients, jobs, the written yes, invoices, a client portal and the posts that go out when a job is done, in one place. It runs on your own hosting and shows your brand, not ours.</p>
+          <div class="tool-grid"><div><p class="mini">From purchase to set up</p><ol class="how"><li>Buy it and pay the first half.</li><li>Open your setup link and paste your hosting key. Your own copy is made for you.</li><li>A seven-step guide walks you through your AI model, Stripe, email, calendar and brand.</li><li>Run one practice job, then pay the second half and go live.</li></ol></div><div class="fits"><p class="mini">Who it is for</p><ul><li><b>AI builders.</b> You sell tools to small businesses and run the business side by hand.</li><li><b>Agencies.</b> You want one system for every client, and the right to resell it.</li><li><b>EOS Implementers.</b> An EOS pack is there for those who hold their own license.</li></ul></div></div>
+          <div class="price-row"><p class="mini">What it costs</p><p><b>$4,950 once.</b> Half when you buy, half when it is live. Updates are $97 a month, only if you want them. You pay your own hosting, about $44 a month.</p></div>
+          <a class="proof-card" href="/toolwright/"><img src="/toolwright/img/stage-board.png" alt="The Toolwright stage board. Practice data." loading="lazy"><span class="pc"><span class="label">See it</span><b>Toolwright, the AI Builder OS</b><span>Plumbline Studio runs on it every day. Read the free 15-page guide to see if it is right for you.</span><span class="go">See the product page →</span></span></a>
+        </div>
+      </details>
+      <div class="prod soon-os" id="tree-service-os"><div class="sumrow"><span class="sthumb nothumb" aria-hidden="true"><i></i></span><span class="stext"><span class="label">Operating system<span class="lead dim">Coming soon</span></span><span class="pname">Tree Service OS</span><span class="pwhat">Quotes, crews, jobs and follow-ups for a tree care company, in one place.</span></span></div></div>
+      <div class="prod soon-os" id="tradesmith-os"><div class="sumrow"><span class="sthumb nothumb" aria-hidden="true"><i></i></span><span class="stext"><span class="label">Operating system<span class="lead dim">Coming soon</span></span><span class="pname">Tradesmith OS</span><span class="pwhat">Orders, supplies, customers and the phones for a trade or supply business, in one place.</span></span></div></div>
+    </div>
+  </section>
+
+  <section id="how-it-works">
+    <p class="kicker">How every system works</p>
+    <h2>Buy it, set it up yourself, go live</h2>
+    <div class="pfacts">
+      <div><b>A free guide first</b><p>Every system has one. It shows each part, what it costs to run, and how setup works.</p></div>
+      <div><b>It sets itself up</b><p>Pay the first half, paste one key, and your own copy is made on your own hosting.</p></div>
+      <div><b>A guided setup</b><p>Short steps walk you through adding your keys, brand, prices and clients.</p></div>
+      <div><b>Built from parts</b><p>Turn on only what you need. We can add or take away parts for your business.</p></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <span class="bob" aria-hidden="true"></span>
+  <p class="tagline">Build it true.</p>
+  <p>Plumbline Studio LLC · Roanoke, Virginia · kyle@plumblinestudio.dev</p>
+  <p class="area"><a href="/about/">Meet Kyle</a> · <a href="/trust/">Trust</a> · Own a business? <a href="/owners/">Start here</a>.</p>
+  <p class="credit">EOS® belongs to EOS Worldwide, LLC. Plumbline Studio and its operating systems are not part of EOS Worldwide.</p>
+</footer>
+<script>
+(function(){
+  function openFromHash(){
+    var h=location.hash.slice(1); if(!h) return;
+    var el=document.getElementById(h);
+    if(el&&el.tagName==='DETAILS'){ el.open=true; setTimeout(function(){ el.scrollIntoView({block:'start'}); },0); }
+  }
+  window.addEventListener('hashchange',openFromHash); openFromHash();
+  document.querySelectorAll('details.prod').forEach(function(d){
+    d.addEventListener('toggle',function(){ if(d.open&&history.replaceState){ history.replaceState(null,'','#'+d.id); } });
+  });
+})();
+</script>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a95101c74d0f4101aeef196ecb64de1e"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
