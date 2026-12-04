@@ -1,7 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 560" width="640" height="560" role="img" aria-label="Who pays? A coach or clinic, not you. Then: who is the customer, what you sell, what you build and what it costs all change.">
-<rect width="640" height="560" rx="12" fill="#2c1f33"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 34 640 526" width="640" height="526" role="img" aria-label="Who pays? A coach or clinic, not you. Then: who is the customer, what you sell, what you build and what it costs all change.">
+<rect y="34" width="640" height="526" rx="12" fill="#2c1f33"/>
 <style>text{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}</style>
-<text x="320.0" y="36" text-anchor="middle" font-size="14" font-weight="600" letter-spacing="1.2" fill="#c8a878">CHANGE THE FIRST ANSWER, AND EVERY BOX AFTER IT CHANGES</text>
 <rect x="24" y="58" width="592" height="74" rx="10" fill="#c8a878" stroke="#c8a878"/>
 <text x="48" y="89" font-size="21" font-weight="600" fill="#2c1f33">Who pays?</text>
 <text x="48" y="115" font-size="18" fill="#2c1f33">A coach or clinic, not you</text>
