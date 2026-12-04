@@ -44,7 +44,10 @@ catalog with spec sheets and staff handbook for a 75,000 sq ft custom lighting a
 furniture maker, for about $100 a month where vendors had quoted $90K a year. Certified Scrum Product Owner and
 ScrumMaster.
 
-## Toolwright (a Plumbline Studio product)
+## Operating systems
+Whole business systems you buy once and run on your own hosting: https://plumblinestudio.dev/operating-systems/ . Toolwright is ready now; a Tree Service OS and a Tradesmith OS are coming.
+
+## Toolwright (a Plumbline Studio operating system)
 
 Toolwright, the AI Builder OS, is the software an AI builder runs their business on: clients,
 jobs (Talk, Plan, Build, Check, Done), a client portal where clients approve each step and pay,
