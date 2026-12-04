@@ -81,6 +81,18 @@
   .guide p{color:var(--paper-muted); margin:0 0 var(--s4);}
   .guide .cta{background:var(--paper-ink); color:var(--cream);}
   @media (max-width:520px){ .guide{grid-template-columns:1fr;} }
+  .gform{display:grid; gap:var(--s3); max-width:30em;}
+  .gform label{display:grid; gap:4px; font-size:.9rem; font-weight:600; color:var(--paper-ink);}
+  .gform label span{font-weight:400; color:var(--paper-muted);}
+  .gform input{font:inherit; font-size:16px; min-height:46px; padding:0 12px; border:1px solid var(--paper-line); border-radius:var(--r-sm); background:var(--cream); color:var(--paper-ink); width:100%; box-sizing:border-box;}
+  .gform input:focus-visible{outline:2px solid var(--paper-accent); outline-offset:1px;}
+  .gform .row2{display:grid; grid-template-columns:1fr 1fr; gap:var(--s3);}
+  @media (max-width:520px){ .gform .row2{grid-template-columns:1fr;} }
+  .gform .hp{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;}
+  .gform .cta{border:0; cursor:pointer; font:inherit; font-weight:600; justify-self:start;}
+  .gform .fine{font-size:.85rem; margin:0;}
+  .gform .msg{font-weight:600; margin:0;}
+  .gform .msg:empty{display:none;}
   details{border-top:1px solid var(--line); padding:var(--s3) 0;}
   details:last-child{border-bottom:1px solid var(--line);}
   summary{cursor:pointer; font-weight:600; min-height:32px;}
@@ -121,7 +133,7 @@
   <h1>Toolwright<small>Run your AI build business from one place.</small></h1>
   <p class="lede">You build AI tools for clients. Toolwright keeps everything around that work in one place: your clients, each job, what they said yes to, what they owe, and what to post when the job is done. It runs on your own hosting. It shows your name, not ours.</p>
   <div class="acts">
-    <a class="cta" href="/toolwright/toolwright-sales-guide.pdf" download>Get the free guide (PDF)</a>
+    <a class="cta" href="#guide">Get the free guide (PDF)</a>
     <a class="ghost" href="https://calendly.com/plumblinestudio/30min" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/plumblinestudio/30min'});return false;}">Book a walkthrough</a>
   </div>
   <span class="subcta">15 pages. No sign-up. Read it and see if Toolwright is right for you.</span>
@@ -223,8 +235,18 @@
     <div class="doc" aria-hidden="true">Toolwright<span>SALES GUIDE</span></div>
     <div>
       <h2>Read the full guide first</h2>
-      <p>How it is built, what each part does, the setup steps, the safety walls and the full price. 15 pages, free, no sign-up.</p>
-      <a class="cta" href="/toolwright/toolwright-sales-guide.pdf" download>Download the guide (PDF)</a>
+      <p>How it is built, what each part does, the setup steps, the safety walls and the full price. 15 pages, free. Tell us where to reach you and it opens right away.</p>
+      <form class="gform" id="guide-form" method="post" action="/guides/toolwright">
+        <label>Your email<input type="email" name="email" required autocomplete="email" inputmode="email" maxlength="200"></label>
+        <div class="row2">
+          <label>First name <span>(optional)</span><input type="text" name="name" autocomplete="given-name" maxlength="80"></label>
+          <label>Business <span>(optional)</span><input type="text" name="business" autocomplete="organization" maxlength="120"></label>
+        </div>
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <button class="cta" type="submit">Get the guide (PDF)</button>
+        <p class="msg" role="status" aria-live="polite"></p>
+        <p class="fine">Kyle gets your email so he can answer your questions, and he will send you up to three short notes about the guide. One click stops them. Your email is not added to a mailing list or shared.</p>
+      </form>
     </div>
   </div>
 </section>
@@ -244,7 +266,7 @@
   <h2>Plumbline Studio runs on Toolwright every day.</h2>
   <p class="muted" style="margin:0 auto var(--s5)">You get the same system, with your name on it.</p>
   <a class="cta" href="https://calendly.com/plumblinestudio/30min" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/plumblinestudio/30min'});return false;}">Book a walkthrough</a>
-  <span class="subcta"><a href="/toolwright/toolwright-sales-guide.pdf" download>Get the guide (PDF)</a> · <a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a></span>
+  <span class="subcta"><a href="#guide">Get the guide (PDF)</a> · <a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a></span>
 </section>
 <footer>
   <span class="bob" aria-hidden="true"></span>
@@ -254,5 +276,25 @@
   <p class="credit">EOS® belongs to EOS Worldwide. Plumbline Studio and Toolwright are not part of EOS Worldwide.</p>
 </footer>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a95101c74d0f4101aeef196ecb64de1e"}'></script><!-- End Cloudflare Web Analytics -->
+<script>
+(function(){
+  var f=document.getElementById('guide-form'); if(!f||!window.fetch||!window.URL) return;
+  var msg=f.querySelector('.msg'), btn=f.querySelector('button');
+  f.addEventListener('submit', function(e){
+    if(!f.checkValidity()) return;
+    e.preventDefault(); btn.disabled=true; msg.textContent='Getting your guide...';
+    fetch(f.action,{method:'POST',body:new FormData(f),headers:{accept:'application/json, application/pdf'}})
+      .then(function(r){
+        if(r.headers.get('content-type')==='application/pdf') return r.blob().then(function(b){
+          var u=URL.createObjectURL(b), a=document.createElement('a');
+          a.href=u; a.download='Toolwright-sales-guide.pdf'; document.body.appendChild(a); a.click(); a.remove();
+          msg.innerHTML='Thanks. Your guide is downloading. If it did not start, <a href="'+u+'" download="Toolwright-sales-guide.pdf" style="color:inherit">open it here</a>.';
+        });
+        return r.json().then(function(j){ msg.textContent=(j&&j.error)||'Something went wrong. Please try again.'; btn.disabled=false; });
+      })
+      .catch(function(){ f.submit(); });
+  });
+})();
+</script>
 </body>
 </html>
