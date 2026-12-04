@@ -44,6 +44,21 @@ catalog with spec sheets and staff handbook for a 75,000 sq ft custom lighting a
 furniture maker, for about $100 a month where vendors had quoted $90K a year. Certified Scrum Product Owner and
 ScrumMaster.
 
+## Toolwright (a Plumbline Studio product)
+
+Toolwright, the AI Builder OS, is the software an AI builder runs their business on: clients,
+jobs (Talk, Plan, Build, Check, Done), a client portal where clients approve each step and pay,
+marketing and case studies, AI helpers that only draft and propose, and a Control Center. One
+Django container on the buyer's own Render account, with the buyer's own database, AI keys and
+Stripe account, white-labeled with the buyer's brand. Plumbline Studio runs on it every day.
+For AI builders, automation studios, fractional tech leads and agencies.
+Price: $4,950 once (half at purchase, half when the copy is live); optional updates $97 a month;
+hosting about $44 a month paid to Render; AI use paid to the buyer's own provider. Agencies may
+resell it at or above list, split 50/50 of gross through Stripe. The EOS pack is sold only to
+buyers who hold their own license from EOS Worldwide.
+Page: https://plumblinestudio.dev/toolwright/
+Free 15-page technical sales guide (PDF): https://plumblinestudio.dev/toolwright/toolwright-sales-guide.pdf
+
 ## For EOS Implementers (the main offer)
 
 Line: "You teach the system. I build what it's missing." When an EOS Implementer's client keeps

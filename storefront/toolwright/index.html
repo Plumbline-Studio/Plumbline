@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toolwright, the AI Builder OS · Plumbline Studio</title>
+<meta name="description" content="Toolwright is the software an AI builder runs their business on: clients, jobs, client approvals, billing, marketing and AI helpers in one place, on your own hosting, with your name on it.">
+<link rel="canonical" href="https://plumblinestudio.dev/toolwright/">
+<meta property="og:title" content="Toolwright, the AI Builder OS">
+<meta property="og:description" content="Toolwright is the software an AI builder runs their business on: clients, jobs, client approvals, billing, marketing and AI helpers in one place, on your own hosting, with your name on it.">
+<meta property="og:type" content="product">
+<meta property="og:url" content="https://plumblinestudio.dev/toolwright/">
+<meta property="og:image" content="https://plumblinestudio.dev/toolwright/img/home.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://plumblinestudio.dev/toolwright/img/home.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#2c1f33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/site.css">
+<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+<style>
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{transition:none!important;} }
+  body{margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 var(--f-body); -webkit-font-smoothing:antialiased;}
+  a{color:var(--accent-bright);}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+  .wrap{max-width:var(--col-text); margin:0 auto; padding-inline:24px;}
+  .wide{max-width:var(--col-wide); margin:0 auto; padding-inline:24px;}
+  p{max-width:var(--measure);}
+  header.hero{padding:0 24px var(--s5);}
+  h1{font:500 clamp(2.2rem,7vw,3.4rem)/1.12 var(--f-display); margin:0 0 var(--s5); text-wrap:balance;}
+  h1 small{display:block; font:500 clamp(1.2rem,3.6vw,1.6rem)/1.3 var(--f-display); color:var(--accent); margin-top:var(--s2);}
+  .lede{font-size:1.13rem; color:var(--muted); margin:0 0 var(--s6); text-wrap:pretty;}
+  .acts{display:flex; flex-wrap:wrap; gap:var(--s3); align-items:center;}
+  .cta{display:inline-flex; align-items:center; min-height:48px; background:var(--accent); color:var(--on-accent); font-weight:600; text-decoration:none; padding:0 28px; border-radius:var(--r-sm);}
+  .cta:hover{background:var(--accent-bright);}
+  .ghost{display:inline-flex; align-items:center; min-height:48px; border:1px solid var(--accent); color:var(--ink); font-weight:600; text-decoration:none; padding:0 24px; border-radius:var(--r-sm);}
+  .ghost:hover{color:var(--accent-bright);}
+  .subcta{display:block; margin-top:var(--s3); font-size:.9rem; color:var(--muted);}
+  section{padding-block:var(--s8) var(--s1);}
+  h2{font:500 1.7rem/1.2 var(--f-display); margin:0 0 var(--s4); text-wrap:balance;}
+  .muted{color:var(--muted);}
+  figure{margin:var(--s6) 0 0;}
+  figure img{display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:var(--r-md); background:var(--deep);}
+  figcaption{font-size:.85rem; color:var(--muted); margin-top:var(--s2);}
+  .shot{max-width:var(--col-wide); margin:0 auto; padding-inline:24px;}
+  ul.plain{list-style:none; padding:0; margin:0;}
+  ul.plain li{padding:var(--s3) 0 var(--s3) 22px; position:relative; border-top:1px solid var(--line); max-width:40em;}
+  ul.plain li:first-child{border-top:0;}
+  ul.plain li::before{content:""; position:absolute; left:2px; top:1.25em; width:7px; height:7px; background:var(--accent); transform:rotate(45deg);}
+  .ledger{border-top:1px solid var(--line);}
+  .ledger .r{display:grid; grid-template-columns:150px minmax(0,1fr); gap:var(--s2) var(--s4); padding-block:var(--s4); border-bottom:1px solid var(--line);}
+  .ledger b{font:500 1.15rem/1.3 var(--f-display);}
+  .ledger p{color:var(--muted); margin:0;}
+  @media (max-width:560px){ .ledger .r{grid-template-columns:1fr; gap:2px;} }
+  .split{display:grid; grid-template-columns:minmax(0,1fr) 240px; gap:var(--s6); align-items:start;}
+  .split figure{margin:0;}
+  @media (max-width:640px){ .split{grid-template-columns:1fr;} .split figure{max-width:260px;} }
+  .price{border:1px solid var(--line); border-radius:var(--r-md); background:var(--surface); overflow:hidden;}
+  .price .r{display:grid; grid-template-columns:minmax(0,1fr) auto; gap:var(--s1) var(--s4); padding:var(--s4) var(--s5); border-top:1px solid var(--line);}
+  .price .r:first-child{border-top:0;}
+  .price .r p{margin:2px 0 0; color:var(--muted); font-size:.92rem; grid-column:1 / -1;}
+  .price .amt{font:400 1rem var(--f-mono); color:var(--accent-bright); white-space:nowrap;}
+  .price .r.main .amt{font-size:1.2rem;}
+  ol.six{padding:0; margin:0; list-style:none; counter-reset:six;}
+  ol.six li{counter-increment:six; padding:var(--s3) 0 var(--s3) 36px; position:relative; border-top:1px solid var(--line); max-width:40em;}
+  ol.six li:first-child{border-top:0;}
+  ol.six li::before{content:counter(six); position:absolute; left:0; top:var(--s3); font:400 .85rem/1.9 var(--f-mono); color:var(--accent);}
+  .guide{display:grid; grid-template-columns:auto minmax(0,1fr); gap:var(--s5); align-items:center; background:var(--paper); color:var(--paper-ink); border-radius:var(--r-md); padding:var(--s6);}
+  .guide .doc{width:92px; height:118px; background:var(--cream); border:1px solid var(--paper-line); border-radius:4px; box-shadow:4px 4px 0 var(--paper-line); display:flex; flex-direction:column; justify-content:flex-end; padding:10px; font:500 .8rem/1.2 var(--f-display); color:var(--paper-ink);}
+  .guide .doc span{font:400 .6rem var(--f-mono); color:var(--paper-accent); margin-top:4px;}
+  .guide h2{margin-bottom:var(--s2);}
+  .guide p{color:var(--paper-muted); margin:0 0 var(--s4);}
+  .guide .cta{background:var(--paper-ink); color:var(--cream);}
+  @media (max-width:520px){ .guide{grid-template-columns:1fr;} }
+  details{border-top:1px solid var(--line); padding:var(--s3) 0;}
+  details:last-child{border-bottom:1px solid var(--line);}
+  summary{cursor:pointer; font-weight:600; min-height:32px;}
+  details p{color:var(--muted); margin:var(--s2) 0 0;}
+  .contact{text-align:center; padding-bottom:var(--s6);}
+  .contact p{margin-inline:auto;}
+  footer{margin-top:var(--s8); border-top:1px solid var(--line); padding:var(--s6) 24px var(--s7); text-align:center; color:var(--muted); font-size:.88rem;}
+  footer p{margin:0 auto;}
+  footer .bob{display:inline-block; width:8px; height:8px; background:var(--accent); transform:rotate(45deg); margin-bottom:var(--s3);}
+  footer .tag{font:500 1.15rem var(--f-display); color:var(--accent); margin:0 auto var(--s2);}
+  footer .area{font-size:.82rem; margin-top:var(--s2);}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Product",
+ "@id": "https://plumblinestudio.dev/toolwright/#product",
+ "name": "Toolwright",
+ "alternateName": "The AI Builder OS",
+ "url": "https://plumblinestudio.dev/toolwright/",
+ "image": "https://plumblinestudio.dev/toolwright/img/home.png",
+ "description": "Toolwright is the software an AI builder runs their business on: clients, jobs, client approvals, billing, marketing and AI helpers in one place, on your own hosting, with your name on it.",
+ "brand": {"@type": "Brand", "name": "Toolwright"},
+ "manufacturer": {"@id": "https://plumblinestudio.dev/#studio"},
+ "offers": {"@type": "Offer", "price": "4950", "priceCurrency": "USD", "url": "https://plumblinestudio.dev/toolwright/#price"}
+}
+</script>
+</head>
+<body>
+<div style="position:relative">
+<header class="top wide">
+  <a class="brand" href="/">Plumbline <b>Studio</b></a>
+  <a class="book" href="https://calendly.com/plumblinestudio/30min" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/plumblinestudio/30min'});return false;}">Book a call</a><nav class="links" aria-label="Site"><a href="/solutions/">Solutions</a><a href="/toolwright/" aria-current="page">Toolwright</a><a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/">Proof</a><a href="/resources/">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a></nav>
+</header>
+<header class="hero wrap">
+  <div class="plumb" aria-hidden="true"><div class="line"></div><div class="bob"></div></div>
+  <p class="kicker">A Plumbline Studio product</p>
+  <h1>Toolwright<small>Run your AI build business from one place.</small></h1>
+  <p class="lede">You build AI tools for clients. Toolwright keeps everything around that work in one place: your clients, each job, what they said yes to, what they owe, and what to post when the job is done. It runs on your own hosting. It shows your name, not ours.</p>
+  <div class="acts">
+    <a class="cta" href="/toolwright/toolwright-sales-guide.pdf" download>Get the free guide (PDF)</a>
+    <a class="ghost" href="https://calendly.com/plumblinestudio/30min" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/plumblinestudio/30min'});return false;}">Book a walkthrough</a>
+  </div>
+  <span class="subcta">15 pages. No sign-up. Read it and see if Toolwright is right for you.</span>
+</header>
+</div>
+<div class="shot">
+  <figure>
+    <img src="/toolwright/img/home.png" alt="The Toolwright home page on a laptop: money this month, jobs under way, and what needs you." width="1280" height="640">
+    <figcaption>Home: what needs you today. Practice data. Your copy shows your brand.</figcaption>
+  </figure>
+</div>
+
+<section class="wrap" id="for">
+  <p class="kicker">Who it is for</p>
+  <h2>For people who build AI tools for other businesses</h2>
+  <ul class="plain">
+    <li>AI builders and automation studios with a few clients at once, tired of juggling spreadsheets, chat threads and invoices.</li>
+    <li>Fractional tech leads and Integrators who build for the businesses they already help.</li>
+    <li>Agencies that want to sell a finished system to builders they know.</li>
+  </ul>
+</section>
+
+<section class="wrap" id="inside">
+  <p class="kicker">What you get</p>
+  <h2>Seven parts, one system</h2>
+  <div class="ledger">
+    <div class="r"><b>Home</b><p>One page that shows what needs you today, your money this month and your jobs under way.</p></div>
+    <div class="r"><b>Projects</b><p>Every job on one board: Talk, Plan, Build, Check, Done. Nothing slips between steps.</p></div>
+    <div class="r"><b>Clients</b><p>Each business once, with its people, deals, quotes, agreements and who sent it to you.</p></div>
+    <div class="r"><b>Client portal</b><p>Your client signs in on their phone, sees their job, says yes to each step and pays.</p></div>
+    <div class="r"><b>Marketing</b><p>Your site, your brand and case studies drafted for you when a job is done.</p></div>
+    <div class="r"><b>AI helpers</b><p>They read and draft. A person presses the button. One switch stops them all.</p></div>
+    <div class="r"><b>Control Center</b><p>Turn parts on and off, keep your keys safe, see who changed what, and take updates.</p></div>
+  </div>
+  <figure>
+    <img src="/toolwright/img/stage-board.png" alt="The Stage Board: jobs in five columns, Talk, Plan, Build, Check and Done." width="1280" height="640" loading="lazy">
+    <figcaption>The Stage Board: every job, on the step it is at. Practice data.</figcaption>
+  </figure>
+</section>
+
+<section class="wrap" id="portal">
+  <p class="kicker">Your client's view</p>
+  <div class="split">
+    <div>
+      <h2>Every yes is in writing</h2>
+      <p>Your clients get their own sign-in. They see only their own jobs, in your brand. They say yes to each step with one tap, and pay from the same page.</p>
+      <p>They also choose what you may show in your marketing: their name, their logo or one quote. Every yes has a date. No digging through email when a client asks what they agreed to.</p>
+    </div>
+    <figure>
+      <img src="/toolwright/img/client-portal.png" alt="A client's job page on a phone, showing each step and which one is now." width="390" height="741" loading="lazy">
+      <figcaption>A client checks their job from a phone. Practice data.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap" id="safe">
+  <p class="kicker">Safe from day one</p>
+  <h2>You stay in charge</h2>
+  <ul class="plain">
+    <li><b>Your data stays yours.</b> Your copy has its own database, on your own hosting account.</li>
+    <li><b>Nothing goes out in your name without you.</b> Emails, posts and client asks wait for your button.</li>
+    <li><b>AI starts paused.</b> No paid AI runs until you turn it on, and each helper has a spending limit.</li>
+    <li><b>New parts start off.</b> A part turns on only after it passes its checks.</li>
+    <li><b>Your keys are locked.</b> You see a key once. After that, only the last four characters show.</li>
+    <li><b>You choose when to update.</b> Nothing is pushed into your copy.</li>
+  </ul>
+</section>
+
+<section class="wrap" id="price">
+  <p class="kicker">What it costs</p>
+  <h2>Buy it once. Pay your own running costs.</h2>
+  <div class="price">
+    <div class="r main"><b>Toolwright</b><span class="amt">$4,950 once</span><p>Half when you buy. Half when your copy is up and running.</p></div>
+    <div class="r"><b>Updates</b><span class="amt">$97 a month</span><p>Your choice. Your copy keeps working without them.</p></div>
+    <div class="r"><b>Hosting</b><span class="amt">about $44 a month</span><p>Paid to Render, from your own account.</p></div>
+    <div class="r"><b>AI use</b><span class="amt">what you use</span><p>Paid to your AI provider, from your own account. Use Claude, ChatGPT, Gemini or another model.</p></div>
+  </div>
+  <p class="muted" style="margin-top:var(--s4)">No fee per person. No lock-in. You hold the hosting, the database, the AI keys and the Stripe account.</p>
+</section>
+
+<section class="wrap" id="start">
+  <p class="kicker">How to start</p>
+  <h2>Five steps from first look to your first client</h2>
+  <ol class="six">
+    <li><b>See it.</b> Book a walkthrough. I show you a live copy with practice data.</li>
+    <li><b>Check your fit.</b> Have a Render account and an AI account with a little credit.</li>
+    <li><b>Buy and set up.</b> Pay the first half. A guided setup walks you through each account.</li>
+    <li><b>Run one practice job.</b> Be your own client from Talk to Done. It is the fastest way to learn it.</li>
+    <li><b>Go live.</b> Turn on the parts you need, pay the second half, and start your first real client.</li>
+  </ol>
+</section>
+
+<section class="wrap" id="guide">
+  <div class="guide">
+    <div class="doc" aria-hidden="true">Toolwright<span>SALES GUIDE</span></div>
+    <div>
+      <h2>Read the full guide first</h2>
+      <p>How it is built, what each part does, the setup steps, the safety walls and the full price. 15 pages, free, no sign-up.</p>
+      <a class="cta" href="/toolwright/toolwright-sales-guide.pdf" download>Download the guide (PDF)</a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="questions">
+  <p class="kicker">Questions</p>
+  <h2>Good to know</h2>
+  <details><summary>Do I need to write code?</summary><p>Not to use it day to day. To set it up you need a Render account and an AI account, and the setup guide walks you through both. It is built on Django, so any Python developer can read the code.</p></details>
+  <details><summary>Can I put my own name on it?</summary><p>Yes. Your logo, colors and words live in one folder. Your clients never see the Toolwright name.</p></details>
+  <details><summary>What if I stop paying for updates?</summary><p>Your copy keeps working. Updates are a choice, not a rule.</p></details>
+  <details><summary>Can I sell it to other builders?</summary><p>Yes. Agencies can sell Toolwright at or above list price. Each sale is split 50/50, paid out by Stripe.</p></details>
+  <details><summary>Is there a version for EOS?</summary><p>Yes, an EOS pack for builders who serve businesses that run on EOS. It is sold only to buyers who hold their own license from EOS Worldwide.</p></details>
+</section>
+
+<section class="wrap contact" id="contact">
+  <p class="kicker">Built and used here first</p>
+  <h2>Plumbline Studio runs on Toolwright every day.</h2>
+  <p class="muted" style="margin:0 auto var(--s5)">You get the same system, with your name on it.</p>
+  <a class="cta" href="https://calendly.com/plumblinestudio/30min" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/plumblinestudio/30min'});return false;}">Book a walkthrough</a>
+  <span class="subcta"><a href="/toolwright/toolwright-sales-guide.pdf" download>Get the guide (PDF)</a> · <a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a></span>
+</section>
+<footer>
+  <span class="bob" aria-hidden="true"></span>
+  <p class="tag">Build it true.</p>
+  <p>Plumbline Studio LLC · Roanoke, Virginia · <a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a></p>
+  <p class="area"><a href="/about/">Meet Kyle</a> · <a href="/trust/">Trust</a> · <a href="/trust/#privacy">Privacy</a> · Own a business? <a href="/owners/">Start here</a>.</p>
+  <p class="credit">EOS® belongs to EOS Worldwide. Plumbline Studio and Toolwright are not part of EOS Worldwide.</p>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a95101c74d0f4101aeef196ecb64de1e"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
