@@ -183,6 +183,7 @@
     return f;
   }
   function shapeSD(path, W, H, m, k) {
+    k = k * 3; // work finer than the screen, then smooth, so the bend has no stair steps or rays
     var cw = Math.max(2, Math.round((W + 2 * m) * k)), ch = Math.max(2, Math.round((H + 2 * m) * k));
     var c = document.createElement('canvas'); c.width = cw; c.height = ch;
     var g = c.getContext('2d'); g.setTransform(k, 0, 0, k, m * k, m * k); g.fill(new Path2D(path));
@@ -190,6 +191,21 @@
     for (var i = 0; i < N; i++) { var on = a[i * 4 + 3] > 127; inn[i] = on ? 1e20 : 0; out[i] = on ? 0 : 1e20; }
     edt(inn, cw, ch); edt(out, cw, ch);
     for (i = 0; i < N; i++) sd[i] = (inn[i] > 0 ? -(Math.sqrt(inn[i]) - .5) : Math.sqrt(out[i]) - .5) / k;
+    var R = Math.max(1, Math.round(1.5 * k)), tmp = new Float32Array(N);
+    for (var pass = 0; pass < 3; pass++) { // three box blurs ~ one soft gaussian
+      for (var yy = 0; yy < ch; yy++) { var row = yy * cw, acc = 0, cnt = 0;
+        for (var xx = -R; xx < cw + R; xx++) {
+          if (xx + R < cw) { acc += sd[row + xx + R]; cnt++; }
+          if (xx - R - 1 >= 0) { acc -= sd[row + xx - R - 1]; cnt--; }
+          if (xx >= 0 && xx < cw) tmp[row + xx] = acc / cnt;
+        } }
+      for (xx = 0; xx < cw; xx++) { acc = 0; cnt = 0;
+        for (yy = -R; yy < ch + R; yy++) {
+          if (yy + R < ch) { acc += tmp[(yy + R) * cw + xx]; cnt++; }
+          if (yy - R - 1 >= 0) { acc -= tmp[(yy - R - 1) * cw + xx]; cnt--; }
+          if (yy >= 0 && yy < ch) sd[yy * cw + xx] = acc / cnt;
+        } }
+    }
     return function (x, y) { // smooth lookup, in the panel's own pixels
       var px = Math.min(cw - 1.001, Math.max(0, (x + m) * k - .5)), py = Math.min(ch - 1.001, Math.max(0, (y + m) * k - .5));
       var x0 = px | 0, y0 = py | 0, fx = px - x0, fy = py - y0, p = y0 * cw + x0;
