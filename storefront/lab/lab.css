@@ -206,6 +206,7 @@ main.datum > section > .eyebrow::before, main.datum > section > div > .eyebrow::
 /* the plumb bob */
 .drop.bob { border-radius: 0; right: -150px; top: 24px; width: 120px; height: 186px; box-shadow: none; }
 .drop.bob > .m-rim { display: none; }
+html[data-theme="light"] .drop.bob > .m-tint { background: radial-gradient(130% 80% at 38% 26%, transparent 42%, rgba(90,55,110,.13) 76%, rgba(90,55,110,.28) 100%); }
 .cord { position: absolute; z-index: -1; right: -90px; top: -200px; width: 1.5px; height: 221px; transform: translateX(50%);
   background: linear-gradient(to bottom, transparent, transparent 55%, var(--datum) 75%, var(--datum-d)); }
 /* the brass cap where the cord ties on: brass marks the point of reference */
