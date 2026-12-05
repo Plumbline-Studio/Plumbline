@@ -104,3 +104,6 @@ header.hero { padding-inline: var(--gutter); }
 .sixgrid .first li { background-color: var(--surface); border-color: var(--accent); color: var(--ink); }
 .sixgrid .first li span { color: var(--accent); opacity: 1; }
 .sixgrid .first li small { color: var(--muted); opacity: 1; }
+
+/* case studies use the same small gold diamond before their label as every other page */
+.eyebrow::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: .75em; vertical-align: .12em; background: currentColor; transform: rotate(45deg); }
