@@ -129,3 +129,21 @@
 @media (prefers-reduced-motion: reduce) { .more summary::before, .note-box summary::before, .tool-tile, .story { transition: none; } }
 /* the portal screen is tall: show its top, the full screen opens on a tap */
 .shot img { aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 0; }
+
+/* ---------- handoff diagram (drawn steps) ---------- */
+.datum-steps.handoff li { position: relative; border-top: 0; padding-top: 0; }
+.datum-steps.handoff li::before { content: "Step 0" counter(ds); order: 1; font: 400 .72rem/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: var(--s3) 0 var(--s1); }
+.datum-steps.handoff .hf-ico { order: 0; position: relative; z-index: 1; width: 60px; height: 60px; padding: 15px; box-sizing: border-box; border-radius: 50%; border: 1px solid var(--datum-d); background: var(--raised); color: var(--accent-bright); }
+.datum-steps.handoff li:last-child .hf-ico { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.datum-steps.handoff b { order: 2; }
+.datum-steps.handoff span { order: 3; }
+.datum-steps.handoff li:not(:last-child)::after { content: ""; position: absolute; top: 30px; left: 60px; right: calc(-1 * var(--s5)); height: 1px; background: linear-gradient(90deg, var(--datum-d), var(--accent)); }
+@media (max-width: 900px) {
+  .datum-steps.handoff li:not(:last-child)::after { display: none; }
+}
+@media (max-width: 560px) {
+  .datum-steps.handoff li { padding-left: 76px; min-height: 60px; }
+  .datum-steps.handoff .hf-ico { position: absolute; left: 0; top: 0; }
+  .datum-steps.handoff li::before { margin-top: 6px; }
+  .datum-steps.handoff li:not(:last-child)::after { display: block; top: 60px; bottom: calc(-1 * var(--s4)); left: 30px; right: auto; width: 1px; height: auto; background: var(--datum-d); }
+}

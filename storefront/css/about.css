@@ -142,3 +142,7 @@
 .btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
 .cta.ghost { background: transparent; color: var(--accent-bright); border: 1px solid var(--accent); }
 .cta.ghost:hover { background: transparent; border-color: var(--accent-bright); }
+
+/* ---------- context image: plumb bob (Why the name) ---------- */
+.about-page .name-art { margin: var(--s4) 0 var(--s3); }
+.about-page .name-art img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 60% 50%; border-radius: var(--r-md); border: 1px solid var(--hair); }
