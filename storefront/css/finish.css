@@ -172,3 +172,31 @@ body::before {
 :is(.glass, .link-card, .card, .meta, .ba > div, .ctaband, .doc, .part, .feature, .fix, .tool, .prod, .note, .proof,
     .offer, .answer, .step, .case, .price, .guide, .sides > div, blockquote, .soon, .runbox) { border-radius: var(--glass-r); }
 .pfacts div { border-radius: 18px; }
+
+/* bubble glass (Kyle, Dec 5): "Extra 3D, like the glass is more of a bubble." Rounder still, a glossy curved
+   shine across the top, light glowing around every edge (the way a bubble's rim is brighter than its middle),
+   a bright crescent where light leaves the bottom, and a softer, higher float. Still no texture, no motion. */
+:root {
+  --glass-r: 34px;
+  --gloss: rgba(255,255,255,.15);
+  --rim-glow: rgba(255,255,255,.10);
+  --crescent: rgba(255,255,255,.16);
+  --glass-sheen:
+    radial-gradient(140% 70% at 50% -34%, var(--gloss) 0 58%, transparent 66%),
+    radial-gradient(60% 34% at 50% 112%, var(--crescent), transparent 70%),
+    radial-gradient(120% 120% at 50% 45%, transparent 60%, var(--rim-glow) 100%);
+  --glass-shadow:
+    0 2px 3px rgba(0,0,0,.35), 0 14px 24px -10px rgba(0,0,0,.50), 0 48px 80px -30px rgba(0,0,0,.80),
+    inset 0 0 0 1px rgba(255,255,255,.10), inset 0 1.5px 0 rgba(255,255,255,.55), inset 0 -1.5px 0 rgba(255,255,255,.18),
+    inset 0 0 22px rgba(255,255,255,.07), inset 0 24px 34px -26px rgba(255,255,255,.22), inset 0 -22px 30px -22px rgba(0,0,0,.45);
+}
+html[data-theme="light"] {
+  --gloss: rgba(255,255,255,.75);
+  --rim-glow: rgba(255,255,255,.55);
+  --crescent: rgba(255,255,255,.70);
+  --glass-shadow:
+    0 2px 3px rgba(70,40,95,.08), 0 14px 24px -10px rgba(70,40,95,.16), 0 48px 80px -30px rgba(70,40,95,.36),
+    inset 0 0 0 1px rgba(255,255,255,.65), inset 0 1.5px 0 #fff, inset 0 -1.5px 0 rgba(255,255,255,.9),
+    inset 0 0 22px rgba(255,255,255,.45), inset 0 24px 34px -26px rgba(255,255,255,.9), inset 0 -22px 30px -22px rgba(70,40,95,.14);
+}
+.pfacts div { border-radius: 22px; }
