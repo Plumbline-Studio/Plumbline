@@ -87,3 +87,8 @@
   .owners-page .local .portrait { order: 0; width: 120px; margin-top: 0; }
   .owners-page .action { padding: var(--s5) var(--s4); }
 }
+
+/* Two actions: the Orchestrator first, the call second */
+.btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
+.cta.ghost { background: transparent; color: var(--accent-bright); border: 1px solid var(--accent); }
+.cta.ghost:hover { background: transparent; border-color: var(--accent-bright); }
