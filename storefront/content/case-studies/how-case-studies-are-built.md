@@ -2,6 +2,7 @@
 title: How these case studies are built
 summary: The section you are reading, as a case study of its own. Each case study is one Markdown file, a small build turns it into a page, and the build refuses anything that would name a client without sign-off.
 client: Plumbline Studio (my own studio)
+art: brass-rule
 visibility: unlisted
 date: 2026-11-15
 role: Founder and builder, with AI agents
