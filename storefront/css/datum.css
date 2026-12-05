@@ -1,0 +1,129 @@
+/* Plumbline Studio · Datum (Kyle, Dec 5). "The line is true. The form is free."
+   Loaded last on every page, after finish.css. The material lab Kyle approved, on the real site:
+   a still plum scene that the page slides over, glass that bends it, a gold datum line on the left
+   with every section's diamond on it, and Quiet Mode. The optics are drawn by /js/datum.js;
+   this file holds colour, depth and every fallback. Nothing here moves on its own. */
+
+:root {
+  /* dark: plum, not black (Kyle, Dec 4); champagne light. Every word passes AA over the scene. */
+  --ground: #1d1325;
+  --bg: #1d1325;
+  --ink: #f9f3f0;
+  --muted: #e4dae6;
+  --accent: #e7c58c;
+  --accent-bright: #f0d4a3;
+  --on-accent: #251922;
+  --surface: rgba(29,19,37,.46);       /* satin glass tint, so text reads easily over any part of the scene */
+  --raised: rgba(29,19,37,.6);
+  --bar: rgba(29,19,37,.42);
+  --cream: rgba(29,19,37,.5);
+  --opt-tint: rgba(29,19,37,.36);
+  --sat-tint: rgba(29,19,37,.46);
+  --solid-fill: #2a1d32;
+  --spec: 255,248,236;                 /* the colour of light catching a rim */
+  --shade: rgba(0,0,0,.5);
+  --hair: rgba(255,255,255,.14);
+  --datum: rgba(217,181,117,.55);
+  --datum-d: #d9b575;
+}
+html[data-theme="light"] {
+  /* light: porcelain and champagne, plum shadows */
+  --ground: #f2e8ed;
+  --bg: #f2e8ed;
+  --ink: #26172e;
+  --muted: #4c4052;
+  --accent: #6e4a1a;
+  --accent-bright: #5c3d14;
+  --on-accent: #ffffff;
+  --surface: rgba(255,250,247,.62);
+  --raised: rgba(255,250,247,.75);
+  --bar: rgba(255,250,247,.5);
+  --cream: rgba(255,250,247,.55);
+  --opt-tint: rgba(255,250,247,.42);
+  --sat-tint: rgba(255,250,247,.62);
+  --solid-fill: #f7eff3;
+  --spec: 255,255,255;
+  --shade: rgba(70,40,90,.16);
+  --hair: rgba(60,35,75,.14);
+  --datum: rgba(110,74,26,.45);
+  --datum-d: #8a6326;
+}
+/* light look: the gold buttons stay champagne with dark words, as in the lab */
+html[data-theme="light"] .cta:not(.ghost), html[data-theme="light"] .top .book, html[data-theme="light"] .pill.go {
+  background: #d3aa66; color: #21151f; }
+html[data-theme="light"] .cta:not(.ghost):hover, html[data-theme="light"] .top .book:hover { background: #dcb677; }
+@media (max-width: 1100px) { html[data-theme="light"] .top .book { background: none; color: var(--accent-bright); } }
+
+/* ---------- the scene: one still picture the size of the screen. It never scrolls. ---------- */
+html { background: var(--ground); }
+html.datum body::before { content: none; }
+.ground { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; z-index: -2; pointer-events: none;
+  background: var(--ground) no-repeat; }
+.lenses { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* ---------- glass ---------- */
+.lit { isolation: isolate; background: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.lit > .m-layer { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.m-lens { overflow: hidden; z-index: -4; }
+.m-bg { position: absolute; background-repeat: no-repeat; background-color: var(--ground); }
+.m-tint { z-index: -3; }
+.m-spec { z-index: -2; background-size: 100% 100%; mix-blend-mode: screen; }
+.m-rim { z-index: -1; }
+
+/* Satin Glass (cards and forms): soft diffusion, a gentle bend, enough tint for easy reading */
+.lit-satin > .m-tint { background: var(--sat-tint); }
+.lit-satin > .m-rim { box-shadow: inset 0 0 0 1px rgba(var(--spec), .2), inset 0 -22px 34px -28px var(--shade); }
+html[data-theme="light"] .lit-satin > .m-rim { box-shadow: inset 0 0 0 1px rgba(110,70,120,.18), inset 0 -18px 30px -26px var(--shade); }
+
+/* Optical Glass (the top bar): clear, a strong bend at the rim */
+header.top.lit { isolation: isolate; }
+header.top.lit::before { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+header.top > .m-layer { border-radius: 18px; }
+.lit-optical > .m-tint { background: var(--opt-tint); }
+.lit-optical > .m-rim { box-shadow: inset 0 0 0 1px rgba(var(--spec), .24), inset 0 -10px 18px -14px var(--shade); }
+
+/* Quiet Mode and the system settings that ask for less: a plain ground, no bending, the browser's own glass */
+html[data-quiet] .ground, html[data-solid] .ground { background: var(--ground) !important; }
+html[data-quiet] .m-layer, html[data-solid] .m-layer { display: none; }
+html[data-solid] { --muted: var(--ink); }
+@media (forced-colors: active) { .m-layer, .ground { display: none; } }
+
+/* ---------- the Quiet Mode button, beside Dark and Light ---------- */
+.quiet-btn { border: 0; margin-left: 6px; padding: 5px 12px; border-radius: 999px; cursor: pointer; font: 500 .76rem var(--f-body);
+  color: var(--muted); background: rgba(127,127,127,.16); }
+.quiet-btn[aria-pressed="true"] { color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.quiet-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 1100px) {
+  .top .quiet-btn { order: 101; margin: var(--s2) 0 0 6px; align-self: center; min-height: 32px; opacity: 0; transition: opacity .35s ease; }
+  .top.open .quiet-btn { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .top .quiet-btn { transition: none !important; } }
+
+/* ---------- the datum line ----------
+   One thin gold line down the left of the words. Each section's diamond sits on it.
+   The ribbon curves and the glass bends light; the line never moves and never bends. */
+.datum-line { position: absolute; display: none; width: 1px; z-index: 0; pointer-events: none;
+  background: linear-gradient(to bottom, transparent, var(--datum) 60px, var(--datum)); }
+.datum-line::after { content: ""; position: absolute; left: -4px; bottom: -4px; width: 9px; height: 9px;
+  background: var(--datum-d); transform: rotate(45deg); }
+.on-datum { position: relative; }
+.on-datum::before { position: absolute; left: calc(-1 * var(--dx, 30px) - 4px); top: calc(.7em - 4.5px);
+  width: 9px !important; height: 9px !important; margin: 0 !important; background: var(--datum-d) !important; }
+@media (max-width: 860px) { .on-datum::before { width: 8px !important; height: 8px !important; left: calc(-1 * var(--dx, 12px) - 3.5px); } }
+/* the old small plumb line at the top of each page: the datum line now does its job */
+html.datum .plumb { display: none; }
+
+/* ---------- the glass plumb bob on the home page ---------- */
+header.hero.has-bob { position: relative; }
+.bob-glass { position: absolute; z-index: 0; right: -150px; top: 10px; width: 120px; height: 186px; pointer-events: none; }
+html[data-theme="light"] .bob-glass > .m-tint { background: radial-gradient(130% 80% at 38% 26%, transparent 42%, rgba(90,55,110,.13) 76%, rgba(90,55,110,.28) 100%); }
+.cord { position: absolute; top: 0; display: none; width: 1.5px; z-index: 1; transform: translateX(-50%); pointer-events: none;
+  background: linear-gradient(to bottom, transparent, transparent 40%, var(--datum) 70%, var(--datum-d)); }
+.cord::after { content: ""; position: absolute; left: 50%; bottom: -3px; width: 14px; height: 9px; transform: translateX(-50%);
+  border-radius: 3px 3px 2px 2px; background: linear-gradient(to right, #8a6326, #e7c58c 45%, #b98d45); }
+/* the bob needs room beside the headline; below that it steps aside, and the line carries the idea */
+@media (max-width: 1239px) { .bob-glass, .cord { display: none !important; } }
+html[data-quiet] .bob-glass, html[data-solid] .bob-glass, html[data-quiet] .cord, html[data-solid] .cord { display: none !important; }
+
+/* jump links land below the top bar */
+html { scroll-padding-top: 96px; }
