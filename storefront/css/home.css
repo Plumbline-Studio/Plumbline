@@ -4,7 +4,7 @@
 
 .home { --reach: clamp(0px, calc((100vw - var(--col-text)) / 2 - 40px), 260px); }
 .home section { padding-block: var(--s8) var(--s2); }
-.reach { margin-right: calc(-1 * var(--reach)); }
+.home .reach { margin-right: calc(-1 * var(--reach)); }
 .home .intro { font-size: 1.08rem; color: var(--muted); margin: 0 0 var(--s5); }
 .home h2 { margin-bottom: var(--s4); }
 
