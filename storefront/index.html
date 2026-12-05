@@ -25,6 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/tokens.css">
+<script src="/js/theme.js"></script>
 <link rel="stylesheet" href="/css/site.css">
 <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
 <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
@@ -102,10 +103,10 @@
   .view .row{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--s2); border-top:1px solid var(--paper-line); padding:var(--s3) 0; font-size:.92rem;}
   .view .row span{min-width:0;}
   .pill{font:600 .78rem var(--f-body); border:1px solid var(--paper-ink); border-radius:var(--r-pill); padding:2px 10px; white-space:nowrap;}
-  .pill.go{background:var(--paper-ink); color:var(--cream);}
+  .pill.go{background:var(--accent); color:var(--on-accent);}
   .tag{font:400 .74rem var(--f-mono); color:var(--paper-muted); white-space:nowrap;}
-  .tag.wait{color:#9a4b2c;}
-  .tag.ok{color:#3f6b45;}
+  .tag.wait{color:var(--tag-wait);}
+  .tag.ok{color:var(--tag-ok);}
   .sample{font-size:.82rem; color:var(--muted); margin-top:var(--s3);}
   .steps.six{grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));}
   /* the other fixes, grouped by EOS part */
@@ -224,14 +225,22 @@
   .faq p{margin:0;}
   .proof{background:var(--surface); border-left:2px solid var(--accent); border-radius:var(--r-sm); padding:var(--s4) var(--s5); margin-top:var(--s5);}
   .proof p{margin:0;}
+
+/* glass cards (new look, Dec 5) */
+:is(.feature, .fix, .tool, .prod, .pfacts div, .note, .proof) { background-image: var(--glass-sheen); border-radius: 22px; -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-shadow); }
+:is(.signs li) { background-image: var(--glass-sheen); border-radius: 14px; -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-shadow-sm); }
+/* one layer only: a card inside a card is not glass again */
+:is(.feature, .fix, .tool, .prod, .pfacts div, .note, .proof, .signs li) :is(.feature, .fix, .tool, .prod, .pfacts div, .note, .proof, .signs li) { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+/* end glass */
 </style>
+<link rel="stylesheet" href="/css/finish.css">
 </head>
 <body>
-<div style="position:relative">
 <header class="top wide">
   <a class="brand" href="/" aria-current="page">Plumbline <b>Studio</b></a>
-  <a class="book" href="https://calendly.com/plumblinestudio/30min" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/plumblinestudio/30min'});return false;}">Book a call</a><nav class="links" aria-label="Site"><a href="/solutions/">Solutions</a><a href="/operating-systems/">Operating Systems</a><a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/">Proof</a><a href="/resources/">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a></nav>
+  <a class="book" href="https://calendly.com/plumblinestudio/30min" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/plumblinestudio/30min'});return false;}">Book a call</a><button class="navbtn" type="button" aria-label="Menu" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('open');this.setAttribute('aria-expanded',t.classList.contains('open'))"><i></i><i></i><i></i></button><nav class="links" aria-label="Site"><a href="/solutions/">Solutions</a><a href="/operating-systems/">Operating Systems</a><a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/">Proof</a><a href="/resources/">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a><span class="mode" role="group" aria-label="Look"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="light" aria-pressed="false">Light</button></span></nav>
 </header>
+<div style="position:relative">
 <header class="hero wrap">
   <div class="plumb" aria-hidden="true"><div class="line"></div><div class="bob"></div></div>
   <p class="kicker">Build partner for EOS Implementers</p>

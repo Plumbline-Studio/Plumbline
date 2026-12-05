@@ -91,14 +91,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/tokens.css">
+<script src="/js/theme.js"></script>
 <link rel="stylesheet" href="/css/site.css">
 <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
 <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
 <style>
-  /* Tokens copied from storefront/index.html; no new values. */
+  /* Old names kept, pointed at the shared tokens so both looks work. */
   :root{
-    --navy:#2c1f33; --peak:#3a2a42; --gold:#c8a878; --gold-bright:#d8b884; --slate:#9ba5b4;
-    --text:#f2ece2; --line:#54435d;
+    --navy:var(--bg); --peak:var(--surface); --gold:var(--accent); --gold-bright:var(--accent-bright); --slate:var(--muted);
+    --text:var(--ink);
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
@@ -157,7 +158,7 @@
   .stage::before{content:""; position:absolute; left:11px; top:0; bottom:0; width:1px; background:var(--gold); opacity:.55;}
   .stage:first-of-type::before{top:36px;}
   .stage:last-of-type::before{bottom:auto; height:36px;}
-  .stage .num{position:relative; z-index:1; align-self:start; justify-self:start; background:var(--navy); color:var(--gold); padding:4px 0;}
+  .stage .num{position:relative; z-index:1; align-self:start; justify-self:start; background:var(--bar); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); border-radius:8px; color:var(--gold); padding:4px 4px;}
   .stage .num::after{content:""; display:block; width:9px; height:9px; background:var(--gold); transform:rotate(45deg); margin:8px 0 0 7px;}
   .stage:first-of-type{border-top:0;}
   .stage .num{font:500 .85rem 'JetBrains Mono',monospace; color:var(--gold); padding-top:6px;}
@@ -172,15 +173,22 @@
   @media (max-width:560px){ .stage{grid-template-columns:40px 1fr; gap:6px 12px;} }
   .faq dt{font-weight:600; margin-top:18px;}
   .faq dd{margin:4px 0 0; color:var(--slate); max-width:40em;}
+
+/* glass cards (new look, Dec 5) */
+:is(.offer, .step, .case) { background-image: var(--glass-sheen); border-radius: 22px; -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-shadow); }
+/* one layer only: a card inside a card is not glass again */
+:is(.offer, .step, .case) :is(.offer, .step, .case) { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+/* end glass */
 </style>
+<link rel="stylesheet" href="/css/finish.css">
 </head>
 <body>
 
-<div style="position:relative">
 <header class="top wide">
   <a class="brand" href="/">Plumbline <b>Studio</b></a>
-  <a class="book" href="https://calendly.com/plumblinestudio/30min" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/plumblinestudio/30min'});return false;}">Book a call</a><nav class="links" aria-label="Site"><a href="/solutions/">Solutions</a><a href="/operating-systems/">Operating Systems</a><a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/">Proof</a><a href="/resources/">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a></nav>
+  <a class="book" href="https://calendly.com/plumblinestudio/30min" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/plumblinestudio/30min'});return false;}">Book a call</a><button class="navbtn" type="button" aria-label="Menu" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('open');this.setAttribute('aria-expanded',t.classList.contains('open'))"><i></i><i></i><i></i></button><nav class="links" aria-label="Site"><a href="/solutions/">Solutions</a><a href="/operating-systems/">Operating Systems</a><a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/">Proof</a><a href="/resources/">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a><span class="mode" role="group" aria-label="Look"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="light" aria-pressed="false">Light</button></span></nav>
 </header>
+<div style="position:relative">
 <header class="hero wrap">
   <div class="plumb" aria-hidden="true"><div class="line"></div><div class="bob"></div></div>
   <p class="kicker">How a build runs</p>
