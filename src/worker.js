@@ -5,6 +5,11 @@
 //   /u/<token>      unsubscribe (GET shows a confirm button; POST = one-click, RFC 8058)
 // Hits are logged to Supabase (plumbline-platform) through outreach_track_hit().
 // Tokens are random per message; no personal data is in the URL.
+//
+// Free guides sit behind a short email form:
+//   POST /guides/<guide>   saves the request through guide_request() (Kyle gets a notice
+//                          email through the mailroom), then hands back the PDF
+//   GET  /guides/<guide>   and the old direct PDF address both send people to the form
 
 const GIF = Uint8Array.from(atob('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'), c => c.charCodeAt(0));
 const FALLBACK_BOOKING = 'https://calendly.com/plumblinestudio/30min';
@@ -29,6 +34,55 @@ async function hit(env, request, token, kind) {
   });
   if (!res.ok) return null;
   return res.json().catch(() => null);
+}
+
+// Free guides: slug -> the PDF in the static folder and the page that holds its form.
+const GUIDES = {
+  toolwright: { file: '/toolwright/toolwright-sales-guide.pdf', form: '/toolwright/#guide', name: 'Toolwright-sales-guide.pdf' },
+};
+const GUIDE_FILES = Object.fromEntries(Object.entries(GUIDES).map(([k, g]) => [g.file, k]));
+const EMAIL_RE = /^[^@\s<>]+@[^@\s<>]+\.[a-z]{2,}$/i;
+
+async function guideRequest(env, request, slug) {
+  const g = GUIDES[slug];
+  let form;
+  try { form = await request.formData(); } catch { form = new FormData(); }
+  const val = k => String(form.get(k) || '').trim();
+  const email = val('email');
+  const wantsJson = (request.headers.get('accept') || '').includes('application/json');
+  if (!EMAIL_RE.test(email) || email.length > 200) {
+    if (wantsJson) return Response.json({ ok: false, error: 'Please check your email address.' }, { status: 400 });
+    return page('Check your email address',
+      `<h1 style="font-size:22px">That email address doesn't look right.</h1><p><a href="${g.form}">Go back and try again</a>.</p>`);
+  }
+  // A filled hidden field means a bot: it gets the file, Kyle gets no notice.
+  if (!val('website')) {
+    const cf = request.cf || {};
+    await fetch(env.SUPABASE_URL + '/rest/v1/rpc/guide_request', {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        apikey: env.SUPABASE_PUBLISHABLE_KEY,
+        authorization: 'Bearer ' + env.SUPABASE_PUBLISHABLE_KEY,
+      },
+      body: JSON.stringify({
+        p_guide: slug, p_email: email, p_name: val('name').slice(0, 80) || null,
+        p_business: val('business').slice(0, 120) || null,
+        p_country: cf.country || null, p_ua: (request.headers.get('user-agent') || '').slice(0, 300),
+      }),
+    }).catch(() => null); // if saving fails, they still get the guide
+  }
+  const url = new URL(request.url);
+  const pdf = await env.ASSETS.fetch(new Request(url.origin + g.file));
+  if (!pdf.ok) return page('Guide not found', '<h1 style="font-size:22px">Sorry, that guide is missing.</h1><p>Write to kyle@plumblinestudio.dev and he will send it.</p>');
+  return new Response(pdf.body, {
+    headers: {
+      'content-type': 'application/pdf',
+      'content-disposition': `inline; filename="${g.name}"`,
+      'cache-control': 'no-store',
+      'x-robots-tag': 'noindex',
+    },
+  });
 }
 
 function page(title, body) {
@@ -75,6 +129,15 @@ export default {
       return page('Unsubscribe',
         `<h1 style="font-size:22px">Stop emails from Plumbline Studio?</h1>
 <form method="post"><button style="font-size:16px;padding:10px 18px;border:0;border-radius:6px;background:#1b2433;color:#fff">Unsubscribe</button></form>`);
+    }
+
+    // Free guides behind the email form
+    if (parts[0] === 'guides' && parts.length === 2 && GUIDES[parts[1]]) {
+      if (request.method === 'POST') return guideRequest(env, request, parts[1]);
+      return Response.redirect(url.origin + GUIDES[parts[1]].form, 302);
+    }
+    if (GUIDE_FILES[url.pathname]) {
+      return Response.redirect(url.origin + GUIDES[GUIDE_FILES[url.pathname]].form, 302);
     }
 
     return env.ASSETS.fetch(request);

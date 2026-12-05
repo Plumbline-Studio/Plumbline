@@ -112,9 +112,13 @@
   .osband .prod{background:var(--surface);}
   .soon-os{opacity:.78; border-style:dashed;}
   .soon-os:hover{border-color:var(--line);}
-  .soon-os .sumrow{display:grid; grid-template-columns:132px minmax(0,1fr); gap:var(--s4); align-items:center; padding:var(--s4);}
+  .soon-os .sumrow{display:block; padding:var(--s4);}
   .lead.dim{background:transparent; color:var(--accent-bright); border:1px solid var(--accent);}
-  @media (max-width:520px){ .soon-os .sumrow{grid-template-columns:1fr;} .osband{padding:var(--s4) var(--s3);} }
+  @media (max-width:520px){ .soon-os .sumrow{padding:var(--s3);} .osband{padding:var(--s4) var(--s3);} }
+  .lead,.pprice{white-space:nowrap; display:inline-block;}
+  .prod .label{display:flex; flex-wrap:wrap; align-items:center; gap:4px 0;}
+  .pname{display:flex; flex-wrap:wrap; align-items:center; gap:4px .6em;}
+  .pname .pprice{margin-left:0;}
   /* one card per product, opens in place */
   .prods{display:flex; flex-direction:column; gap:var(--s3); margin-top:var(--s5);}
   .prod{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); scroll-margin-top:56px; transition:border-color .15s;}

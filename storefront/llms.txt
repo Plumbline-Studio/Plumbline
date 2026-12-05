@@ -60,7 +60,7 @@ hosting about $44 a month paid to Render; AI use paid to the buyer's own provide
 resell it at or above list, split 50/50 of gross through Stripe. The EOS pack is sold only to
 buyers who hold their own license from EOS Worldwide.
 Page: https://plumblinestudio.dev/toolwright/
-Free 15-page technical sales guide (PDF): https://plumblinestudio.dev/toolwright/toolwright-sales-guide.pdf
+Free 15-page technical sales guide (PDF), sent after a short email form: https://plumblinestudio.dev/toolwright/#guide
 
 ## For EOS Implementers (the main offer)
 

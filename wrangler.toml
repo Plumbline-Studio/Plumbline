@@ -8,10 +8,10 @@ main = "src/worker.js"
 [assets]
 directory = "./storefront"
 binding = "ASSETS"
-run_worker_first = ["/o/*", "/book/*", "/u/*"]
+run_worker_first = ["/o/*", "/book/*", "/u/*", "/guides/*", "/toolwright/toolwright-sales-guide.pdf"]
 not_found_handling = "404-page"
 
-# Publishable (anon) key: safe in the repo, it can only call outreach_track_hit().
+# Publishable (anon) key: safe in the repo, it can only call outreach_track_hit() and guide_request().
 [vars]
 SUPABASE_URL = "https://ghddsckqbwrjsjvbjwya.supabase.co"
 SUPABASE_PUBLISHABLE_KEY = "sb_publishable_9yqJnbBguKbA9zbHIztyPw_-B2XDYCR"

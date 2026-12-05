@@ -112,9 +112,13 @@
   .osband .prod{background:var(--surface);}
   .soon-os{opacity:.78; border-style:dashed;}
   .soon-os:hover{border-color:var(--line);}
-  .soon-os .sumrow{display:grid; grid-template-columns:132px minmax(0,1fr); gap:var(--s4); align-items:center; padding:var(--s4);}
+  .soon-os .sumrow{display:block; padding:var(--s4);}
   .lead.dim{background:transparent; color:var(--accent-bright); border:1px solid var(--accent);}
-  @media (max-width:520px){ .soon-os .sumrow{grid-template-columns:1fr;} .osband{padding:var(--s4) var(--s3);} }
+  @media (max-width:520px){ .soon-os .sumrow{padding:var(--s3);} .osband{padding:var(--s4) var(--s3);} }
+  .lead,.pprice{white-space:nowrap; display:inline-block;}
+  .prod .label{display:flex; flex-wrap:wrap; align-items:center; gap:4px 0;}
+  .pname{display:flex; flex-wrap:wrap; align-items:center; gap:4px .6em;}
+  .pname .pprice{margin-left:0;}
   /* one card per product, opens in place */
   .prods{display:flex; flex-direction:column; gap:var(--s3); margin-top:var(--s5);}
   .prod{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); scroll-margin-top:56px; transition:border-color .15s;}
@@ -185,7 +189,7 @@
   <h1>A whole business, run from one system.</h1>
   <p class="lede">A single tool fixes one wall. An operating system runs a whole kind of business: the clients, the jobs, the yes in writing, the billing and the follow-up. You buy it once and run it on your own hosting, under your own name.</p>
   <p class="muted" style="font-size:.95rem">Each one is built from parts, so we add or take away what your business needs. Each one sets itself up, walks you through every step, and comes with a free guide that shows exactly what it does.</p>
-  <div class="btns"><a class="cta btn" href="#systems">See the systems</a><a class="cta ghost btn" href="/toolwright/toolwright-sales-guide.pdf" download>Get the Toolwright guide (PDF)</a></div>
+  <div class="btns"><a class="cta btn" href="#systems">See the systems</a><a class="cta ghost btn" href="/toolwright/#guide">Get the Toolwright guide (PDF)</a></div>
 </header>
 </div>
 
@@ -204,8 +208,8 @@
           <a class="proof-card" href="/toolwright/"><img src="/toolwright/img/stage-board.png" alt="The Toolwright stage board. Practice data." loading="lazy"><span class="pc"><span class="label">See it</span><b>Toolwright, the AI Builder OS</b><span>Plumbline Studio runs on it every day. Read the free 15-page guide to see if it is right for you.</span><span class="go">See the product page →</span></span></a>
         </div>
       </details>
-      <div class="prod soon-os" id="tree-service-os"><div class="sumrow"><span class="sthumb nothumb" aria-hidden="true"><i></i></span><span class="stext"><span class="label">Operating system<span class="lead dim">Coming soon</span></span><span class="pname">Tree Service OS</span><span class="pwhat">Quotes, crews, jobs and follow-ups for a tree care company, in one place.</span></span></div></div>
-      <div class="prod soon-os" id="tradesmith-os"><div class="sumrow"><span class="sthumb nothumb" aria-hidden="true"><i></i></span><span class="stext"><span class="label">Operating system<span class="lead dim">Coming soon</span></span><span class="pname">Tradesmith OS</span><span class="pwhat">Orders, supplies, customers and the phones for a trade or supply business, in one place.</span></span></div></div>
+      <div class="prod soon-os" id="tree-service-os"><div class="sumrow"><span class="stext"><span class="label">Operating system<span class="lead dim">Coming soon</span></span><span class="pname">Tree Service OS</span><span class="pwhat">Quotes, crews, jobs and follow-ups for a tree care company, in one place.</span></span></div></div>
+      <div class="prod soon-os" id="tradesmith-os"><div class="sumrow"><span class="stext"><span class="label">Operating system<span class="lead dim">Coming soon</span></span><span class="pname">Tradesmith OS</span><span class="pwhat">Orders, supplies, customers and the phones for a trade or supply business, in one place.</span></span></div></div>
     </div>
   </section>
 
