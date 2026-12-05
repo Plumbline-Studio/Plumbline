@@ -54,8 +54,8 @@
   }
   function groundSVG(W, H, lt) {
     var P = lt
-      ? { top: '#f6f2ef', bot: '#efe8ea', lit: '#fffdfb', mid: '#f3ecef', dark: '#dccfdc', edge: '#cfae72', edgeOp: .8, gloss: '#ffffff', glossOp: .95 }
-      : { top: '#140d18', bot: '#100a12', lit: '#4d2c56', mid: '#2d1835', dark: '#150c19', edge: '#e6c891', edgeOp: .62, gloss: '#f6e7c8', glossOp: .16 };
+      ? { top: '#f6f2ef', bot: '#efe8ea', lit: '#fffdfb', mid: '#f3ecef', dark: '#e3d8e3', edge: '#cfae72', edgeOp: .8, gloss: '#ffffff', glossOp: .95 }
+      : { top: '#140d18', bot: '#100a12', lit: '#44274c', mid: '#2d1835', dark: '#150c19', edge: '#e6c891', edgeOp: .62, gloss: '#f6e7c8', glossOp: .16 };
     var S = Math.max(1000, Math.round(innerHeight * 1.25)), out = [], gr = [], n = 0;
     var narrow = W < 700;
     for (var y0 = -S * .25, k = 0; y0 < H; y0 += S * .78, k++) {
