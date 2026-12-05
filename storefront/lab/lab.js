@@ -158,10 +158,11 @@
       '<feDisplacementMap in="SourceGraphic" in2="m" scale="' + mp.s + '" xChannelSelector="R" yChannelSelector="G" result="d"/>';
     if (mp.c) h += '<feImage href="' + mp.cmap + '" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="cm"/>' +
       '<feDisplacementMap in="d" in2="cm" scale="' + mp.c + '" xChannelSelector="R" yChannelSelector="G" result="dr"/>' +
-      '<feDisplacementMap in="d" in2="cm" scale="' + (-mp.c) + '" xChannelSelector="R" yChannelSelector="G" result="db"/>' +
+      '<feDisplacementMap in="d" in2="cm" scale="' + (mp.c / 2) + '" xChannelSelector="R" yChannelSelector="G" result="dg"/>' +
+      // every colour looks inward from the rim, so none can reach past the edge of the copied ground
       '<feColorMatrix in="dr" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/>' +
-      '<feColorMatrix in="d" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/>' +
-      '<feColorMatrix in="db" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/>' +
+      '<feColorMatrix in="dg" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/>' +
+      '<feColorMatrix in="d" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/>' +
       '<feComposite in="r" in2="g" operator="arithmetic" k2="1" k3="1" result="rg"/>' +
       '<feComposite in="rg" in2="b" operator="arithmetic" k2="1" k3="1"/>';
     f.innerHTML = h;
