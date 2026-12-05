@@ -83,7 +83,7 @@
   function paintGround() {
     // a phone's screen grows when its address bar hides; draw the scene tall enough for that,
     // so scrolling never has to redraw it
-    var W = root.clientWidth, H = Math.round(Math.max(innerHeight, lite() ? Math.max(screen.height, screen.width) : 0));
+    var W = root.clientWidth, H = Math.round(lite() ? Math.max(innerHeight, Math.min(screen.height || 0, innerHeight * 1.3)) : innerHeight);
     G.w = W; G.h = H;
     G.url = 'url("data:image/svg+xml,' + encodeURIComponent(groundSVG(W, H, light())) + '")';
     ground.style.height = H + 'px';
