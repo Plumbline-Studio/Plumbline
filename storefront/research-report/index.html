@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample research report · Plumbline Studio</title>
+<meta name="description" content="A full sample of the Plumbline research report: the short answer, what the problem costs, nearby competitors, options side by side, a 90-day plan, and every source.">
+<link rel="canonical" href="https://plumblinestudio.dev/research-report/">
+<meta property="og:title" content="Sample research report · Plumbline Studio">
+<meta property="og:description" content="A full 9-page sample of the Plumbline research report, with every source.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://plumblinestudio.dev/research-report/">
+<meta property="og:image" content="https://plumblinestudio.dev/og/plumbline-studio-eos.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://plumblinestudio.dev/og/plumbline-studio-eos.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#2c1f33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css">
+<script src="/js/theme.js"></script>
+<link rel="stylesheet" href="/css/site.css">
+<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+<style>
+  /* Orchestrator Guide: a long read on phones first. Colours and type from /css/tokens.css. */
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{transition:none!important;} }
+  body{margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 var(--f-body); -webkit-font-smoothing:antialiased;}
+  a{color:var(--accent-bright);}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+  .wrap{max-width:var(--col-text); margin:0 auto; padding-inline:20px;}
+  p{max-width:var(--measure); margin:0 0 var(--s4);}
+  h1,h2,h3{font-weight:500; text-wrap:balance;}
+  header.hero{padding:0 20px var(--s6);}
+  h1{font:500 clamp(2.3rem,8vw,3.6rem)/1.08 var(--f-display); margin:0 0 var(--s5); letter-spacing:-.01em;}
+  .lede{font-size:1.13rem; color:var(--muted); margin:0 0 var(--s6); text-wrap:pretty;}
+  .cta{display:inline-flex; align-items:center; min-height:48px; background:var(--accent); color:var(--on-accent); font-weight:600; text-decoration:none; padding:0 28px; border-radius:var(--r-sm);}
+  .cta:hover{background:var(--accent-bright);}
+  .subcta{display:block; margin-top:var(--s3); font-size:.9rem; color:var(--muted);}
+  .updated{font:400 .74rem var(--f-mono); letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-top:var(--s5);}
+
+  .credit-bar{border:1px solid var(--line); border-left:3px solid var(--accent); background:var(--surface); border-radius:var(--r-sm); padding:var(--s3) var(--s4); font-size:.86rem; color:var(--muted); max-width:none;}
+
+  nav.toc{border-block:1px solid var(--line); padding-block:var(--s4); margin-top:var(--s6);}
+  nav.toc .kicker{margin-bottom:var(--s3);}
+  nav.toc ol{list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:var(--s1) var(--s5);}
+  nav.toc a{display:flex; align-items:center; min-height:40px; color:var(--ink); text-decoration:none; font-size:.95rem;}
+  nav.toc a span{font:400 .78rem var(--f-mono); color:var(--accent); width:2.2em;}
+  nav.toc a:hover{color:var(--accent-bright);}
+
+  section{padding-block:var(--s8) var(--s2); scroll-margin-top:var(--s4);}
+  h2{font:500 clamp(1.7rem,5vw,2.3rem)/1.15 var(--f-display); margin:0 0 var(--s4);}
+  h3{font:500 1.3rem/1.25 var(--f-display); margin:var(--s6) 0 var(--s3);}
+  .muted{color:var(--muted);}
+
+  .callout{border-left:2px solid var(--accent); padding:var(--s2) 0 var(--s2) var(--s5); margin:var(--s5) 0;}
+  .callout p{font:500 1.2rem/1.45 var(--f-display); margin:0; max-width:34em;}
+
+  dl.glance{margin:var(--s5) 0 0; border-top:1px solid var(--line);}
+  dl.glance > div{display:grid; grid-template-columns:150px minmax(0,1fr); gap:var(--s1) var(--s5); padding-block:var(--s4); border-bottom:1px solid var(--line);}
+  dl.glance dt{font:400 .78rem var(--f-mono); letter-spacing:.06em; text-transform:uppercase; color:var(--accent); padding-top:.25em;}
+  dl.glance dd{margin:0; color:var(--ink);}
+  @media (max-width:560px){ dl.glance > div{grid-template-columns:1fr;} }
+
+  ul.plain{list-style:none; padding:0; margin:var(--s4) 0 0;}
+  ul.plain li{padding:var(--s3) 0 var(--s3) 22px; position:relative; border-top:1px solid var(--line); max-width:40em;}
+  ul.plain li:first-child{border-top:0;}
+  ul.plain li::before{content:""; position:absolute; left:2px; top:1.2em; width:7px; height:7px; background:var(--accent); transform:rotate(45deg);}
+  ul.plain b{color:var(--ink);}
+  .band-paper ul.plain li{border-color:var(--paper-line);}
+  .band-paper ul.plain b{color:var(--paper-ink);}
+
+  /* the chart sits on white, the same as in the printed version */
+  .chart{margin:var(--s5) 0 0;}
+  .chart a{display:block; background:#fff; border:1px solid var(--paper-line); border-radius:var(--r-sm); padding:var(--s3);}
+  .chart img{display:block; width:100%; height:auto;}
+  .chart figcaption, figure.shot figcaption{font-size:.85rem; color:var(--paper-muted); margin-top:var(--s2); font-style:italic;}
+  .tapnote{font-size:.8rem; color:var(--paper-muted); margin-top:var(--s1);}
+
+  figure.shot{margin:var(--s5) 0 0;}
+  figure.shot a{display:block; border:1px solid var(--line); border-radius:var(--r-sm); overflow:hidden; background:var(--deep);}
+  figure.shot img{display:block; width:100%; height:auto;}
+  figure.shot.narrow{max-width:420px;}
+  figure.shot figcaption{color:var(--muted);}
+  .band-paper figure.shot a{border-color:var(--paper-line);}
+  .band-paper figure.shot figcaption{color:var(--paper-muted);}
+  .snaps{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--s3); margin-top:var(--s5);}
+  .snaps a{display:block; border:1px solid var(--line); border-radius:var(--r-sm); overflow:hidden;}
+  .snaps img{display:block; width:100%; height:auto;}
+
+  .sides{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--s5); margin-top:var(--s5);}
+  .sides > div{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); padding:var(--s5);}
+  .sides .kicker{margin-bottom:var(--s2);}
+  .sides ul.plain{margin-top:0;}
+  @media (max-width:640px){ .sides{grid-template-columns:1fr;} }
+
+  .note{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); padding:var(--s4) var(--s5); margin:var(--s5) 0; color:var(--muted);}
+  .note p{margin:0;}
+
+  ol.path{list-style:none; padding:0; margin:var(--s5) 0 0; counter-reset:path; border-top:1px solid var(--line);}
+  ol.path li{display:grid; grid-template-columns:2.4em minmax(0,1fr); gap:0 var(--s3); padding-block:var(--s3); border-bottom:1px solid var(--line);}
+  ol.path li::before{counter-increment:path; content:counter(path); font:400 .85rem var(--f-mono); color:var(--accent); padding-top:.2em;}
+  ol.path b{display:block;}
+  ol.path .who{font:400 .74rem var(--f-mono); letter-spacing:.06em; text-transform:uppercase; color:var(--accent);}
+  ol.path p{margin:var(--s1) 0 0; color:var(--muted); font-size:.95rem;}
+
+  .step{margin-top:var(--s7);}
+  .step .kicker{margin-bottom:var(--s1);}
+  .step h3{margin-top:0;}
+  blockquote{margin:var(--s3) 0 var(--s4); padding:var(--s3) var(--s4); border-left:2px solid var(--accent); background:var(--surface); border-radius:0 var(--r-sm) var(--r-sm) 0;}
+  blockquote p{margin:0; font-style:italic;}
+
+  .rows{margin-top:var(--s5); border-top:1px solid var(--paper-line);}
+  .rows > div{padding-block:var(--s4); border-bottom:1px solid var(--paper-line);}
+  .rows .lab{display:block; font:400 .74rem var(--f-mono); letter-spacing:.08em; text-transform:uppercase; color:var(--paper-accent); margin-bottom:var(--s1);}
+  .rows b{display:block; font:500 1.15rem/1.3 var(--f-display); margin-bottom:var(--s1);}
+  .rows p{margin:0 0 var(--s2);}
+
+  .band-paper{background:var(--paper); color:var(--paper-ink); margin-top:var(--s8); padding-bottom:var(--s8);}
+  .band-paper section{padding-top:var(--s8);}
+  .band-paper .kicker{color:var(--paper-accent);}
+  .band-paper p, .band-paper .muted{color:var(--paper-muted);}
+  .band-paper h2, .band-paper h3, .band-paper b{color:var(--paper-ink);}
+  .band-paper a{color:var(--paper-ink); text-decoration-color:var(--paper-accent);}
+
+  .contact{text-align:center; padding-bottom:var(--s6);}
+  .contact p{margin-inline:auto;}
+  footer{margin-top:var(--s8); border-top:1px solid var(--line); padding:var(--s6) 24px var(--s7); text-align:center; color:var(--muted); font-size:.88rem;}
+  footer p{margin:0 auto;}
+  footer .bob{display:inline-block; width:8px; height:8px; background:var(--accent); transform:rotate(45deg); margin-bottom:var(--s3);}
+  footer .tag{font:500 1.15rem var(--f-display); color:var(--accent); margin:0 auto var(--s2);}
+  footer .area{font-size:.82rem; margin-top:var(--s2);}
+
+/* glass cards (new look, Dec 5) */
+:is(.sides > div, .note, blockquote) { background-image: var(--glass-sheen); border-radius: 22px; -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-shadow); }
+:is(.credit-bar) { background-image: var(--glass-sheen); border-radius: 14px; -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-shadow-sm); }
+/* one layer only: a card inside a card is not glass again */
+:is(.sides > div, .note, blockquote, .credit-bar) :is(.sides > div, .note, blockquote, .credit-bar) { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+/* end glass */
+</style>
+<style>
+  .pages{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--s3); margin-top:var(--s5);}
+  .pages a{display:block; background:#fff; border:1px solid var(--line); border-radius:var(--r-sm); overflow:hidden;}
+  .pages img{display:block; width:100%; height:auto;}
+  @media (max-width:560px){ .pages{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  .cover{max-width:420px; margin:var(--s5) 0 0;}
+  .cover a{display:block; background:#fff; border:1px solid var(--line); border-radius:var(--r-sm); overflow:hidden;}
+  .cover img{display:block; width:100%; height:auto;}
+</style>
+
+<link rel="stylesheet" href="/css/finish.css">
+<link rel="stylesheet" href="/css/datum.css">
+<script src="/js/datum.js" defer></script>
+</head>
+<body>
+
+<header class="top wide">
+  <a class="brand" href="/">Plumbline <b>Studio</b></a>
+  <a class="book" href="https://orchestrator.plumblinestudio.dev/?eos=on">What's stuck?</a><button class="navbtn" type="button" aria-label="Menu" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('open');this.setAttribute('aria-expanded',t.classList.contains('open'))"><i></i><i></i><i></i></button><nav class="links" aria-label="Site"><a href="/solutions/">Solutions</a><a href="/operating-systems/">Operating Systems</a><a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/">Proof</a><a href="/resources/">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a><span class="mode" role="group" aria-label="Look"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="light" aria-pressed="false">Light</button></span></nav>
+</header>
+<div style="position:relative">
+<header class="hero wrap">
+  <div class="plumb" aria-hidden="true"><div class="line"></div><div class="bob"></div></div>
+  <p class="kicker">Sample research report</p>
+  <h1>See a full research report before you buy one.</h1>
+  <p class="lede">Coming soon: after you agree your map in the Orchestrator, you can have us research your problem. You get a report like this one. It costs $49, and the $49 comes off any Plumbline build.</p>
+  <a class="cta" href="/research-report/plumbline-sample-research-report.pdf">Download the sample (PDF, 9 pages)</a>
+  <span class="subcta">The business in it is made up. The sources and prices are real. We read each one on December 5, 2026.</span>
+</header>
+</div>
+
+<div class="wrap">
+  <figure class="cover">
+    <a href="/research-report/plumbline-sample-research-report.pdf"><img src="/research-report/img/page-1.jpg" alt="Cover of the sample research report for a made-up bakery, with the short answer under the title" width="765" height="990"></a>
+  </figure>
+
+  <section id="what">
+    <p class="kicker">What is in it</p>
+    <h2>The answer first, then the proof</h2>
+    <ul class="plain">
+      <li><b>The short answer.</b> What the problem likely costs you, and what to do first.</li>
+      <li><b>What the problem costs you.</b> A range in dollars and hours. It is marked as an estimate, and the math is shown.</li>
+      <li><b>The market.</b> What is true about your kind of business, with a source for each fact.</li>
+      <li><b>Similar businesses nearby.</b> Three or four of them, and how they handle the same problem.</li>
+      <li><b>Your options side by side.</b> What each costs, how long it takes to set up, and how much work it is.</li>
+      <li><b>What we would do.</b> Our pick, the first step, and the rough cost.</li>
+      <li><b>A 90-day plan.</b> Steps for days 1 to 30, 31 to 60, and 61 to 90.</li>
+      <li><b>Risks and what to measure.</b> What could go wrong, and how to tell it is working.</li>
+      <li><b>What we could not find.</b> We say so plainly. We never guess a fact or a price.</li>
+    </ul>
+  </section>
+
+  <section id="pages">
+    <p class="kicker">Every page</p>
+    <h2>All nine pages</h2>
+    <p class="muted">Tap a page to open the PDF.</p>
+    <div class="pages">
+      <a href="/research-report/plumbline-sample-research-report.pdf"><img src="/research-report/img/page-2.jpg" alt="Sample report, page 2 of 9" width="765" height="990" loading="lazy"></a>
+      <a href="/research-report/plumbline-sample-research-report.pdf"><img src="/research-report/img/page-3.jpg" alt="Sample report, page 3 of 9" width="765" height="990" loading="lazy"></a>
+      <a href="/research-report/plumbline-sample-research-report.pdf"><img src="/research-report/img/page-4.jpg" alt="Sample report, page 4 of 9" width="765" height="990" loading="lazy"></a>
+      <a href="/research-report/plumbline-sample-research-report.pdf"><img src="/research-report/img/page-5.jpg" alt="Sample report, page 5 of 9" width="765" height="990" loading="lazy"></a>
+      <a href="/research-report/plumbline-sample-research-report.pdf"><img src="/research-report/img/page-6.jpg" alt="Sample report, page 6 of 9" width="765" height="990" loading="lazy"></a>
+      <a href="/research-report/plumbline-sample-research-report.pdf"><img src="/research-report/img/page-7.jpg" alt="Sample report, page 7 of 9" width="765" height="990" loading="lazy"></a>
+      <a href="/research-report/plumbline-sample-research-report.pdf"><img src="/research-report/img/page-8.jpg" alt="Sample report, page 8 of 9" width="765" height="990" loading="lazy"></a>
+      <a href="/research-report/plumbline-sample-research-report.pdf"><img src="/research-report/img/page-9.jpg" alt="Sample report, page 9 of 9" width="765" height="990" loading="lazy"></a>
+    </div>
+  </section>
+
+  <section class="contact" id="try">
+    <h2>Start with the free map</h2>
+    <p class="muted">The Orchestrator is free. When the report is ready, it is only offered after you agree your map. "No thanks" is always one tap.</p>
+    <p><a class="cta" href="https://orchestrator.plumblinestudio.dev/?eos=on">Try the Orchestrator</a></p>
+    <span class="subcta"><a href="/orchestrator-guide/">How the Orchestrator works</a> · <a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a> · <a href="/">Back to the home page</a></span>
+  </section>
+</div>
+
+<footer>
+  <span class="bob" aria-hidden="true"></span>
+  <p class="tag">Build it true.</p>
+  <p>Plumbline Studio LLC · Roanoke, Virginia · <a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a></p>
+  <p class="area"><a href="/about/">Meet Kyle</a> · <a href="/trust/">Trust</a> · <a href="/trust/#privacy">Privacy</a> · Own a business? <a href="/owners/">Start here</a>. In the Roanoke area? <a href="/owners/#roanoke">We can meet in person</a>.</p>
+  <p class="credit">EOS®, and its role and tool names like Integrator, Visionary, EOS Implementer, Scorecard and Rocks, belong to EOS Worldwide. I use them only to say who I work with. Plumbline Studio is not part of EOS Worldwide.</p>
+</footer>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a95101c74d0f4101aeef196ecb64de1e"}'></script><!-- End Cloudflare Web Analytics -->
+
+</body>
+</html>

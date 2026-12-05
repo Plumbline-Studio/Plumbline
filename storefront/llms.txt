@@ -107,6 +107,7 @@ plus a snapshot PDF. With EOS words on (https://orchestrator.plumblinestudio.dev
 the moves come back in EOS words, for seats, weekly numbers, core processes and to-dos. If a move calls
 for a tool, Plumbline can build it.
 A plain words guide to how it works, with a full sample run: https://plumblinestudio.dev/orchestrator-guide/
+A full sample of the $49 research report (coming soon in the Orchestrator; the $49 comes off any build): https://plumblinestudio.dev/research-report/
 
 EOS®, and its role and tool names like Integrator, Visionary, EOS Implementer, Scorecard and
 Rocks, belong to EOS Worldwide. They are used here only to say who Plumbline works with.
