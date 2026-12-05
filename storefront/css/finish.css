@@ -122,3 +122,53 @@ body::after, html::after { content: none; }
   --glass-sheen: linear-gradient(to bottom, var(--fog), transparent 55%);
   --glass-shadow: var(--lift), inset 0 1px 0 var(--rim-top), inset 0 -1px 0 var(--rim-bottom);
 }
+
+/* dimensional glass (Kyle, Dec 5): "one design aspect really well ... 2.5D, fully rounded with refractive light.
+   Dimension is what I'm looking for, not texture." No pattern, no grain. Each card is a rounded slab of clear glass:
+   a lit top-left rim, a soft bevel, light gathering at the bottom edge, and a shadow that lifts it off the page.
+   Behind it, two faint, still pools of light give the glass something to bend. Nothing moves. */
+:root {
+  --glass-r: 28px;
+  --spec: rgba(255,255,255,.13);      /* the bright spot where light enters, top left */
+  --caustic: rgba(255,255,255,.06);   /* light gathering at the bottom edge */
+  --edge-lit: rgba(255,255,255,.40);  /* the rim that faces the light */
+  --edge-dim: rgba(255,255,255,.07);  /* the rim away from it */
+  --bevel-lite: rgba(255,255,255,.09);
+  --bevel-dark: rgba(0,0,0,.42);
+  --glass-line: rgba(255,255,255,.05);
+  --pool-a: rgba(122,72,142,.16);     /* plum */
+  --pool-b: rgba(210,178,126,.06);    /* gold */
+  --glass-filter: blur(20px) saturate(165%) brightness(1.06);
+  --glass-sheen:
+    radial-gradient(85% 55% at 24% -10%, var(--spec), transparent 62%),
+    radial-gradient(110% 45% at 70% 114%, var(--caustic), transparent 62%),
+    linear-gradient(to bottom, var(--fog), transparent 50%);
+  --glass-shadow:
+    0 1px 2px rgba(0,0,0,.40), 0 8px 16px -8px rgba(0,0,0,.45), 0 34px 64px -26px rgba(0,0,0,.72),
+    inset 1.5px 1.5px 0 -.5px var(--edge-lit), inset -1px -1px 0 var(--edge-dim),
+    inset 0 20px 30px -24px var(--bevel-lite), inset 0 -18px 28px -20px var(--bevel-dark);
+}
+html[data-theme="light"] {
+  --spec: rgba(255,255,255,.80);
+  --caustic: rgba(255,255,255,.55);
+  --edge-lit: rgba(255,255,255,1);
+  --edge-dim: rgba(255,255,255,.45);
+  --bevel-lite: rgba(255,255,255,.65);
+  --bevel-dark: rgba(70,40,95,.12);
+  --glass-line: rgba(70,40,95,.07);
+  --pool-a: rgba(150,110,190,.20);
+  --pool-b: rgba(210,178,126,.14);
+  --glass-shadow:
+    0 1px 2px rgba(70,40,95,.10), 0 8px 16px -8px rgba(70,40,95,.16), 0 34px 64px -26px rgba(70,40,95,.32),
+    inset 1.5px 1.5px 0 -.5px var(--edge-lit), inset -1px -1px 0 var(--edge-dim),
+    inset 0 20px 30px -24px var(--bevel-lite), inset 0 -18px 28px -20px var(--bevel-dark);
+}
+body::before {
+  background:
+    radial-gradient(38% 34% at 86% 10%, var(--pool-a), transparent 72%),
+    radial-gradient(34% 30% at 8% 72%, var(--pool-b), transparent 72%),
+    var(--bg);
+}
+:is(.glass, .link-card, .card, .meta, .ba > div, .ctaband, .doc, .part, .feature, .fix, .tool, .prod, .note, .proof,
+    .offer, .answer, .step, .case, .price, .guide, .sides > div, blockquote, .soon, .runbox) { border-radius: var(--glass-r); }
+.pfacts div { border-radius: 18px; }
