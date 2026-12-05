@@ -112,3 +112,13 @@ header.hero { padding-inline: var(--gutter); }
    so the words come first. The cards, text and Dark/Light switch stay as they were. */
 body::before { background: var(--bg); transform: none; inset: 0; left: 0; top: 0; width: auto; height: auto; }
 body::after, html::after { content: none; }
+
+/* smooth glass (Kyle, Dec 5): no frost speckle, no colored edges, no glare bands.
+   A clear pane with a soft top light and a soft shadow. */
+:root, html[data-theme="light"] {
+  --frost-img: none;
+  --edge-warm: transparent;
+  --edge-cool: transparent;
+  --glass-sheen: linear-gradient(to bottom, var(--fog), transparent 55%);
+  --glass-shadow: var(--lift), inset 0 1px 0 var(--rim-top), inset 0 -1px 0 var(--rim-bottom);
+}
