@@ -186,3 +186,6 @@ html[data-theme="light"] .m-rim { box-shadow: inset 0 0 0 1px rgba(110,70,120,.2
 html[data-quiet] .drop, html[data-solid] .drop { display: none; }
 @media (max-width: 1200px) { .drop { right: 0; top: -40px; width: 150px; height: 150px; } .drop.small { display: none; } }
 @media (max-width: 860px) { .drop { width: 96px; height: 96px; right: 4px; top: -36px; } }
+
+/* jump links land below the pinned top bar */
+html { scroll-padding-top: 100px; }
