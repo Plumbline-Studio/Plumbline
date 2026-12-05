@@ -218,5 +218,6 @@ html[data-quiet] .cord, html[data-solid] .cord { display: none; }
   .cord::after { width: 9px; height: 6px; bottom: -2px; }
   main.datum::before { left: -12px; top: 100px; } main.datum::after { left: -16px; }
   main.datum > section > .eyebrow::before, main.datum > section > div > .eyebrow::before { left: -16px; width: 8px; height: 8px; }
-  .drop.bob { right: 2px; top: -30px; width: 58px; height: 90px; } .cord { right: 31px; top: -200px; height: 171px; }
+  /* on a narrow screen the headline needs the whole width, so the bob steps aside and the gold line carries the idea */
+  .drop.bob, .cord { display: none; }
 }
