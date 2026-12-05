@@ -121,3 +121,32 @@
   .partners-page .action { padding: var(--s5) var(--s4); }
   .partners-page .btns .cta { width: 100%; justify-content: center; }
 }
+
+/* ---------- handoff diagram (drawn steps) ---------- */
+.partners-page .datum-steps.handoff li { position: relative; border-top: 0; padding-top: 0; }
+.partners-page .datum-steps.handoff li::before { content: "Step 0" counter(ds); order: 1; font: 400 .72rem/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: var(--s3) 0 var(--s1); }
+.partners-page .datum-steps.handoff .hf-ico { order: 0; position: relative; z-index: 1; width: 60px; height: 60px; padding: 15px; box-sizing: border-box; border-radius: 50%; border: 1px solid var(--datum-d); background: var(--raised); color: var(--accent-bright); }
+.partners-page .datum-steps.handoff li:last-child .hf-ico { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.partners-page .datum-steps.handoff b { order: 2; }
+.partners-page .datum-steps.handoff span { order: 3; }
+.partners-page .datum-steps.handoff li:not(:last-child)::after { content: ""; position: absolute; top: 30px; left: 60px; right: calc(-1 * var(--s5)); height: 1px; background: linear-gradient(90deg, var(--datum-d), var(--accent)); }
+@media (max-width: 900px) {
+  .partners-page .datum-steps.handoff li:not(:last-child)::after { display: none; }
+}
+@media (max-width: 560px) {
+  .partners-page .datum-steps.handoff li { padding-left: 76px; min-height: 60px; }
+  .partners-page .datum-steps.handoff .hf-ico { position: absolute; left: 0; top: 0; }
+  .partners-page .datum-steps.handoff li::before { margin-top: 6px; }
+  .partners-page .datum-steps.handoff li:not(:last-child)::after { display: block; top: 60px; bottom: calc(-1 * var(--s4)); left: 30px; right: auto; width: 1px; height: auto; background: var(--datum-d); }
+}
+
+/* ---------- context image: junction beside the promises ---------- */
+.partners-page #implementers { display: grid; grid-template-columns: minmax(0, 1fr) 320px; column-gap: var(--s6); align-items: start; }
+.partners-page #implementers > * { grid-column: 1; }
+.partners-page #implementers .vow-art { grid-column: 2; grid-row: 1 / span 4; align-self: center; margin: 0; }
+.partners-page #implementers .vow-art img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 55% 50%; border-radius: var(--r-md); border: 1px solid var(--hair); }
+@media (max-width: 900px) {
+  .partners-page #implementers { display: block; }
+  .partners-page #implementers .vow-art { margin: var(--s5) 0 var(--s3); }
+  .partners-page #implementers .vow-art img { aspect-ratio: 16 / 9; }
+}
