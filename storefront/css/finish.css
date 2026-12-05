@@ -209,3 +209,43 @@ html:not([data-theme="light"]) {
   --pool-a: rgba(186,120,210,.16);
   --pool-b: rgba(210,178,126,.07);
 }
+
+/* liquid glass (Kyle, Dec 5): "Liquid Glass, like this", from an Apple glass icon. Thick, rounded glass that
+   bends what is behind it at the rim, a thin rainbow where the light splits at the edge, a bright rim and a
+   soft blur. A few large, still shapes sit behind the glass so there is something to bend. No motion. */
+:root {
+  --glass-r: 36px;
+  --orb-a: rgba(176,104,206,.42);   /* plum */
+  --orb-b: rgba(214,176,112,.26);   /* gold */
+  --orb-c: rgba(120,96,214,.30);    /* violet */
+  --fringe: .34;
+  --glass-filter: blur(16px) saturate(170%) brightness(1.06);
+  --glass-shadow:
+    0 2px 3px rgba(0,0,0,.35), 0 14px 24px -10px rgba(0,0,0,.50), 0 48px 80px -30px rgba(0,0,0,.80),
+    inset 0 0 0 1px rgba(255,255,255,.12), inset 0 1.5px 0 rgba(255,255,255,.62), inset 0 -1.5px 0 rgba(255,255,255,.22),
+    inset 3px 0 3px -2px rgba(255,92,140,var(--fringe)), inset -3px 0 3px -2px rgba(86,176,255,var(--fringe)),
+    inset 0 3px 3px -2px rgba(255,214,120,var(--fringe)), inset 0 -3px 3px -2px rgba(150,110,255,var(--fringe)),
+    inset 0 0 22px rgba(255,255,255,.08), inset 0 24px 34px -26px rgba(255,255,255,.24), inset 0 -22px 30px -22px rgba(0,0,0,.45);
+}
+html[data-theme="light"] {
+  --orb-a: rgba(176,120,214,.34);
+  --orb-b: rgba(222,180,104,.30);
+  --orb-c: rgba(128,150,236,.26);
+  --fringe: .42;
+  --glass-shadow:
+    0 2px 3px rgba(70,40,95,.08), 0 14px 24px -10px rgba(70,40,95,.16), 0 48px 80px -30px rgba(70,40,95,.36),
+    inset 0 0 0 1px rgba(255,255,255,.7), inset 0 1.5px 0 #fff, inset 0 -1.5px 0 rgba(255,255,255,.9),
+    inset 3px 0 3px -2px rgba(255,92,140,var(--fringe)), inset -3px 0 3px -2px rgba(86,176,255,var(--fringe)),
+    inset 0 3px 3px -2px rgba(255,200,96,var(--fringe)), inset 0 -3px 3px -2px rgba(150,110,255,var(--fringe)),
+    inset 0 0 22px rgba(255,255,255,.45), inset 0 24px 34px -26px rgba(255,255,255,.9), inset 0 -22px 30px -22px rgba(70,40,95,.14);
+}
+/* Chrome and Edge: the glass bends what is behind it (the lens lives in theme.js). Less blur, so the bend shows. */
+html.liquid { --glass-filter: url(#pl-liquid) blur(7px) saturate(175%) brightness(1.06); }
+body::before {
+  background:
+    radial-gradient(circle at 84% 16%, var(--orb-a) 0 15vmax, transparent calc(15vmax + 40px)),
+    radial-gradient(circle at 10% 58%, var(--orb-b) 0 11vmax, transparent calc(11vmax + 40px)),
+    radial-gradient(circle at 70% 92%, var(--orb-c) 0 13vmax, transparent calc(13vmax + 40px)),
+    var(--bg);
+}
+.pfacts div { border-radius: 24px; }
