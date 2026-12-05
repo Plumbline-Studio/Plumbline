@@ -16,7 +16,7 @@
   var fixed = [];
 
   var MATS = {
-    optical: { bezel: 20, refract: 15, chroma: 3.2, blur: 1.4, ior: 1.5, spec: .95, back: .35 },
+    optical: { bezel: 20, refract: 15, chroma: 2.4, blur: 1.4, ior: 1.5, spec: .95, back: .35 },
     satin:   { bezel: 30, refract: 11, chroma: 0,   blur: 9,   ior: 1.45, spec: .55, back: .22 }
   };
 
@@ -61,7 +61,7 @@
     for (var y0 = -S * .25, k = 0; y0 < H; y0 += S * .78, k++) {
       var left = lt ? (k % 2 === 0) : (k % 2 === 1);
       // dark: tall plum walls standing at the sides. light: broader, shallower porcelain folds.
-      var f = lt ? (narrow ? .64 : .7) : (narrow ? .6 : .68), w = lt ? .17 : .13, h = lt ? S * 1.0 : S * 1.15;
+      var f = lt ? (narrow ? .62 : .66) : (narrow ? .58 : .62), w = lt ? .22 : .2, h = lt ? S * 1.0 : S * 1.15;
       var walls = [[arch(W, y0, h, f, w, left), 1], [arch(W, y0 + h * .06, h * .9, f + w + .015, w * .7, left), .75]];
       walls.forEach(function (pair) {
         var r = pair[0], id = 'g' + (n++);
