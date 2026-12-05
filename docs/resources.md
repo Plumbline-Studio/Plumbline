@@ -18,6 +18,8 @@ Kyle picked the Resources page as their home on 2026-11-24.
 1. Write `storefront/content/resources/<slug>.md`. The file name is the slug (lowercase, dashes).
 2. Optional: `python3 scripts/resources-og.py` makes its share picture at
    `storefront/og/resources/<slug>.png`. Add `og:` to the front matter.
+   Optional: `art: <name>` puts a calm decorative photo under the title, from
+   `storefront/img/context/<name>-1200.webp` and `-700.webp` (empty alt; never shown as proof).
 3. Run `node scripts/build-resources.mjs` and commit everything it writes.
 4. Open a pull request. Cloudflare posts a preview link. Nothing goes live until it merges.
 

@@ -148,3 +148,10 @@ h2[id], #the-story { scroll-margin-top: var(--s5); }
   .grid > .card:first-child h2 { font-size: 1.7rem; }
   .grid > .card:first-child .cbody { align-content: center; padding: var(--s6); }
 }
+
+/* glass cards (new look, Dec 5) */
+:is(.card, .meta, .ba > div, .ctaband, .doc, .part) { background-image: var(--glass-sheen); border-radius: 22px; -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-shadow); }
+:is(ol.conds li) { background-image: var(--glass-sheen); border-radius: 14px; -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-shadow-sm); }
+/* one layer only: a card inside a card is not glass again */
+:is(.card, .meta, .ba > div, .ctaband, .doc, .part, ol.conds li) :is(.card, .meta, .ba > div, .ctaband, .doc, .part, ol.conds li) { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+/* end glass */

@@ -27,3 +27,9 @@ pre.code code { background: none; padding: 0; font: inherit; }
   .soon { padding: var(--s5); }
   .share-label { width: 100%; }
 }
+
+/* glass cards (new look, Dec 5) */
+:is(.soon, .runbox) { background-image: var(--glass-sheen); border-radius: 22px; -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-shadow); }
+/* one layer only: a card inside a card is not glass again */
+:is(.soon, .runbox) :is(.soon, .runbox) { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+/* end glass */

@@ -22,6 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/tokens.css">
+<script src="/js/theme.js"></script>
 <link rel="stylesheet" href="/css/site.css">
 <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
 <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
@@ -61,10 +62,10 @@
   .view .row{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--s2); border-top:1px solid var(--paper-line); padding:var(--s3) 0; font-size:.92rem;}
   .view .row span{min-width:0;}
   .pill{font:600 .78rem var(--f-body); border:1px solid var(--paper-ink); border-radius:var(--r-pill); padding:2px 10px; white-space:nowrap;}
-  .pill.go{background:var(--paper-ink); color:var(--cream);}
+  .pill.go{background:var(--accent); color:var(--on-accent);}
   .tag{font:400 .74rem var(--f-mono); color:var(--paper-muted); white-space:nowrap;}
-  .tag.wait{color:#9a4b2c;}
-  .tag.ok{color:#3f6b45;}
+  .tag.wait{color:var(--tag-wait);}
+  .tag.ok{color:var(--tag-ok);}
   .sample{font-size:.82rem; color:var(--muted); margin-top:var(--s3);}
   .steps.six{grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));}
   /* the other fixes, grouped by EOS part */
@@ -107,6 +108,18 @@
   .pc span{color:var(--muted);} .pc .label{color:var(--accent); margin:0;} .pc .go{color:var(--accent-bright); font-weight:600;}
   @media (max-width:520px){ .proof-card{grid-template-columns:1fr;} }
 
+  /* operating systems: their own class of product */
+  .osband{background:var(--deep); border:1px solid var(--accent); border-radius:var(--r-md); padding:var(--s5) var(--s4);}
+  .osband .prod{background:var(--surface);}
+  .soon-os{opacity:.78; border-style:dashed;}
+  .soon-os:hover{border-color:var(--line);}
+  .soon-os .sumrow{display:block; padding:var(--s4);}
+  .lead.dim{background:transparent; color:var(--accent-bright); border:1px solid var(--accent);}
+  @media (max-width:520px){ .soon-os .sumrow{padding:var(--s3);} .osband{padding:var(--s4) var(--s3);} }
+  .lead,.pprice{white-space:nowrap; display:inline-block;}
+  .prod .label{display:flex; flex-wrap:wrap; align-items:center; gap:4px 0;}
+  .pname{display:flex; flex-wrap:wrap; align-items:center; gap:4px .6em;}
+  .pname .pprice{margin-left:0;}
   /* one card per product, opens in place */
   .prods{display:flex; flex-direction:column; gap:var(--s3); margin-top:var(--s5);}
   .prod{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); scroll-margin-top:56px; transition:border-color .15s;}
@@ -165,14 +178,23 @@
   footer .bob{display:inline-block; width:8px; height:8px; background:var(--accent); transform:rotate(45deg); margin-bottom:var(--s3);}
   footer .tagline{font:500 1.15rem var(--f-display); color:var(--accent); margin:0 auto var(--s2);}
   footer .area{font-size:.82rem; margin-top:var(--s2);}
+
+/* glass cards (new look, Dec 5) */
+:is(.feature, .fix, .tool, .osband .prod, .prod, .pfacts div, .note) { background-image: var(--glass-sheen); border-radius: 22px; -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-shadow); }
+/* one layer only: a card inside a card is not glass again */
+:is(.feature, .fix, .tool, .osband .prod, .prod, .pfacts div, .note) :is(.feature, .fix, .tool, .osband .prod, .prod, .pfacts div, .note) { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+/* end glass */
 </style>
+<link rel="stylesheet" href="/css/finish.css">
+<link rel="stylesheet" href="/css/datum.css">
+<script src="/js/datum.js" defer></script>
 </head>
 <body>
-<div style="position:relative">
 <header class="top wide">
   <a class="brand" href="/">Plumbline <b>Studio</b></a>
-  <a class="book" href="https://calendly.com/plumblinestudio/30min" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/plumblinestudio/30min'});return false;}">Book a call</a><nav class="links" aria-label="Site"><a href="/solutions/" aria-current="page">Solutions</a><a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/">Proof</a><a href="/resources/">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a></nav>
+  <a class="book" href="https://orchestrator.plumblinestudio.dev/?eos=on">What's stuck?</a><button class="navbtn" type="button" aria-label="Menu" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('open');this.setAttribute('aria-expanded',t.classList.contains('open'))"><i></i><i></i><i></i></button><nav class="links" aria-label="Site"><a href="/solutions/" aria-current="page">Solutions</a><a href="/operating-systems/">Operating Systems</a><a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/">Proof</a><a href="/resources/">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a><span class="mode" role="group" aria-label="Look"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="light" aria-pressed="false">Light</button></span></nav>
 </header>
+<div style="position:relative">
 <header class="hero wrap">
   <div class="plumb" aria-hidden="true"><div class="line"></div><div class="bob"></div></div>
   <p class="kicker">For EOS Implementers</p>
@@ -374,6 +396,8 @@
     </div>
     <p class="soon">Also in the works: a front-desk inbox for calls, texts and messages, and an owner dashboard. They join this page when they ship.</p>
   </section>
+
+  <p class="muted" id="systems">Looking for a whole system you can buy and run yourself? See our <a href="/operating-systems/">operating systems</a>.</p>
 
   <section id="tool-or-people">
     <div class="check">

@@ -73,6 +73,9 @@ function inline(s) {
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => `<a href="${u}">${t}</a>`);
 }
+// Context art: a calm decorative photo (a Datum study) under the title. Decorative only (empty alt), never proof.
+// Front matter `art: <name>` uses /img/context/<name>-1200.webp and -700.webp.
+const ctxArt = (name) => name ? `  <figure class="ctx-art ${esc(name)}"><img src="/img/context/${esc(name)}-1200.webp" srcset="/img/context/${esc(name)}-700.webp 700w, /img/context/${esc(name)}-1200.webp 1200w" sizes="(min-width: 820px) 760px, 100vw" width="1200" height="800" alt="" loading="lazy" decoding="async"></figure>\n` : '';
 const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 // Blocks: ## / ### headings, paragraphs, "- " and "1. " lists, images on their own line
@@ -188,14 +191,18 @@ ${JSON.stringify(jsonld, null, 1)}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/tokens.css">
+<script src="/js/theme.js"></script>
 <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/css/case-studies.css">
 <link rel="stylesheet" href="/css/resources.css">
+<link rel="stylesheet" href="/css/finish.css">
+<link rel="stylesheet" href="/css/datum.css">
+<script src="/js/datum.js" defer></script>
 </head>
 <body>
 <header class="top wide">
   <a class="brand" href="/">Plumbline <b>Studio</b></a>
-  <a class="book" href="https://calendly.com/plumblinestudio/30min">Book a call</a><nav class="links" aria-label="Site"><a href="/solutions/">Solutions</a><a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/">Proof</a><a href="/resources/" aria-current="page">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a></nav>
+  <a class="book" href="https://orchestrator.plumblinestudio.dev/?eos=on">What's stuck?</a><button class="navbtn" type="button" aria-label="Menu" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('open');this.setAttribute('aria-expanded',t.classList.contains('open'))"><i></i><i></i><i></i></button><nav class="links" aria-label="Site"><a href="/solutions/">Solutions</a><a href="/operating-systems/">Operating Systems</a><a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/">Proof</a><a href="/resources/" aria-current="page">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a><span class="mode" role="group" aria-label="Look"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="light" aria-pressed="false">Light</button></span></nav>
 </header>`;
 }
 
@@ -233,7 +240,7 @@ ${a.run ? `    <pre class="code"><code>${esc(a.run)}</code></pre>\n` : ''}    <a
     <p class="lede">${esc(a.summary)}</p>
     ${tags ? `<span class="pills">${tags}</span>` : ''}
   </header>
-  ${shareBar(a, url)}
+${ctxArt(a.art)}  ${shareBar(a, url)}
   <article class="body">
 ${html}
   </article>
@@ -289,7 +296,7 @@ ${COMING.map(([t, s]) => `      <li><b>${esc(t)}</b><span>${esc(s)}</span></li>`
     <h1>How we build it true</h1>
     <p class="lede">Short, plain articles on how we build software you can trust, and on the tools our partners use. When an article has code, it comes with a small example you can run yourself.</p>
   </header>
-${list.length ? `  <div class="grid">\n${cards}\n  </div>` : empty}
+${ctxArt('shelf')}${list.length ? `  <div class="grid">\n${cards}\n  </div>` : empty}
 ${behind.length ? `  <section class="index-head" id="behind-the-work" style="margin-top:var(--s7, 56px)">
     <h2>Behind the work</h2>
     <p>How my own studio runs. This is not client work. Some of it is still being built, and each page shows where it stands.</p>

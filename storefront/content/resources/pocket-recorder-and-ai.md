@@ -2,6 +2,7 @@
 title: How I run my one-person shop on a pocket recorder and AI
 summary: I meet a lot of people. Here is how nothing they say gets lost, and what the same setup could do for a team that runs on EOS®.
 date: 2026-12-01
+art: recorder
 visibility: public
 tags: [How I work, AI, EOS]
 og: /og/resources/pocket-recorder-and-ai.png

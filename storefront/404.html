@@ -20,14 +20,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/tokens.css">
+<script src="/js/theme.js"></script>
 <link rel="stylesheet" href="/css/site.css">
 <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
 <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
 <style>
-  /* Tokens copied from storefront/index.html; no new values. */
+  /* Old names kept, pointed at the shared tokens so both looks work. */
   :root{
-    --navy:#2c1f33; --peak:#3a2a42; --gold:#c8a878; --gold-bright:#d8b884; --slate:#9ba5b4;
-    --text:#f2ece2; --line:#54435d;
+    --navy:var(--bg); --peak:var(--surface); --gold:var(--accent); --gold-bright:var(--accent-bright); --slate:var(--muted);
+    --text:var(--ink);
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
@@ -95,12 +96,21 @@
   @media (max-width:560px){ .stage{grid-template-columns:1fr;} .stage .num{padding-top:0;} }
   .faq dt{font-weight:600; margin-top:18px;}
   .faq dd{margin:4px 0 0; color:var(--slate); max-width:40em;}
+
+/* glass cards (new look, Dec 5) */
+:is(.offer, .step, .case) { background-image: var(--glass-sheen); border-radius: 22px; -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-shadow); }
+/* one layer only: a card inside a card is not glass again */
+:is(.offer, .step, .case) :is(.offer, .step, .case) { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+/* end glass */
 </style>
+<link rel="stylesheet" href="/css/finish.css">
+<link rel="stylesheet" href="/css/datum.css">
+<script src="/js/datum.js" defer></script>
 </head>
 <body>
 <header class="top wide">
   <a class="brand" href="/">Plumbline <b>Studio</b></a>
-  <a class="book" href="https://calendly.com/plumblinestudio/30min">Book a call</a><nav class="links" aria-label="Site"><a href="/solutions/">Solutions</a><a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/">Proof</a><a href="/resources/">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a></nav>
+  <a class="book" href="https://orchestrator.plumblinestudio.dev/?eos=on">What's stuck?</a><button class="navbtn" type="button" aria-label="Menu" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('open');this.setAttribute('aria-expanded',t.classList.contains('open'))"><i></i><i></i><i></i></button><nav class="links" aria-label="Site"><a href="/solutions/">Solutions</a><a href="/operating-systems/">Operating Systems</a><a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/">Proof</a><a href="/resources/">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a><span class="mode" role="group" aria-label="Look"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="light" aria-pressed="false">Light</button></span></nav>
 </header>
 <header class="hero wrap">
   <div class="plumb" aria-hidden="true"><div class="line"></div><div class="bob"></div></div>

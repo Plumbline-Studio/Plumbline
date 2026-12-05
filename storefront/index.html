@@ -25,6 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/tokens.css">
+<script src="/js/theme.js"></script>
 <link rel="stylesheet" href="/css/site.css">
 <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
 <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
@@ -76,10 +77,9 @@
   .wrap{max-width:var(--col-text); margin:0 auto; padding-inline:24px;}
   .wide{max-width:var(--col-wide); margin:0 auto; padding-inline:24px;}
   p{max-width:var(--measure);}
-  header.hero{padding-bottom:var(--s7);}
+  header.hero{padding-bottom:var(--s6);}
   h1{font:500 clamp(2.2rem,7vw,3.4rem)/1.12 var(--f-display); margin:0 0 var(--s5); text-wrap:balance;}
-  .lede{font-size:1.13rem; color:var(--muted); margin:0 0 var(--s4); text-wrap:pretty;}
-  .promise{font-weight:600; margin:0 0 var(--s6);}
+  .lede{font-size:1.13rem; color:var(--muted); margin:0 0 var(--s5); text-wrap:pretty;}
   .btns{display:flex; flex-wrap:wrap; gap:var(--s3);}
   .cta{display:inline-flex; align-items:center; min-height:48px; background:var(--accent); color:var(--on-accent); font-weight:600; text-decoration:none; padding:0 28px; border-radius:var(--r-sm);}
   .cta:hover{background:var(--accent-bright);}
@@ -87,208 +87,173 @@
   section{padding-block:var(--s8) var(--s1);}
   h2{font:500 1.7rem/1.2 var(--f-display); margin:0 0 var(--s4); text-wrap:balance;}
   .muted{color:var(--muted);}
-  /* the featured fix */
-  .feature{background:var(--surface); border:1px solid var(--accent); border-radius:var(--r-md); padding:var(--s6);}
-  .feature h2{font-size:2rem; margin-bottom:var(--s3);}
-  .feature .prob{font-size:1.12rem; font-weight:600; margin:0 0 var(--s4);}
-  .feature p{margin:0 0 var(--s3);}
-  .feature .turn{font:500 1.15rem/1.45 var(--f-display); color:var(--accent-bright); border-left:2px solid var(--accent); padding-left:var(--s4); margin:var(--s5) 0;}
-  /* the two views of one job */
-  .views{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr)); gap:var(--s4); margin-top:var(--s5);}
-  .view{background:var(--cream); color:var(--paper-ink); border-radius:var(--r-md); overflow:hidden; min-width:0;}
-  .view .vh{background:var(--paper); font:400 .74rem var(--f-mono); letter-spacing:.08em; text-transform:uppercase; color:var(--paper-accent); padding:var(--s2) var(--s4); border-bottom:1px solid var(--paper-line);}
-  .view .vb{padding:var(--s4);}
-  .view .vb b{display:block; font:500 1.05rem var(--f-display); margin-bottom:var(--s2);}
-  .view .row{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--s2); border-top:1px solid var(--paper-line); padding:var(--s3) 0; font-size:.92rem;}
-  .view .row span{min-width:0;}
-  .pill{font:600 .78rem var(--f-body); border:1px solid var(--paper-ink); border-radius:var(--r-pill); padding:2px 10px; white-space:nowrap;}
-  .pill.go{background:var(--paper-ink); color:var(--cream);}
-  .tag{font:400 .74rem var(--f-mono); color:var(--paper-muted); white-space:nowrap;}
-  .tag.wait{color:#9a4b2c;}
-  .tag.ok{color:#3f6b45;}
-  .sample{font-size:.82rem; color:var(--muted); margin-top:var(--s3);}
-  .steps.six{grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));}
-  /* the other fixes, grouped by EOS part */
-  .group{margin-top:var(--s7);}
-  .ghead .kicker{margin-bottom:var(--s1);}
-  .gh{font:500 1.35rem/1.25 var(--f-display); margin:0 0 var(--s4);}
-  .fixes{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:var(--s4);}
-  .fix{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); padding:var(--s5); min-width:0; display:flex; flex-direction:column; gap:var(--s2);}
-  .fix p{margin:0; font-size:.94rem;}
-  .fix .label{font:400 .72rem var(--f-mono); color:var(--accent); letter-spacing:.08em; text-transform:uppercase;}
-  .fix h3{font:500 1.3rem/1.25 var(--f-display); margin:0;}
-  .fix .prob{font-weight:600;}
-  .hear{color:var(--muted); font-style:italic;}
-  .hear span{font-style:normal; font:400 .72rem var(--f-mono); letter-spacing:.06em; text-transform:uppercase; color:var(--accent); margin-right:.4em;}
-  .fix .seen{color:var(--muted); font-size:.88rem; border-top:1px solid var(--line); padding-top:var(--s2); margin-top:auto;}
-  .jump{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr)); gap:var(--s3) var(--s5); font-size:.9rem;}
-  .jump div{display:flex; flex-direction:column; gap:2px;}
-  .jump b{font:400 .72rem var(--f-mono); color:var(--accent); letter-spacing:.08em; text-transform:uppercase;}
-  .jump a{color:var(--ink); text-decoration:none; border-bottom:1px solid var(--line); padding:3px 0;}
-  .jump a:hover{color:var(--accent-bright);}
-  .mini{font:400 .72rem var(--f-mono); color:var(--accent); letter-spacing:.08em; text-transform:uppercase; margin:0 0 var(--s2);}
-  .tool{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); padding:var(--s6); margin-bottom:var(--s5); scroll-margin-top:16px;}
-  .tool .label{font:400 .72rem var(--f-mono); color:var(--accent); letter-spacing:.08em; text-transform:uppercase; margin:0 0 var(--s2);}
-  .tool h3{font:500 1.6rem/1.2 var(--f-display); margin:0 0 var(--s3);}
-  .tool .prob{font-weight:600; font-size:1.05rem; margin:0 0 var(--s3);}
-  .tool .hear{margin:0 0 var(--s5);}
-  .tool-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr)); gap:var(--s5); margin-bottom:var(--s5);}
-  .how{margin:0; padding-left:1.3em;} .how li{margin:0 0 var(--s2); padding-left:.2em;}
-  .how li::marker{color:var(--accent); font-family:var(--f-mono);}
-  .fits ul{list-style:none; margin:0; padding:0;} .fits li{margin:0 0 var(--s2); font-size:.94rem;}
-  .fits li b{color:var(--ink);}
-  .feature .fits{margin-top:var(--s5);}
-  .proof-card{display:grid; grid-template-columns:minmax(0,180px) 1fr; gap:var(--s4); align-items:center; background:var(--deep); border:1px solid var(--line); border-radius:var(--r-md); padding:var(--s3); color:var(--ink); text-decoration:none; margin-top:var(--s4);}
-  .proof-card:hover{border-color:var(--accent);}
-  .proof-card img,.nothumb{width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top; border-radius:var(--r-sm); display:block; background:var(--cream);}
-  .nothumb{display:flex; align-items:center; justify-content:center; background:var(--surface);}
-  .nothumb i{width:14px; height:14px; background:var(--accent); transform:rotate(45deg);}
-  .pc{display:flex; flex-direction:column; gap:4px; font-size:.9rem; min-width:0;}
-  .pc b{font:500 1.08rem/1.3 var(--f-display);}
-  .pc span{color:var(--muted);} .pc .label{color:var(--accent); margin:0;} .pc .go{color:var(--accent-bright); font-weight:600;}
-  @media (max-width:520px){ .proof-card{grid-template-columns:1fr;} }
-
-  /* one card per product, opens in place */
-  .prods{display:flex; flex-direction:column; gap:var(--s3); margin-top:var(--s5);}
-  .prod{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); scroll-margin-top:56px; transition:border-color .15s;}
-  .prod:hover,.prod[open]{border-color:var(--accent);}
-  .prod summary{list-style:none; cursor:pointer; display:grid; grid-template-columns:132px minmax(0,1fr) 34px; gap:var(--s4); align-items:center; padding:var(--s4);}
-  .prod summary::-webkit-details-marker{display:none;}
-  .prod summary:focus-visible{outline:2px solid var(--accent); outline-offset:-2px; border-radius:var(--r-md);}
-  .sthumb{width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top; border-radius:var(--r-sm); background:var(--cream); display:block;}
-  .sthumb.nothumb{display:flex; align-items:center; justify-content:center; background:var(--deep);}
-  .stext{display:flex; flex-direction:column; gap:4px; min-width:0;}
-  .prod .label{font:400 .72rem var(--f-mono); color:var(--accent); letter-spacing:.08em; text-transform:uppercase; margin:0;}
-  .lead{margin-left:.8em; background:var(--accent); color:var(--on-accent); border-radius:var(--r-pill); padding:1px 8px; letter-spacing:.04em;}
-  .pname{font:500 1.45rem/1.2 var(--f-display); color:var(--ink);}
-  .pwhat{color:var(--ink); font-size:.98rem;}
-  .pprice{display:inline-block; margin-left:.6em; font:600 .78rem var(--f-body); color:var(--accent-bright); border:1px solid var(--line); border-radius:var(--r-pill); padding:1px 10px; vertical-align:middle; white-space:nowrap;}
-  .price-row{border-top:1px solid var(--line); margin-top:var(--s4); padding-top:var(--s4);}
-  .price-row p:last-child{margin:0;}
-  .ptable{width:100%; border-collapse:collapse; font-size:.95rem; margin-top:var(--s4);}
-  .ptable th,.ptable td{text-align:left; padding:10px 8px; border-bottom:1px solid var(--line); vertical-align:top;}
-  .ptable th{font:400 .72rem var(--f-mono); letter-spacing:.06em; text-transform:uppercase; color:var(--muted);}
-  .ptable a{color:var(--ink); text-decoration:none; font-weight:600;}
-  .ptable td.n{white-space:nowrap;}
-  .pfacts{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr)); gap:var(--s4); margin-top:var(--s4);}
-  .pfacts div{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); padding:var(--s4);}
-  .pfacts b{display:block; font:500 1.15rem var(--f-display); margin-bottom:var(--s1);}
-  .pfacts p{margin:0; color:var(--muted); font-size:.92rem;}
-  .pprob{color:var(--muted); font-size:.92rem;}
-  .pprob span{font:400 .7rem var(--f-mono); color:var(--accent); letter-spacing:.06em; text-transform:uppercase; margin-right:.4em;}
-  .ptog{width:32px; height:32px; border:1px solid var(--accent); border-radius:50%; position:relative; justify-self:end;}
-  .ptog::before,.ptog::after{content:""; position:absolute; left:50%; top:50%; width:12px; height:2px; background:var(--accent-bright); transform:translate(-50%,-50%); transition:transform .2s;}
-  .ptog::after{transform:translate(-50%,-50%) rotate(90deg);}
-  .prod[open] .ptog::after{transform:translate(-50%,-50%) rotate(0deg);}
-  .prod[open] summary{grid-template-columns:minmax(0,1fr) 34px; border-bottom:1px solid var(--line);}
-  .prod[open] summary .sthumb{display:none;}
-  .pbody{padding:var(--s5) var(--s6) var(--s6);}
-  .pbody > p{margin:0 0 var(--s3);}
-  .pbody .hear{margin-bottom:var(--s4);}
-  .pbody h4{font:500 1.2rem/1.3 var(--f-display); margin:var(--s6) 0 var(--s3);}
-  .pbody .turn{font:500 1.15rem/1.45 var(--f-display); color:var(--accent-bright); border-left:2px solid var(--accent); padding-left:var(--s4); margin:var(--s5) 0;}
-  .pbody .tool-grid{margin:var(--s5) 0 0;}
-  @media (max-width:560px){
-    .prod summary{grid-template-columns:84px minmax(0,1fr) 30px; gap:var(--s3); padding:var(--s3);}
-    .pname{font-size:1.2rem;} .pwhat{font-size:.92rem;} .pprob{display:none;}
-    .pbody{padding:var(--s4);}
-  }
-  .soon{margin-top:var(--s6); color:var(--muted); font-size:.95rem;}
-  .check{background:var(--deep); border:1px dashed var(--line); border-radius:var(--r-md); padding:var(--s6);}
-  .check p{margin:0;}
-  .note{background:var(--surface); border:1px dashed var(--line); border-radius:var(--r-md); padding:var(--s5) var(--s6); font-size:.98rem;}
-  .note p{margin:0 0 var(--s3);} .note p:last-child{margin:0;}
-  .note a{overflow-wrap:anywhere;}
+  .small{font-size:.9rem; color:var(--muted); margin-top:var(--s4);}
   footer{margin-top:var(--s8); border-top:1px solid var(--line); padding:var(--s6) 24px var(--s7); text-align:center; color:var(--muted); font-size:.88rem;}
   footer p{margin:0 auto;}
   footer .bob{display:inline-block; width:8px; height:8px; background:var(--accent); transform:rotate(45deg); margin-bottom:var(--s3);}
   footer .tagline{font:500 1.15rem var(--f-display); color:var(--accent); margin:0 auto var(--s2);}
   footer .area{font-size:.82rem; margin-top:var(--s2);}
-
-  .note-row{display:flex; align-items:center; gap:var(--s4); flex-wrap:wrap; margin-top:var(--s4);}
-  .note-row .btn{border:0; cursor:pointer; font:600 1rem var(--f-body); background:var(--accent); color:var(--on-accent); min-height:44px; padding:0 20px; border-radius:var(--r-sm);}
-  .note-row .btn:hover{background:var(--accent-bright);}
-  .note-row .status{font-size:.9rem; color:var(--muted); margin:0;}
-  .signs{list-style:none; padding:0; margin:0; display:grid; gap:var(--s3);}
-  .signs li{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); padding:var(--s4) var(--s5); display:flex; gap:var(--s4); align-items:baseline;}
-  .signs li b{font:400 .8rem var(--f-mono); color:var(--accent);}
-  .signs li.new{border-color:var(--accent);}
-  .vows{list-style:none; padding:0; margin:0;}
-  .vows li{padding:var(--s3) 0; border-top:1px solid var(--line);}
-  .vows li:last-child{border-bottom:1px solid var(--line);}
-  .work{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr)); gap:var(--s4);}
-  .wthumb{width:100%; aspect-ratio:16/10; object-fit:cover; object-position:top; border-radius:var(--r-sm); background:var(--cream);}
-  .more-link{margin-top:var(--s5);}
-  .small{font-size:.9rem; color:var(--muted); margin-top:var(--s4);}
-  .faq h3{font:500 1.15rem/1.3 var(--f-display); margin:var(--s5) 0 var(--s2);}
-  .faq p{margin:0;}
-  .proof{background:var(--surface); border-left:2px solid var(--accent); border-radius:var(--r-sm); padding:var(--s4) var(--s5); margin-top:var(--s5);}
-  .proof p{margin:0;}
 </style>
+<link rel="stylesheet" href="/css/finish.css">
+<link rel="stylesheet" href="/css/datum.css">
+<link rel="stylesheet" href="/css/home.css">
+<script src="/js/datum.js" defer></script>
 </head>
 <body>
-<div style="position:relative">
 <header class="top wide">
   <a class="brand" href="/" aria-current="page">Plumbline <b>Studio</b></a>
-  <a class="book" href="https://calendly.com/plumblinestudio/30min" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/plumblinestudio/30min'});return false;}">Book a call</a><nav class="links" aria-label="Site"><a href="/solutions/">Solutions</a><a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/">Proof</a><a href="/resources/">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a></nav>
+  <a class="book" href="https://orchestrator.plumblinestudio.dev/?eos=on">What's stuck?</a><button class="navbtn" type="button" aria-label="Menu" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('open');this.setAttribute('aria-expanded',t.classList.contains('open'))"><i></i><i></i><i></i></button><nav class="links" aria-label="Site"><a href="/solutions/">Solutions</a><a href="/operating-systems/">Operating Systems</a><a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/">Proof</a><a href="/resources/">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a><span class="mode" role="group" aria-label="Look"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="light" aria-pressed="false">Light</button></span></nav>
 </header>
+<div style="position:relative">
 <header class="hero wrap">
   <div class="plumb" aria-hidden="true"><div class="line"></div><div class="bob"></div></div>
   <p class="kicker">Build partner for EOS Implementers</p>
   <h1>You teach the system. I build what it’s missing.</h1>
-  <p class="lede">Your clients keep hitting walls that aren’t about people. A tool is missing. I build that tool, test it and hand it back.</p>
-  <p class="promise">You keep the coaching. The client stays yours.</p>
-  <div class="btns"><a class="cta btn" href="/solutions/">See the products</a><a class="cta ghost btn" href="#intro-note">Get the intro note</a></div>
-  <p class="small">An Integrator? Try the <a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a>. It is always free.</p>
+  <p class="lede">Your clients keep hitting walls that aren’t about people. A tool is missing. I build that tool, test it and hand it back. You keep the coaching.</p>
+  <div class="btns"><a class="cta btn" href="https://orchestrator.plumblinestudio.dev/?eos=on">Show me what's stuck</a><a class="cta ghost btn" href="#intro-note">Get the intro note</a></div>
+  <p class="small">Talk it through → Get a map and a plan → If it needs building, we talk. The <a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a> is always free. <a href="/solutions/">See the products →</a></p>
 </header>
 </div>
 
-<main class="wrap">
-  <section id="h-build">
-    <p class="kicker">01 / What I build</p>
-    <h2>A named problem. A named tool.</h2>
-    <p class="muted">These three come up the most. Each one has a real build behind it.</p>
-    <div class="fixes">
-      <a class="fix" style="text-decoration:none;color:inherit;border-color:var(--accent)" href="/solutions/#approvals"><span class="label">Most asked for</span><h3>Approvals Portal</h3><p class="prob">Jobs stall waiting on the customer’s yes.</p><p>Customers see the specs, ask their questions and say yes in one place. The team and the customer stay on the same page.</p></a>
-      <a class="fix" style="text-decoration:none;color:inherit" href="/solutions/#scorecard"><span class="label">Data</span><h3>Auto Scorecard</h3><p class="prob">Someone types the weekly numbers by hand.</p><p>The numbers come in from QuickBooks or job software each week. No one copies them on Monday.</p></a>
-      <a class="fix" style="text-decoration:none;color:inherit" href="/solutions/#intake"><span class="label">Vision</span><h3>Smart Intake</h3><p class="prob">The wrong leads eat the week.</p><p>A short form asks the right questions first. Good fits come through. The rest get a kind no.</p></a>
-    </div>
-    <p class="more-link"><a href="/solutions/#more">See all 12 problems and tools →</a></p>
-  </section>
-
-  <section id="h-approvals">
-    <p class="kicker">02 / Where most builds start</p>
-    <h2>Get the customer’s yes, and keep it.</h2>
-    <p class="muted">Many companies wait on a customer’s yes before work can move. Contractors wait on a homeowner’s pick. Agencies wait on a client’s okay. Fabricators wait on signed drawings. They use different words. The steps are the same.</p>
-    <div class="steps six">
-        <div><b>Pick</b><p>The customer chooses from what you offer: finishes, materials, options. Trade words: selections.</p></div>
-        <div><b>Show</b><p>You show exactly what you will make: a drawing, a sample or a proof. Submittals, shop drawings, proofs.</p></div>
-        <div><b>Answer</b><p>The customer says yes, yes with notes, or change it. Approved, approved as noted, revise and resubmit.</p></div>
-        <div><b>Lock</b><p>The yes is written down, and the clock starts. Sign-off, acknowledgment, order confirmation.</p></div>
-        <div><b>Change</b><p>Anything new after that is a priced change. Change order.</p></div>
-        <div><b>Remind</b><p>Someone chases what is still waiting. This is where most jobs break.</p></div>
-    </div>
-    <div class="proof"><p><b>Built for a commercial fabricator.</b> Customers confirm their order on a private link, and the lead-time clock starts then. <a href="/case-studies/fabricator-order-portal/">Read the case study</a> or <a href="/solutions/#approvals">see both sides of one job</a>.</p></div>
-  </section>
-
-  <section id="signs">
-    <p class="kicker">03 / When to send someone</p>
-    <h2>Five signs a client needs a build.</h2>
-    <ol class="signs">
-      <li class="new"><b>01</b><span>Jobs stall while they wait on the customer’s yes. The project manager and the customer are not on the same page.</span></li>
-      <li><b>02</b><span>The weekly numbers are typed in by hand, and no one trusts them.</span></li>
-      <li><b>03</b><span>A 90-day priority is stuck because a tool doesn’t exist yet.</span></li>
-      <li><b>04</b><span>The same problem comes back to the issues list quarter after quarter, and the fix is a tool.</span></li>
-      <li><b>05</b><span>Processes are written down, but the software doesn’t match them, so no one follows them.</span></li>
+<main class="wrap home">
+  <section id="h-approvals" class="feat">
+    <p class="kicker">The wall I see most</p>
+    <h2>The job is ready. The customer hasn’t said yes.</h2>
+    <ol class="beats" aria-label="Before and after">
+      <li><b>Before</b><span>The drawings sit in someone’s inbox. The crew waits.</span></li>
+      <li><b>One link</b><span>The customer checks the order and says yes.</span></li>
+      <li class="key"><b>The clock starts</b><span>Anything new after that is a change order.</span></li>
     </ol>
-    <p class="small">If the wall is about people, roles or trust, that is your work, not mine. I will say so.</p>
+    <figure class="shot reach">
+      <img src="/img/home/portal-1400.webp" srcset="/img/home/portal-760.webp 760w, /img/home/portal-1400.webp 1400w" sizes="(min-width: 900px) 1020px, 100vw" width="1400" height="960" alt="A customer’s order page after they said yes. A clock shows 44 days of lead time left, and a progress bar shows the order is in progress. Sample data." data-full="/case-studies/fabricator-order-portal/img/confirmed.jpg" fetchpriority="high">
+      <figcaption>The Approvals Portal, built for a commercial fabricator. Sample data, client name blurred.</figcaption>
+    </figure>
+    <details class="more">
+      <summary>The six steps of a customer’s yes</summary>
+      <p>Many companies wait on a customer’s yes before work can move. Contractors wait on a homeowner’s pick. Agencies wait on a client’s okay. Fabricators wait on signed drawings. They use different words. The steps are the same.</p>
+      <dl class="defs">
+        <dt>Pick</dt><dd>The customer chooses from what you offer: finishes, materials, options. Trade words: selections.</dd>
+        <dt>Show</dt><dd>You show exactly what you will make: a drawing, a sample or a proof. Submittals, shop drawings, proofs.</dd>
+        <dt>Answer</dt><dd>The customer says yes, yes with notes, or change it. Approved, approved as noted, revise and resubmit.</dd>
+        <dt>Lock</dt><dd>The yes is written down, and the clock starts. Sign-off, acknowledgment, order confirmation.</dd>
+        <dt>Change</dt><dd>Anything new after that is a priced change. Change order.</dd>
+        <dt>Remind</dt><dd>Someone chases what is still waiting. This is where most jobs break.</dd>
+      </dl>
+    </details>
+    <p class="links-row"><a href="/case-studies/fabricator-order-portal/">Read the case study</a><a href="/solutions/#approvals">See both sides of one job</a></p>
+  </section>
+
+  <section id="h-build">
+    <p class="kicker">Two more I hear about</p>
+    <h2>Same kind of wall. Different tool.</h2>
+    <div class="pair reach">
+      <a class="tool-tile" href="/solutions/#intake">
+        <img src="/img/home/intake-960.webp" srcset="/img/home/intake-560.webp 560w, /img/home/intake-960.webp 960w" sizes="(min-width: 900px) 560px, 100vw" width="960" height="667" alt="A short form that asks what the person wants made before anything else." loading="lazy">
+        <span class="t-label">Smart Intake</span>
+        <span class="t-prob">The wrong leads eat the week.</span>
+        <span class="t-fix">A short form asks the right questions first. Good fits come through. The rest get a kind no.</span>
+      </a>
+      <a class="tool-tile type" href="/solutions/#scorecard">
+        <span class="t-label">Auto Scorecard</span>
+        <span class="t-prob big">The weekly numbers are typed by hand. No one trusts them.</span>
+        <span class="t-fix">The numbers come in from QuickBooks or job software each week. No one copies them on Monday.</span>
+      </a>
+    </div>
+    <p class="links-row"><a href="/solutions/#more">See all 12 problems and tools →</a></p>
+  </section>
+
+  <section id="proof">
+    <p class="kicker">Real work</p>
+    <h2>Built, shipped and still running.</h2>
+    <p class="muted">Some name the client. The rest stay unnamed until the client says yes.</p>
+    <div class="stories reach">
+      <a class="story lead-story" href="/case-studies/renaissance/">
+        <img src="/img/home/renaissance-1200.webp" srcset="/img/home/renaissance-640.webp 640w, /img/home/renaissance-1200.webp 1200w" sizes="(min-width: 900px) 600px, 100vw" width="1200" height="750" alt="The Renaissance hospitality website home page, with a lit dining room under hanging lights." loading="lazy">
+        <span class="t-label">Renaissance Contract Lighting &amp; Furnishings</span>
+        <b>Two websites its own staff run.</b>
+        <span class="t-fix">A maker of custom lighting and furniture. Two catalogs fed by one content system.</span>
+        <span class="go">Read the case study</span>
+      </a>
+      <a class="story" href="/case-studies/staff-platform-tools/">
+        <img src="/img/home/rock-1200.webp" srcset="/img/home/rock-640.webp 640w, /img/home/rock-1200.webp 1200w" sizes="(min-width: 900px) 400px, 100vw" width="1200" height="750" alt="A staff screen from one of the tools. Sample data." loading="lazy">
+        <span class="t-label">A nonprofit · Rock Build</span>
+        <b>Three staff tools in three weeks.</b>
+        <span class="t-fix">A stipend check, a hiring handoff and a safe inbox for bank papers, built inside its own app.</span>
+        <span class="go">Read the case study</span>
+      </a>
+    </div>
+    <p class="links-row"><a href="/case-studies/">All case studies →</a></p>
+  </section>
+
+  <section id="h-promises" class="vow">
+    <div class="vow-text">
+      <p class="kicker">If you send someone</p>
+      <h2 class="statement">The client stays yours.</h2>
+      <ul class="vows">
+        <li>I will not go around you.</li>
+        <li>I never teach EOS. I build.</li>
+        <li>No referral fees, so your advice stays clean.</li>
+        <li>One small job first, at a fixed price, with a short note in writing every week.</li>
+        <li>With your client’s okay, you hear how it went, so you have it for your next session.</li>
+      </ul>
+      <p class="small">The full terms are on <a href="/partners/">How we work</a>.</p>
+    </div>
+    <figure class="vow-art reach">
+      <img src="/img/home/plumb-bob-1536.webp" srcset="/img/home/plumb-bob-900.webp 900w, /img/home/plumb-bob-1536.webp 1536w" sizes="(min-width: 900px) 640px, 100vw" width="1536" height="1024" alt="" loading="lazy">
+    </figure>
+  </section>
+
+  <section id="how">
+    <p class="kicker">How it goes</p>
+    <h2>Four steps, and you stay the coach.</h2>
+    <ol class="datum-steps handoff reach">
+      <li><svg class="hf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h5"/></svg><b>You send the note.</b><span>Two lines about the client and the wall.</span></li>
+      <li><svg class="hf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg><b>We map the wall.</b><span>In the free <a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a>, in the client’s words.</span></li>
+      <li><svg class="hf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><b>One small job.</b><span>One page with the plan and the price. A note every week.</span></li>
+      <li><svg class="hf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v5h16v-5"/><path d="M12 3v11"/><path d="M8 10l4 4 4-4"/></svg><b>It is handed back.</b><span>The client owns it and runs it.</span></li>
+    </ol>
+  </section>
+
+  <section id="about" class="me">
+    <img class="portrait" src="/img/home/kyle-420.webp" width="420" height="506" alt="Kyle Knight, founder of Plumbline Studio." loading="lazy">
+    <div>
+      <p class="kicker">Who builds it</p>
+      <h2>Kyle Knight</h2>
+      <p>I have spent 16 years fixing how companies run. Then I build the tools that keep the fix in place.</p>
+      <p>At a custom lighting and furniture maker, I built two websites, the back end its staff use to run them, a catalog with spec sheets and a staff handbook. It runs for about $100 a month. Vendors had asked for $90,000 a year.</p>
+      <p>I use AI the way a machinist uses power tools. The judgment is mine. <a href="/about/">More about me</a>.</p>
+    </div>
+  </section>
+
+  <section id="questions" class="faq">
+    <p class="kicker">Questions</p>
+    <h2>What people ask first.</h2>
+    <details><summary>What does a build cost?</summary><p>Most builds cost $2,500 to $15,000. The Approvals Portal usually runs $6,000 to $12,000, and the Auto Scorecard $4,000 to $8,000. After a 30-minute call, you get one page with the plan and one fixed price. You pay half to start and half when it is done. <a href="/solutions/#pricing">See the price for each tool</a>.</p></details>
+    <details><summary>Do you teach EOS or coach the team?</summary><p>No. That is the EOS Implementer’s work. I build.</p></details>
+    <details><summary>Will you change our EOS tools?</summary><p>No. I feed the tools you already use, so the numbers show up there.</p></details>
+    <details><summary>What do you build?</summary><p>Tools for the walls a plan keeps hitting, like the Approvals Portal or the Auto Scorecard. <a href="/solutions/">See all the products</a>.</p></details>
   </section>
 
   <section id="intro-note">
-    <p class="kicker">04 / The intro note</p>
-    <h2>A two-minute intro note.</h2>
-    <p class="muted">Copy it as is. Put in the names. Send it to your client’s Integrator. That is the whole intro.</p>
-    <div class="note" id="note-text" style="white-space:pre-line">Hi [name],
+    <span id="signs" class="anchor" aria-hidden="true"></span>
+    <div class="action">
+      <p class="kicker">The intro note</p>
+      <h2>One short note is the whole intro.</h2>
+      <p class="muted">Send it when you hear:</p>
+      <ul class="when">
+        <li>“That 90-day priority is stuck. The tool doesn’t exist yet.”</li>
+        <li>“This keeps coming back every quarter.”</li>
+        <li>“It’s written down, but the software doesn’t match it.”</li>
+      </ul>
+      <p class="aside">If the wall is about people, roles or trust, that is your work, not mine. I will say so.</p>
+      <p class="muted">Put in the names. Send it to your client’s Integrator.</p>
+      <div class="note-row">
+        <button class="cta btn" type="button" id="copy-note" hidden>Copy the intro note</button>
+        <p class="status" id="copy-status" aria-live="polite">Select the note to copy it.</p>
+      </div>
+      <details class="note-box" id="note-box" open>
+        <summary>Read the note first</summary>
+        <div class="note-text" id="note-text">Hi [name],
 
 I’d like you to meet Kyle Knight at Plumbline Studio. He builds the tools a company’s plan needs, like a place where customers say yes to a job, or weekly numbers that fill in on their own. He doesn’t coach. I still do that.
 
@@ -297,72 +262,8 @@ Start here. It’s free: https://orchestrator.plumblinestudio.dev/?eos=on
 Tell it what is stuck, and it maps it in your words. If a build would help, Kyle takes it from there.
 
 [Your name]</div>
-    <div class="note-row">
-      <button class="btn" type="button" id="copy-note" hidden>Copy the note</button>
-      <p class="status" id="copy-status" aria-live="polite">Select the note to copy it.</p>
-    </div>
-    <p class="small">Rather talk first? <a href="https://calendly.com/plumblinestudio/30min">Book 30 minutes</a>.</p>
-  </section>
-
-  <section id="h-promises">
-    <p class="kicker">05 / The promises</p>
-    <h2>What you can count on.</h2>
-    <ul class="vows">
-      <li>Your client stays yours. I will not go around you.</li>
-      <li>I never teach EOS. I build.</li>
-      <li>No referral fees, so your advice stays clean.</li>
-      <li>One small job first, at a fixed price, with a short note in writing every week.</li>
-      <li>With your client’s okay, you hear how it went, so you have it for your next session.</li>
-    </ul>
-    <p class="small">The full terms are on <a href="/partners/">How we work</a>.</p>
-  </section>
-
-  <section id="how">
-    <p class="kicker">06 / How it goes</p>
-    <h2>Four steps, and you stay the coach.</h2>
-    <div class="steps">
-      <div><b>You send the intro note.</b><p>Two lines about the client and the wall.</p></div>
-      <div><b>We look at the wall.</b><p>In the free <a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a>. It maps what is stuck in the client’s words.</p></div>
-      <div><b>One small job.</b><p>One page with the plan and the price. A note every week.</p></div>
-      <div><b>It is handed back.</b><p>The client owns it and runs it.</p></div>
-    </div>
-  </section>
-
-  <section id="proof">
-    <p class="kicker">07 / Real work</p>
-    <h2>Real builds, with the limits shown.</h2>
-    <p class="muted">Some name the client. The rest stay unnamed until the client says yes.</p>
-    <div class="work">
-      <div class="fix"><img class="wthumb" src="/solutions/img/approvals.jpg" alt="A customer's order page. Sample data." loading="lazy"><span class="label">Approvals Portal</span><h3>Customers say yes on a private link</h3><p>A commercial fabricator. Its due dates used to start before anyone knew what was ordered. Now the clock starts when the customer confirms.</p><p><a href="/case-studies/fabricator-order-portal/">Read the case study</a></p></div>
-      <div class="fix"><img class="wthumb" src="/solutions/img/catalog.jpg" alt="The outdoor furniture catalog." loading="lazy"><span class="label">Spec Catalog</span><h3>Two websites its own staff run</h3><p>Renaissance Contract Lighting &amp; Furnishings, a maker of custom lighting and furniture. Two catalogs fed by one content system.</p><p><a href="/case-studies/renaissance/">Read the case study</a></p></div>
-      <div class="fix"><img class="wthumb" src="/solutions/img/rock.jpg" alt="A staff screen from one of the tools. Sample data." loading="lazy"><span class="label">Rock Build</span><h3>Three staff tools in three weeks</h3><p>A nonprofit with one developer. A stipend check, a hiring handoff and a safe inbox for bank papers, built inside its own app.</p><p><a href="/case-studies/staff-platform-tools/">Read the case study</a></p></div>
-    </div>
-    <p class="more-link"><a href="/case-studies/">All case studies →</a></p>
-  </section>
-
-  <section id="about">
-    <p class="kicker">08 / Who builds it</p>
-    <h2>Kyle Knight</h2>
-    <p>I have spent 16 years fixing how companies run. Then I build the tools that keep the fix in place.</p>
-    <p>At a custom lighting and furniture maker, I built two websites, the back end its staff use to run them, a catalog with spec sheets and a staff handbook. It runs for about $100 a month. Vendors had asked for $90,000 a year.</p>
-    <p>I use AI the way a machinist uses power tools. The judgment is mine. <a href="/about/">More about me</a>.</p>
-  </section>
-
-  <section id="questions" class="faq">
-    <p class="kicker">09 / Questions</p>
-    <h2>What people ask first.</h2>
-    <h3>What do you build?</h3><p>Tools for the walls a plan keeps hitting, like the Approvals Portal or the Auto Scorecard. <a href="/solutions/">See all the products</a>.</p>
-    <h3>Do you teach EOS or coach the team?</h3><p>No. That is the EOS Implementer’s work. I build.</p>
-    <h3>Will you change our EOS tools?</h3><p>No. I feed the tools you already use, so the numbers show up there.</p>
-    <h3>What does a build cost?</h3><p>Most builds cost $2,500 to $15,000. The Approvals Portal usually runs $6,000 to $12,000, and the Auto Scorecard $4,000 to $8,000. After a 30-minute call, you get one page with the plan and one fixed price. You pay half to start and half when it is done. <a href="/solutions/#pricing">See the price for each tool</a>.</p>
-  </section>
-
-  <section>
-    <div class="check">
-      <p class="kicker">Your turn</p>
-      <h2>Seen one of these walls this week?</h2>
-      <p>Implementers: send the intro note, or book 30 minutes. Integrators: try the Orchestrator. It is always free.</p>
-      <div class="btns" style="margin-top:var(--s4)"><a class="cta btn" href="#intro-note">Get the intro note</a><a class="cta ghost btn" href="https://calendly.com/plumblinestudio/30min">Book 30 minutes</a></div>
+      </details>
+      <p class="small">Rather talk first? <a href="https://calendly.com/plumblinestudio/30min">Book 30 minutes</a>.</p>
     </div>
   </section>
 </main>
@@ -375,61 +276,55 @@ Tell it what is stuck, and it maps it in your words. If a build would help, Kyle
   <p class="credit">EOS®, and its role and tool names like Integrator, Visionary, EOS Implementer, Scorecard and Rocks, belong to EOS Worldwide. I use them only to say who I work with. Plumbline Studio is not part of EOS Worldwide.</p>
 </footer>
 <script>
-/* "Copy the note": copies the intro note. With no script, the note can still be selected and copied. */
+/* "Copy the intro note": copies the note. With no script, the note stays open and can be selected. */
 (function () {
-  var btn = document.getElementById('copy-note'), note = document.getElementById('note-text'), status = document.getElementById('copy-status');
+  var btn = document.getElementById('copy-note'), note = document.getElementById('note-text'),
+      box = document.getElementById('note-box'), status = document.getElementById('copy-status');
   if (!btn || !note) return;
   btn.hidden = false;
+  if (box) box.open = false;
   status.textContent = 'Then paste it into your email.';
-  function select() {
+  function text() { return note.textContent.replace(/\r/g, '').trim(); }
+  function fallback() {
+    if (box) box.open = true;
     var r = document.createRange(); r.selectNodeContents(note);
     var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
-  }
-  function fallback() {
-    select();
     var ok = false;
     try { ok = document.execCommand('copy'); } catch (e) {}
     status.textContent = ok ? 'Copied. Paste it into your email.' : 'The note is selected. Press Ctrl+C, or Cmd+C on a Mac.';
   }
   btn.addEventListener('click', function () {
-    var text = note.innerText.trim();
     if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(function () { status.textContent = 'Copied. Paste it into your email.'; }, fallback);
+      navigator.clipboard.writeText(text()).then(function () { status.textContent = 'Copied. Paste it into your email.'; }, fallback);
     } else { fallback(); }
   });
 })();
 </script>
-<!-- Picture zoom: hover with a mouse, or tap, to see a thumbnail near full size. -->
+<!-- Picture zoom: tap or click a product screen to see it near full size. -->
 <style>
-.zoombox{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:2vh 2vw;background:rgba(16,18,28,.72);opacity:0;visibility:hidden;transition:opacity .15s ease}
+.zoombox{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:2vh 2vw;background:rgba(16,18,28,.78);opacity:0;visibility:hidden;transition:opacity .15s ease}
 .zoombox.on{opacity:1;visibility:visible}
-.zoombox.hover{pointer-events:none;background:rgba(16,18,28,.4)}
 .zoombox img{max-width:94vw;max-height:92vh;width:auto;height:auto;object-fit:contain;border-radius:8px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.45)}
 .zoombox .zx{position:absolute;top:14px;right:16px;font:600 15px/1 system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.55);border:0;border-radius:999px;padding:10px 16px;cursor:pointer}
-.zoombox.hover .zx{display:none}
 img.zoomable{cursor:zoom-in}
 @media (prefers-reduced-motion:reduce){.zoombox{transition:none}}
 </style>
 <script>
 (function(){
-  var FULL={approvals:'/case-studies/fabricator-order-portal/img/waiting.jpg',catalog:'/case-studies/renaissance-site-furnishings/img/products.jpg',intake:'/case-studies/maker-storefront/img/inquire.jpg',seatjob:'/case-studies/hr-position-finalization/img/hr-queue.jpg',playbook:'/case-studies/renaissance-hospitality/img/home.jpg',truth:'/case-studies/fabricator-order-portal/img/design-tracker.jpg',workflow:'/case-studies/stipend-automation/img/staff.jpg',docintake:'/case-studies/vendor-enrollment/img/dashboard.jpg',onerecord:'/case-studies/renaissance-content-system/img/content-model.jpg',rock:'/case-studies/hr-position-finalization/img/hr-edit.jpg'};
-  var thumbs=document.querySelectorAll('img[src^="/solutions/img/"]'); if(!thumbs.length) return;
+  var shots=document.querySelectorAll('img[data-full]'); if(!shots.length) return;
   var box=document.createElement('div'); box.className='zoombox';
   box.setAttribute('role','dialog'); box.setAttribute('aria-modal','true'); box.setAttribute('aria-label','Larger picture');
   box.innerHTML='<img alt=""><button type="button" class="zx" aria-label="Close the larger picture">Close</button>';
   document.body.appendChild(box);
-  var big=box.querySelector('img'), btn=box.querySelector('.zx'), timer, last;
-  var canHover=window.matchMedia&&window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  function full(img){ var m=img.getAttribute('src').match(/\/solutions\/img\/([a-z]+)\.jpg/); return (m&&FULL[m[1]])||img.getAttribute('src'); }
-  function show(img,mode){ clearTimeout(timer); var s=full(img); if(big.getAttribute('src')!==s) big.src=s; big.alt=img.alt||''; box.className='zoombox on '+mode; }
-  function hide(){ clearTimeout(timer); box.className='zoombox'; if(last){ try{ last.focus({preventScroll:true}); }catch(e){} last=null; } }
-  thumbs.forEach(function(img){
-    img.classList.add('zoomable');
-    if(canHover){
-      img.addEventListener('mouseenter',function(){ timer=setTimeout(function(){ show(img,'hover'); },250); });
-      img.addEventListener('mouseleave',function(){ clearTimeout(timer); if(box.classList.contains('hover')) box.className='zoombox'; });
-    }
-    img.addEventListener('click',function(ev){ ev.preventDefault(); ev.stopPropagation(); last=document.activeElement; show(img,'click'); btn.focus({preventScroll:true}); });
+  var big=box.querySelector('img'), btn=box.querySelector('.zx'), last;
+  function show(img){ var s=img.getAttribute('data-full'); if(big.getAttribute('src')!==s) big.src=s; big.alt=img.alt||''; box.className='zoombox on'; }
+  function hide(){ box.className='zoombox'; if(last){ try{ last.focus({preventScroll:true}); }catch(e){} last=null; } }
+  shots.forEach(function(img){
+    img.classList.add('zoomable'); img.tabIndex=0; img.setAttribute('role','button');
+    img.setAttribute('aria-label',(img.alt||'Picture')+' Press to see it larger.');
+    function open(ev){ ev.preventDefault(); last=img; show(img); btn.focus({preventScroll:true}); }
+    img.addEventListener('click',open);
+    img.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' ') open(e); });
   });
   box.addEventListener('click',hide);
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&box.classList.contains('on')) hide(); });

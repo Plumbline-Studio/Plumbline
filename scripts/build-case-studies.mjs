@@ -219,13 +219,17 @@ ${jsonld ? `<script type="application/ld+json">\n${JSON.stringify(jsonld, null, 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/css/tokens.css">
+<script src="/js/theme.js"></script>
 <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/css/case-studies.css">
+<link rel="stylesheet" href="/css/finish.css">
+<link rel="stylesheet" href="/css/datum.css">
+<script src="/js/datum.js" defer></script>
 </head>
 <body>
 <header class="top wide">
   <a class="brand" href="/">Plumbline <b>Studio</b></a>
-  <a class="book" href="https://calendly.com/plumblinestudio/30min">Book a call</a><nav class="links" aria-label="Site"><a href="/solutions/">Solutions</a><a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/" aria-current="page">Proof</a><a href="/resources/">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a></nav>
+  <a class="book" href="https://orchestrator.plumblinestudio.dev/?eos=on">What's stuck?</a><button class="navbtn" type="button" aria-label="Menu" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('open');this.setAttribute('aria-expanded',t.classList.contains('open'))"><i></i><i></i><i></i></button><nav class="links" aria-label="Site"><a href="/solutions/">Solutions</a><a href="/operating-systems/">Operating Systems</a><a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/" aria-current="page">Proof</a><a href="/resources/">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a><span class="mode" role="group" aria-label="Look"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="light" aria-pressed="false">Light</button></span></nav>
 </header>`;
 }
 
@@ -279,6 +283,10 @@ function glance(cs) {
   return `  <div class="glance" aria-label="At a glance">${tiles.map(([v, ...r]) => `<div class="fact"><b>${inline(v.trim())}</b><span>${inline(r.join('|').trim())}</span></div>`).join('')}</div>`;
 }
 
+// Context art: a calm decorative photo (a Datum study) under the title. Decorative only (empty alt), never proof.
+// Front matter `art: <name>` uses /img/context/<name>-1200.webp and -700.webp.
+const ctxArt = (name) => name ? `  <figure class="ctx-art ${esc(name)}"><img src="/img/context/${esc(name)}-1200.webp" srcset="/img/context/${esc(name)}-700.webp 700w, /img/context/${esc(name)}-1200.webp 1200w" sizes="(min-width: 820px) 760px, 100vw" width="1200" height="800" alt="" loading="lazy" decoding="async"></figure>\n` : '';
+
 function casePage(cs) {
   const url = `${ORIGIN}/case-studies/${cs.slug}/`;
   // One picture, shown once. If the lead image is also the only image in the story, it stays in the story and the top goes without.
@@ -307,7 +315,7 @@ function casePage(cs) {
     <h1>${esc(cs.title)}</h1>
     <p class="lede">${esc(cs.summary)}</p>
 ${cs.solutions_line ? `    <p>${inline(cs.solutions_line)}</p>\n` : ''}  </header>
-${hasPlain && hasTech ? `  <div class="switch" role="group" aria-label="Choose a version">
+${lead.show ? '' : ctxArt(cs.art)}${hasPlain && hasTech ? `  <div class="switch" role="group" aria-label="Choose a version">
     <span class="switch-label">Read it as</span>
     <button type="button" data-show="plain" aria-pressed="true">Plain-language</button>
     <button type="button" data-show="technical" aria-pressed="false">Technical</button>
@@ -329,28 +337,87 @@ ${FOOT}
 `;
 }
 
-// One card per tool. A card's title is "Tool: result"; the client sits under it, then the first line.
-// A part of a series links to its whole story; a page with `also` shows a second card for a second tool on the same job.
-function card(c) {
+// ---------- the Proof index (Datum art direction, Dec 2026) ----------
+// One case leads large with its before-and-after screens; the rest read as an editorial list,
+// each with its real screen. The index uses small cropped WebP copies of the case pages' own
+// screens (storefront/img/proof/), so the case pages themselves stay as they are. A case with no
+// entry here falls back to its own thumb.
+const ART = {
+  'renaissance-site-furnishings': ['spec-catalog', 'The Site Furnishings catalog page. Each product group, like benches, bike racks and tables, shows a photo and its number of models.'],
+  'maker-storefront': ['smart-intake', null],
+  'hr-position-finalization': ['seat-to-post', 'The HR position queue. Approved seats wait for HR to finalize them, and the ones already sent are listed below. Sample data.'],
+  'renaissance-hospitality': ['seat-playbook', 'The hospitality site\'s pendants page, with three hanging light fixtures.'],
+  'fabricator-order-portal#also': ['one-truth', null],
+  'stipend-automation': ['guided-workflow', 'The reimbursement form an employee fills in, with a place to upload each bill. Sample data.'],
+  'vendor-enrollment': ['safe-doc-drop', 'One vendor\'s enrollment page for the finance team: the vendor\'s details, their papers to view, and the steps to enter them. Sample data.'],
+  'renaissance-content-system': ['one-record', 'A diagram of one content system that feeds two websites, the hospitality site and the site furnishings site.'],
+  'staff-platform-tools': ['rock-build', 'The vendor enrollment dashboard, with counts of vendors at each step and a list of vendors and their status. Sample data.'],
+};
+// The lead case shows the same order page before and after the customer's yes.
+const LEAD = {
+  'fabricator-order-portal': {
+    before: ['approvals-before', 'The customer order page before the customer says yes. The lead time reads "Not started" and two items wait to be confirmed. Sample data.', 'Before the yes: the clock has not started.'],
+    after: ['approvals-after', 'The same order page after the customer said yes. The lead time shows 44 days left and the order is in progress. Sample data.', 'After the yes: the clock is running.'],
+    note: 'Sample data, client logo blurred.',
+  },
+};
+
+// Each picture comes in two widths; [small, large, large's height].
+const THUMB = [320, 640, 400];
+const WIDE = [640, 1200, 686];
+const proofImg = (name, alt, [w1, w2, h], sizes, lazy = true) => `<img src="/img/proof/${name}-${w2}.webp" srcset="/img/proof/${name}-${w1}.webp ${w1}w, /img/proof/${name}-${w2}.webp ${w2}w" sizes="${sizes}" width="${w2}" height="${h}" alt="${esc(alt || '')}"${lazy ? ' loading="lazy"' : ''}>`;
+
+// A summary that tells a before and after ("... Now ...") reads as two lines: the wall, then the fix.
+function summaryLines(s, pad = '        ') {
+  const i = s.indexOf(' Now ');
+  if (i < 0) return `<p class="fix">${esc(s)}</p>`;
+  return `<p class="wall">${esc(s.slice(0, i))}</p>\n${pad}<p class="fix">${esc(s.slice(i + 1))}</p>`;
+}
+
+function card(c, level = 2) {
   const href = `/case-studies/${c.slug}/`;
-  const plain = 'color:inherit;text-decoration:none';
-  return `  <div class="card">
-    <a href="${href}" tabindex="-1" aria-hidden="true" style="${plain}">${c.thumb ? `<span class="thumb"><img src="${c.thumb}" alt="${esc(c.thumb_alt || '')}" loading="lazy"></span>` : '<span class="thumb blank"><span></span></span>'}</a>
-    <span class="cbody">
-      <h2><a href="${href}" style="${plain}">${esc(c.title)}</a></h2>
-      <span class="client">${esc(c.client)}</span>
-      <p>${esc(c.summary)}</p>
-      ${c.whole ? `<span class="pills"><a class="pill" href="/case-studies/${c.whole.slug}/">Read the whole story</a></span>` : ''}
-    </span>
-  </div>`;
+  const art = ART[c.key];
+  const img = art ? proofImg(art[0], art[1] || c.thumb_alt, THUMB, '(max-width: 560px) 96px, 300px')
+    : c.thumb ? `<img src="${c.thumb}" alt="${esc(c.thumb_alt || '')}" loading="lazy">` : '';
+  return `    <li class="entry${img ? '' : ' no-art'}">
+      <div class="entry-text">
+        <h${level}><a href="${href}">${esc(c.title)}</a></h${level}>
+        <p class="client">${esc(c.client)}</p>
+        ${summaryLines(c.summary)}${c.whole ? `\n        <p class="whole"><a href="/case-studies/${c.whole.slug}/">Read the whole story</a></p>` : ''}
+      </div>${img ? `\n      <div class="entry-shot">${img}</div>` : ''}
+    </li>`;
+}
+
+function leadCase(c) {
+  const href = `/case-studies/${c.slug}/`;
+  const lead = LEAD[c.slug];
+  const fig = ([name, alt, cap], lazy) => `      <figure>
+        <a href="${href}" tabindex="-1">${proofImg(name, alt, WIDE, '(max-width: 700px) 100vw, 540px', lazy)}</a>
+        <figcaption>${esc(cap)}</figcaption>
+      </figure>`;
+  const art = lead ? `    <div class="pair reach">
+${fig(lead.before, false)}
+${fig(lead.after, false)}
+    </div>
+    <p class="shot-note">${esc(lead.note)}</p>` : c.thumb ? `    <div class="pair one reach"><figure><a href="${href}" tabindex="-1"><img src="${c.thumb}" alt="${esc(c.thumb_alt || '')}"></a></figure></div>` : '';
+  return `  <section class="lead-case">
+    <p class="kicker">The wall I see most</p>
+    <h2><a href="${href}">${esc(c.title)}</a></h2>
+    <p class="client">${esc(c.client)}</p>
+${art}
+    <div class="lead-sum">
+      ${summaryLines(c.summary, '      ')}
+    </div>
+    <p class="links-row"><a href="${href}">Read the case study</a>${c.whole ? `<a href="/case-studies/${c.whole.slug}/">Read the whole story</a>` : ''}</p>
+  </section>`;
 }
 
 function cardsFor(pub) {
   const out = [];
   for (const cs of pub) {
     const whole = cs.parent && listingOf(cs.parent) !== 'behind' ? cs.parent : null;
-    if (cs.card !== undefined) out.push({ n: Number(cs.card), slug: cs.slug, title: cs.title, client: clientLabel(cs), summary: cs.summary, thumb: cs.thumb, thumb_alt: cs.thumb_alt, whole });
-    if (cs.also !== undefined) out.push({ n: Number(cs.also), slug: cs.slug, title: cs.also_title, client: clientLabel(cs), summary: cs.also_summary || cs.summary, thumb: cs.also_thumb || cs.thumb, thumb_alt: cs.also_thumb_alt || '', whole });
+    if (cs.card !== undefined) out.push({ n: Number(cs.card), key: cs.slug, slug: cs.slug, title: cs.title, client: clientLabel(cs), summary: cs.summary, thumb: cs.thumb, thumb_alt: cs.thumb_alt, whole });
+    if (cs.also !== undefined) out.push({ n: Number(cs.also), key: `${cs.slug}#also`, slug: cs.slug, title: cs.also_title, client: clientLabel(cs), summary: cs.also_summary || cs.summary, thumb: cs.also_thumb || cs.thumb, thumb_alt: cs.also_thumb_alt || '', whole });
   }
   return out.sort((a, b) => a.n - b.n || a.slug.localeCompare(b.slug));
 }
@@ -358,26 +425,39 @@ function cardsFor(pub) {
 function indexPage(pub) {
   const proof = cardsFor(pub.filter((cs) => listingOf(cs) === 'proof'));
   const method = cardsFor(pub.filter((cs) => listingOf(cs) === 'method'));
-  return `${head({ title: 'Proof · Plumbline Studio', description: 'Each card is one wall a client hit, the tool I built for it, and the kind of client it was for.', canonical: `${ORIGIN}/case-studies/`, jsonld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: 'Proof', url: `${ORIGIN}/case-studies/`, publisher: ORG }, crumbs([['Home', ORIGIN + '/'], ['Case studies', `${ORIGIN}/case-studies/`]])] } })}
-<main class="wide index">
+  const [first, ...rest] = proof;
+  return `${head({ title: 'Proof · Plumbline Studio', description: 'Each card is one wall a client hit, the tool I built for it, and the kind of client it was for.', canonical: `${ORIGIN}/case-studies/`, jsonld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: 'Proof', url: `${ORIGIN}/case-studies/`, publisher: ORG }, crumbs([['Home', ORIGIN + '/'], ['Case studies', `${ORIGIN}/case-studies/`]])] } }).replace('<link rel="stylesheet" href="/css/datum.css">\n', '<link rel="stylesheet" href="/css/datum.css">\n<link rel="stylesheet" href="/css/proof.css">\n')}
+<main class="wrap proof-page">
   <div class="plumb" aria-hidden="true"><div class="line"></div><div class="bob"></div></div>
-  <header class="index-head">
-    <p class="eyebrow">Proof</p>
+  <header class="proof-head">
+    <p class="kicker">Proof</p>
     <h1>Proof: the tool, the wall it fixed, and who it was for</h1>
-    <p class="lede">Your clients keep hitting walls that are not about people. A tool is missing. Each card here is one wall, the tool I built for it, and the kind of client. I don't teach EOS, and I don't replace you. <a href="/solutions/">See every wall and tool on the Solutions page.</a></p>
+    <p class="lede">Your clients keep hitting walls that are not about people. A tool is missing. Each story here is one wall, the tool I built for it, and the kind of client. I don't teach EOS, and I don't replace you. <a href="/solutions/">See every wall and tool on the Solutions page.</a></p>
   </header>
-  <div class="grid">
-${proof.map(card).join('\n')}
-  </div>
-${method.length ? `  <section class="index-head" style="margin-top:var(--s7, 56px)">
+${first ? leadCase(first) : ''}
+${rest.length ? `  <section class="more-cases">
+    <p class="kicker">More walls, more tools</p>
+    <ol class="proof-list">
+${rest.map((c) => card(c)).join('\n')}
+    </ol>
+  </section>` : ''}
+${method.length ? `  <section class="method">
+    <p class="kicker">Method</p>
     <h2>How I run every build</h2>
     <p>How my own studio runs, under the hood, is on the <a href="/resources/#behind-the-work">Resources page</a>.</p>
-  </section>
-  <div class="grid">
-${method.map(card).join('\n')}
-  </div>` : ''}
+    <ol class="proof-list">
+${method.map((c) => card(c, 3)).join('\n')}
+    </ol>
+  </section>` : ''}
   <p class="source">${EOS_NOTE}</p>
-${CTA}
+  <section class="end">
+    <p class="kicker">Next step</p>
+    <div class="action">
+      <h2>Got a workflow like this?</h2>
+      <div class="btns"><a class="cta btn" href="https://orchestrator.plumblinestudio.dev/?eos=on">Show me what's stuck</a><a class="cta ghost btn" href="https://calendly.com/plumblinestudio/30min">Book the free 30-minute scoping call</a></div>
+      <p>Coach an EOS client who hits this wall? <a href="/solutions/#intro">Send me the two-minute intro note.</a></p>
+    </div>
+  </section>
 </main>
 ${FOOT}
 </body>

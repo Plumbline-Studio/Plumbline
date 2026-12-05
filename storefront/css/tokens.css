@@ -3,25 +3,44 @@
    values with the plum tokens copied from plumbline-template; no case-study file changes.
    Values follow plumbline-template/brand/plumbline.brand.json 1.2.2. */
 :root {
-  /* plum ground, brand.json 1.2.2 modes.dark (Kyle, 2026-09-10; adopted on the site 2026-11-15) */
-  --bg: #2c1f33;          /* page ground (plum) */
-  --surface: #3a2a42;     /* cards, panels (peak) */
-  --raised: #43324c;
-  --deep: #241a2a;        /* wells, image frames: a step darker than the ground */
-  --ink: #f2ece2;         /* text */
-  --muted: #9ba5b4;       /* secondary text (slate): 6.2:1 on plum, 5.3:1 on peak */
-  --line: #54435d;        /* rules and borders */
-  --accent: #c8a878;      /* brass */
-  --accent-bright: #d8b884;
-  --on-accent: #2c1f33;   /* text on a brass button */
+  /* New look (Kyle, Dec 5): a still background of diagonal checks with a leather grain,
+     and one layer of rounded glass cards over it. Dark is the default; light swaps the
+     black checks for light violet. Gold is the accent. Theme set on <html data-theme>. */
 
-  /* light surfaces, brand.json modes.light: paper sections inside the marketing pages */
-  --paper: #f4e3da;
-  --cream: #fff6ef;
-  --paper-ink: #2c1f33;
-  --paper-muted: #625769;
-  --paper-line: #e0cbbf;
-  --paper-accent: #7d6334; /* brass dark enough to read on paper */
+  /* dark: black and dark plum checks */
+  --chk-a: #0b090c;
+  --chk-b: #1f1424;
+  --leather-op: .7;
+  --leather-blend: overlay;
+
+  --bg: #0b090c;          /* page ground, under the checks */
+  --surface: rgba(255,255,255,.055);  /* glass cards */
+  --raised: rgba(255,255,255,.09);
+  --deep: rgba(0,0,0,.22);           /* wells and image frames inside a card */
+  --ink: #f2ece2;         /* text */
+  --muted: #b9b2bf;       /* secondary text */
+  --line: rgba(255,255,255,.14);     /* rules and borders */
+  --accent: #d2b27e;      /* gold */
+  --accent-bright: #e2c48f;
+  --on-accent: #1a1216;   /* text on a gold button */
+
+  --glass-line: rgba(255,255,255,.16);
+  --glass-hi: rgba(255,255,255,.22);
+  --sheen: rgba(255,255,255,.07);
+  --edge-warm: rgba(255,214,150,.22);
+  --edge-cool: rgba(150,200,255,.14);
+  --shadow: 0 24px 60px rgba(0,0,0,.5);
+  --bar: rgba(12,9,13,.55);          /* the header bar */
+  --tag-wait: #e8a283;    /* status words: waiting, done */
+  --tag-ok: #93c99d;
+
+  /* the old light "paper" sections now sit on the same ground as the rest */
+  --paper: transparent;
+  --cream: rgba(255,255,255,.07);
+  --paper-ink: var(--ink);
+  --paper-muted: var(--muted);
+  --paper-line: var(--line);
+  --paper-accent: var(--accent);
 
   --f-display: 'Playfair Display', Georgia, serif;
   --f-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -29,11 +48,44 @@
 
   /* spacing, radius and motion scales (design pass, 2026-11-15) */
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
-  --r-sm: 8px; --r-md: 12px; --r-pill: 20px;
+  --r-sm: 10px; --r-md: 20px; --r-pill: 999px;
   --t-fast: 150ms; --ease: ease;
   --measure: 40em;          /* longest comfortable line of body text */
   --col-text: 820px;        /* reading column */
   --col-wide: 1080px;       /* grids and bands */
 
   color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  /* light: light violet checks, same glass */
+  --chk-a: #ece6f3;
+  --chk-b: #e1d7ed;
+  --leather-op: .35;
+  --leather-blend: multiply;
+
+  --bg: #ece6f3;
+  --surface: rgba(255,255,255,.45);
+  --raised: rgba(255,255,255,.6);
+  --deep: rgba(255,255,255,.35);
+  --ink: #2c1f33;
+  --muted: #5a4e63;
+  --line: rgba(44,31,51,.14);
+  --accent: #8a6a35;
+  --accent-bright: #7a5c2a;
+  --on-accent: #ffffff;
+
+  --glass-line: rgba(255,255,255,.8);
+  --glass-hi: rgba(255,255,255,.9);
+  --sheen: rgba(255,255,255,.35);
+  --edge-warm: rgba(200,150,70,.22);
+  --edge-cool: rgba(120,140,220,.16);
+  --shadow: 0 24px 60px rgba(60,35,80,.16);
+  --bar: rgba(246,242,250,.6);
+  --tag-wait: #9a4b2c;
+  --tag-ok: #3f6b45;
+
+  --cream: rgba(255,255,255,.35);
+
+  color-scheme: light;
 }

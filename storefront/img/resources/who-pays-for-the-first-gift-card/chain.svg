@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 34 640 526" width="640" height="526" role="img" aria-label="Who pays? A coach or clinic, not you. Then: who is the customer, what you sell, what you build and what it costs all change.">
+<rect y="34" width="640" height="526" rx="12" fill="#2c1f33"/>
+<style>text{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}</style>
+<rect x="24" y="58" width="592" height="74" rx="10" fill="#c8a878" stroke="#c8a878"/>
+<text x="48" y="89" font-size="21" font-weight="600" fill="#2c1f33">Who pays?</text>
+<text x="48" y="115" font-size="18" fill="#2c1f33">A coach or clinic, not you</text>
+<line x1="320.0" y1="136" x2="320.0" y2="150" stroke="#c8a878" stroke-width="2"/>
+<path d="M314.0 149 L326.0 149 L320.0 156 Z" fill="#c8a878"/>
+<rect x="24" y="160" width="592" height="74" rx="10" fill="#3a2a42" stroke="#54435d"/>
+<text x="48" y="191" font-size="21" font-weight="600" fill="#f2ece2">Who is the customer?</text>
+<text x="48" y="217" font-size="18" fill="#9ba5b4">The coach</text>
+<line x1="320.0" y1="238" x2="320.0" y2="252" stroke="#c8a878" stroke-width="2"/>
+<path d="M314.0 251 L326.0 251 L320.0 258 Z" fill="#c8a878"/>
+<rect x="24" y="262" width="592" height="74" rx="10" fill="#3a2a42" stroke="#54435d"/>
+<text x="48" y="293" font-size="21" font-weight="600" fill="#f2ece2">What do you sell?</text>
+<text x="48" y="319" font-size="18" fill="#9ba5b4">A tool for the coach</text>
+<line x1="320.0" y1="340" x2="320.0" y2="354" stroke="#c8a878" stroke-width="2"/>
+<path d="M314.0 353 L326.0 353 L320.0 360 Z" fill="#c8a878"/>
+<rect x="24" y="364" width="592" height="74" rx="10" fill="#3a2a42" stroke="#54435d"/>
+<text x="48" y="395" font-size="21" font-weight="600" fill="#f2ece2">What do you build?</text>
+<text x="48" y="421" font-size="18" fill="#9ba5b4">Coach sets goals, sees progress</text>
+<line x1="320.0" y1="442" x2="320.0" y2="456" stroke="#c8a878" stroke-width="2"/>
+<path d="M314.0 455 L326.0 455 L320.0 462 Z" fill="#c8a878"/>
+<rect x="24" y="466" width="592" height="74" rx="10" fill="#3a2a42" stroke="#54435d"/>
+<text x="48" y="497" font-size="21" font-weight="600" fill="#f2ece2">What does it cost?</text>
+<text x="48" y="523" font-size="18" fill="#9ba5b4">A different budget</text>
+</svg>

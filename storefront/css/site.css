@@ -6,32 +6,108 @@
    - .steps                   numbered steps in a row: no boxes
    - .band                    a full-width darker band, to change the rhythm between sections */
 
-/* header: wordmark left, text links right, one brass button. Same on every page. */
-.top { display: flex; align-items: center; justify-content: space-between; gap: var(--s3) var(--s5); flex-wrap: wrap; padding-block: var(--s4); position: relative; z-index: 2; border-bottom: 1px solid var(--line); }
-.brand { font: 600 13px var(--f-body); letter-spacing: .28em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
+/* the still background (Kyle, Dec 5): diagonal checks with a leather grain. It never moves; the glass floats over it. */
+html { background: var(--bg); }
+body { background: transparent !important; overflow-x: clip; transition: color .4s ease; }
+body::before { content: ""; position: fixed; z-index: -2; pointer-events: none; width: 300vmax; height: 300vmax; left: 50%; top: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: conic-gradient(var(--chk-a) 25%, var(--chk-b) 0 50%, var(--chk-a) 0 75%, var(--chk-b) 0) 0 0 / 88px 88px; }
+body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: var(--leather-op); mix-blend-mode: var(--leather-blend);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='turbulence' baseFrequency='.035' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)'/%3E%3C/svg%3E"),
+    radial-gradient(120% 80% at 50% 0%, transparent 40%, rgba(0,0,0,.35)); }
+
+/* glass: every card is one layer of rounded glass, with light bending at its edges.
+   Each stylesheet ends with a short "glass cards" rule that lists its own cards and uses these values. */
+:root {
+  --glass-filter: blur(16px) saturate(150%);
+  --glass-sheen: linear-gradient(130deg, var(--sheen) 0%, transparent 32%, transparent 70%, var(--sheen) 100%);
+  --glass-shadow: var(--shadow), inset 0 1px 0 var(--glass-hi), inset 1px 0 0 var(--edge-warm), inset -1px 0 0 var(--edge-cool);
+  --glass-shadow-sm: 0 10px 30px rgba(0,0,0,.18), inset 0 1px 0 var(--glass-hi);
+}
+.glass { background: var(--surface) var(--glass-sheen); border: 1px solid var(--glass-line); border-radius: 22px; -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-shadow); }
+
+/* header: one glass bar that floats at the top. On phones the menu opens inside the same bar. */
+header.top { position: sticky; top: 12px; z-index: 50; display: flex; align-items: center; flex-wrap: wrap; gap: 0 var(--s4);
+  width: min(1200px, calc(100% - 24px)); max-width: none; margin: 12px auto 0; padding: 8px 10px 8px 22px; border-radius: 18px; }
+/* the glass of the bar lives on a layer behind it, so the menu under it can be glass too */
+header.top::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  background: var(--bar) var(--glass-sheen); border: 1px solid var(--glass-line);
+  -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: var(--glass-shadow); transition: border-radius .3s ease; }
+.brand { margin-right: auto; font: 600 12px var(--f-body); letter-spacing: .24em; text-transform: uppercase; color: var(--ink); text-decoration: none; white-space: nowrap; }
 .brand b { color: var(--accent); font-weight: 600; }
-.links { display: flex; gap: 0 var(--s2); flex-wrap: wrap; align-items: center; }
-.links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s3); font: 500 .9rem var(--f-body); color: var(--ink); text-decoration: none; border-bottom: 2px solid transparent; transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease); }
+.top .links { order: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 0 2px; }
+.links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; font: 500 .86rem var(--f-body); color: var(--ink); text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease); }
 .links a:hover { color: var(--accent-bright); }
-.links a[aria-current="page"] { border-bottom-color: var(--accent); }
-.brand { margin-right: auto; }
-/* the booking button sits outside the link list so phones can put it beside the wordmark; desktop keeps it at the end of the row */
-.top .book { order: 3; display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s3); font: 500 .9rem var(--f-body); text-decoration: none; border: 1px solid var(--accent); border-radius: var(--r-sm); color: var(--accent-bright); transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
-.top .book:hover { background: var(--accent); color: var(--on-accent); }
-.top .links { order: 2; }
-@media (max-width: 640px) {
-  /* phones: wordmark and button on the first row, page links on the second, with room around both */
-  .top { justify-content: flex-start; row-gap: var(--s3); padding-block: var(--s4) var(--s5); }
-  /* the page links sit in a tidy grid of two rows: 14px text, each link a 44px-tall tap target */
-  .links { width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--line); }
-  .links a { justify-content: center; min-height: 44px; min-width: 44px; padding: 0 var(--s1); font-size: .875rem; white-space: nowrap; }
-  .top .book { order: 1; font-size: .86rem; }
-  .top .links { order: 2; }
+.links a[aria-current="page"] { color: var(--accent-bright); border-bottom-color: var(--accent); }
+.top .book { order: 3; display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; margin-left: var(--s2); font: 600 .86rem var(--f-body); text-decoration: none; white-space: nowrap; border-radius: 999px; background: var(--accent); color: var(--on-accent); transition: background var(--t-fast) var(--ease); }
+.top .book:hover { background: var(--accent-bright); }
+/* the look switch: Dark | Light */
+.mode { display: inline-flex; gap: 2px; padding: 3px; margin-left: var(--s2); border-radius: 999px; background: rgba(127,127,127,.16); }
+.mode button { border: 0; background: none; color: var(--muted); font: 500 .76rem var(--f-body); padding: 5px 10px; border-radius: 999px; cursor: pointer; }
+.mode button[aria-pressed="true"] { background: var(--glass-hi); color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+html:not([data-theme="light"]) .mode button[aria-pressed="true"] { background: rgba(255,255,255,.14); }
+@media (min-width: 1101px) {
+  .mode button { font-size: 0; width: 30px; height: 26px; padding: 0; display: inline-grid; place-items: center; }
+  .mode button::before { font-size: 13px; line-height: 1; }
+  .mode button[data-t="dark"]::before { content: "\263E"; }
+  .mode button[data-t="light"]::before { content: "\2600"; }
+}
+.navbtn:focus-visible, .mode button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 10px; }
+.navbtn:focus:not(:focus-visible) { outline: none; }
+/* menu button: three lines, only on phones */
+.navbtn { display: none; }
+@media (max-width: 1100px) {
+  /* phones, tablets and small laptops (Kyle, Dec 5): wordmark, "Book a call" in gold, three-line menu button.
+     The menu lowers out of the same glass bar and rises back into it; Orchestrator first. */
+  header.top { gap: 0 var(--s3); padding: 6px 6px 6px 18px; }
+  .top .book { order: 1; margin: 0; padding: 0 4px; min-height: 44px; background: none; color: var(--accent-bright); font-weight: 500; }
+  .top .book:hover { background: none; color: var(--accent); }
+  .navbtn { order: 2; display: inline-flex; flex-direction: column; justify-content: center; align-items: flex-end; gap: 5px; width: 44px; height: 44px; padding: 0 9px; background: none; border: 0; color: var(--ink); cursor: pointer; transition: color .3s; }
+  .navbtn i { display: block; height: 1.5px; border-radius: 2px; background: currentColor; transition: width .45s cubic-bezier(.2,.8,.2,1); }
+  .navbtn i:nth-child(1), .navbtn i:nth-child(3) { width: 22px; }
+  .navbtn i:nth-child(2) { width: 16px; }
+  .top.open .navbtn { color: var(--accent-bright); }
+  .top.open .navbtn i:nth-child(1), .top.open .navbtn i:nth-child(3) { width: 14px; }
+  .top.open .navbtn i:nth-child(2) { width: 22px; }
+
+  .top .links { order: 3; position: absolute; left: 0; right: 0; top: calc(100% - 1px); flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0;
+    padding: 6px 24px 18px 18px; border: 1px solid var(--glass-line); border-top: 0; border-radius: 0 0 18px 18px;
+    background: var(--bar) linear-gradient(to bottom, transparent, var(--sheen)); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+    box-shadow: 0 30px 60px rgba(0,0,0,.35), inset 1px 0 0 var(--edge-warm), inset -1px 0 0 var(--edge-cool);
+    clip-path: inset(0 0 100% 0); opacity: 0; visibility: hidden; transform: translateY(-6px);
+    transition: clip-path .55s cubic-bezier(.2,.8,.2,1), opacity .3s ease, transform .55s cubic-bezier(.2,.8,.2,1), visibility 0s linear .55s; }
+  .top.open .links { clip-path: inset(0 -40px -80px -40px); opacity: 1; visibility: visible; transform: none;
+    transition: clip-path .55s cubic-bezier(.2,.8,.2,1), opacity .3s ease, transform .55s cubic-bezier(.2,.8,.2,1), visibility 0s; }
+  .top.open::before { border-bottom-left-radius: 0; border-bottom-right-radius: 0; border-bottom-color: transparent; }
+  .links a { width: 100%; justify-content: flex-start; min-height: 46px; padding: 0; font: 500 1.5rem/1.25 var(--f-display); border: 0; white-space: normal;
+    opacity: 0; transform: translateY(-6px); transition: opacity .35s ease, transform .45s cubic-bezier(.2,.8,.2,1), color var(--t-fast) var(--ease); }
+  .top.open .links a { opacity: 1; transform: none; }
+  .links a[aria-current="page"] { color: var(--accent-bright); border: 0; }
+  .links a[href*="orchestrator."] { order: -1; }
+  /* each line arrives just after the one above it */
+  .top.open .links a[href*="orchestrator."] { transition-delay: .08s; }
+  .top.open .links a[href="/solutions/"] { transition-delay: .12s; }
+  .top.open .links a[href="/operating-systems/"] { transition-delay: .16s; }
+  .top.open .links a[href="/about/"] { transition-delay: .20s; }
+  .top.open .links a[href="/partners/"] { transition-delay: .24s; }
+  .top.open .links a[href="/case-studies/"] { transition-delay: .28s; }
+  .top.open .links a[href="/resources/"] { transition-delay: .32s; }
+  .top.open .links a[href*="clients."], .top.open .mode { transition-delay: .36s; }
+  /* last row, under a rule: Sign in, then the look switch */
+  .links a[href="/resources/"] { border-bottom: 1px solid var(--line); padding-bottom: 6px; min-height: 52px; }
+  .links a[href*="clients."] { order: 99; width: auto; flex: 1 1 auto; margin-top: var(--s2); font: 500 .95rem var(--f-body); color: var(--muted); min-height: 44px; }
+  .top .mode { order: 100; margin: var(--s2) 0 0; align-self: center; opacity: 0; transition: opacity .35s ease; }
+  .top.open .mode { opacity: 1; }
 }
 @media (max-width: 360px) {
-  /* smallest phones: tighten the wordmark so the button still fits beside it */
-  .brand { font-size: 12px; letter-spacing: .18em; }
-  .top .book { padding: 0 var(--s2); }
+  .brand { font-size: 11px; letter-spacing: .16em; }
+  header.top { padding-left: 14px; gap: 0 var(--s2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .top .links, .links a, .navbtn i, .top .mode { transition: none !important; }
 }
 
 /* section heading: small label, then the heading in ink */
@@ -64,13 +140,13 @@
 /* steps: numbered, no boxes */
 .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(165px, 100%), 1fr)); gap: var(--s5); margin-top: var(--s6); counter-reset: step; }
 .steps > div { position: relative; padding-top: var(--s5); border-top: 1px solid var(--accent); }
-.steps > div::before { counter-increment: step; content: counter(step, decimal-leading-zero); position: absolute; top: -11px; left: 0; background: var(--bg); padding-right: var(--s2); font: 400 .82rem var(--f-mono); color: var(--accent); }
-.band .steps > div::before { background: var(--deep); }
+.steps > div::before { counter-increment: step; content: counter(step, decimal-leading-zero); position: absolute; top: 8px; left: 0; font: 400 .82rem var(--f-mono); color: var(--accent); }
+.steps > div { padding-top: calc(var(--s5) + 14px); }
 .steps b { display: block; font-weight: 600; color: var(--ink); margin-bottom: var(--s2); }
 .steps p { font-size: .93rem; color: var(--muted); margin: 0; }
 
 /* bands */
-.band { background: var(--deep); border-block: 1px solid var(--line); margin-top: var(--s8); padding-block: var(--s7) var(--s8); }
+.band { background: transparent; border-block: 0; margin-top: var(--s8); padding-block: var(--s7) var(--s8); }
 .band > .wrap > section, .band > section { padding-top: 0; }
 
 /* footer */
@@ -81,8 +157,6 @@ footer .credit { font-size: .78rem; margin-top: var(--s3); max-width: 40em; }
 
 /* paper sections: the brand's warm light surfaces, for showing work and method */
 .paper, .cream { color: var(--paper-ink); }
-.paper { background: var(--paper); }
-.cream { background: var(--cream); }
 .paper .kicker, .cream .kicker { color: var(--paper-accent); }
 .paper .muted, .cream .muted, .paper p, .cream p { color: var(--paper-muted); }
 .paper h2, .paper h3, .cream h2, .cream h3, .paper b, .cream b { color: var(--paper-ink); }
@@ -98,10 +172,8 @@ footer .credit { font-size: .78rem; margin-top: var(--s3); max-width: 40em; }
 /* warmth pass (2026-11-24): a little texture, lamplight and motion, all from the brand's own colours.
    Kept light: nothing here changes a word or moves a section. */
 
-/* a faint paper grain, so the plum and the paper feel like material, not a screen */
-:root { --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .92 0 0 0 0 .8 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--grain); }
-.paper, .cream { background-image: var(--grain); }
+/* paper sections now sit on the same checked ground as the rest */
+.paper, .cream { background: transparent; }
 
 /* every section label starts with the plumb-bob diamond */
 .kicker::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: .75em; vertical-align: .12em; background: currentColor; transform: rotate(45deg); }
@@ -118,3 +190,14 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
   .plumb { animation: none; }
   .btn:hover { transform: none; }
 }
+
+/* glass cards (new look, Dec 5) */
+:is(.link-card) { background-image: var(--glass-sheen); border-radius: 22px; -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-shadow); }
+/* one layer only: a card inside a card is not glass again */
+:is(.link-card) :is(.link-card) { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+/* end glass */
+
+/* ---------- context art: calm decorative photos (Datum studies), never proof of work ---------- */
+.ctx-art { margin: var(--s4) 0 var(--s5); max-width: 760px; }
+.ctx-art img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-md); border: 1px solid var(--hair, var(--line)); }
+.ctx-art.gauge img { object-position: 58% 50%; }
