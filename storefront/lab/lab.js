@@ -6,7 +6,8 @@
    - a shine on the rim that faces the light (top left), and a faint one opposite.
    The panel shows a copy of the background through its own lens, so the bend works in
    Chrome, Safari and Firefox, and the words on top are never bent.
-   Nothing animates. Work happens on load, on resize, and when a setting changes. */
+   Nothing animates on its own. The scene stays still; when you scroll, each glass panel
+   shows the part of the scene behind it, so the glass slides over it and bends it. */
 (function () {
   var root = document.documentElement;
   var svgNS = 'http://www.w3.org/2000/svg';
@@ -16,8 +17,9 @@
   var fixed = [];
 
   var MATS = {
-    optical: { bezel: 20, refract: 15, chroma: 2.4, blur: 1.4, ior: 1.5, spec: .95, back: .35 },
-    satin:   { bezel: 30, refract: 11, chroma: 0,   blur: 9,   ior: 1.45, spec: .55, back: .22 }
+    optical: { bezel: 22, refract: 18, chroma: 2.6, blur: 1.2, ior: 1.5,  spec: 1,   back: .5 },
+    satin:   { bezel: 34, refract: 14, chroma: 1.6, blur: 8,   ior: 1.45, spec: .9,  back: .45 },
+    drop:    { bezel: 999, refract: 34, chroma: 3,  blur: .4,  ior: 1.5,  spec: 1,   back: .7 }
   };
 
   /* ---------- settings ---------- */
@@ -26,7 +28,7 @@
   function sync() {
     each('[data-t]', function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-t') === (light() ? 'light' : 'dark') ? 'true' : 'false'); });
     each('[data-quiet]', function (b) { b.setAttribute('aria-pressed', root.hasAttribute('data-quiet') ? 'true' : 'false'); });
-    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', light() ? '#f3eeeb' : '#120c15');
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', light() ? '#f2e8ed' : '#1d1325');
   }
   document.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('[data-t]');
@@ -39,48 +41,45 @@
   function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
 
-  /* ---------- the ground: large, still, curved surfaces ---------- */
-  // one curved wall: it comes in from the page edge, bows toward the middle and goes back out,
-  // so no cut end ever shows. "f" is how far in it reaches, "w" how thick the wall looks.
-  function arch(W, y0, h, f, w, left) {
-    var o = W + 80;
-    function X(x) { return left ? W - x : x; }
-    function curve(ax) { return [X(o), y0, X(ax), y0 + h * .14, X(ax), y0 + h * .86, X(o), y0 + h]; }
-    var a = curve(W * f), b = curve(W * (f + w));
-    var fill = 'M' + a[0] + ' ' + a[1] + ' C' + a.slice(2).join(' ') + ' C' + [b[4], b[5], b[2], b[3], b[0], b[1]].join(' ') + 'Z';
-    var edge = 'M' + a[0] + ' ' + a[1] + ' C' + a.slice(2).join(' ');
-    var apex = .25 * o + .75 * W * f, apexB = .25 * o + .75 * W * (f + w);
-    return { fill: fill, edge: edge, gx1: X(apex), gx2: X(apexB), y: y0, h: h };
-  }
+  /* ---------- the ground: one still scene the size of the screen ----------
+     A broad satin ribbon folds across the screen from the lower left to the upper right, with a
+     second fold in the lower right corner (after the reference lab Kyle had made, Dec 5).
+     The fills stay dark (or light) enough that every word passes AA over any part of them;
+     only the thin edge lines are bright. The scene never moves; the glass slides over it. */
   function groundSVG(W, H, lt) {
     var P = lt
-      ? { top: '#f6f2ef', bot: '#efe8ea', lit: '#fffdfb', mid: '#f3ecef', dark: '#e3d8e3', edge: '#cfae72', edgeOp: .8, gloss: '#ffffff', glossOp: .95 }
-      : { top: '#140d18', bot: '#100a12', lit: '#44274c', mid: '#2d1835', dark: '#150c19', edge: '#e6c891', edgeOp: .62, gloss: '#f6e7c8', glossOp: .16 };
-    var S = Math.max(1000, Math.round(innerHeight * 1.25)), out = [], gr = [], n = 0;
-    var narrow = W < 700;
-    for (var y0 = -S * .25, k = 0; y0 < H; y0 += S * .78, k++) {
-      var left = lt ? (k % 2 === 0) : (k % 2 === 1);
-      // dark: tall plum walls standing at the sides. light: broader, shallower porcelain folds.
-      var f = lt ? (narrow ? .8 : .66) : (narrow ? .8 : .62), w = narrow ? .16 : (lt ? .22 : .2), h = lt ? S * 1.0 : S * 1.15;
-      var walls = [[arch(W, y0, h, f, w, left), 1], [arch(W, y0 + h * .06, h * .9, f + w + .015, w * .7, left), .75]];
-      walls.forEach(function (pair) {
-        var r = pair[0], id = 'g' + (n++);
-        gr.push('<linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="' + r.gx1 + '" y1="0" x2="' + r.gx2 + '" y2="0">' +
-          '<stop offset="0" stop-color="' + P.lit + '"/><stop offset=".3" stop-color="' + P.mid + '"/><stop offset="1" stop-color="' + P.dark + '"/></linearGradient>' +
-          '<linearGradient id="' + id + 'e" gradientUnits="userSpaceOnUse" x1="0" y1="' + r.y + '" x2="0" y2="' + (r.y + r.h) + '">' +
-          '<stop offset=".05" stop-color="' + P.edge + '" stop-opacity="0"/><stop offset=".4" stop-color="' + P.edge + '" stop-opacity="' + P.edgeOp + '"/><stop offset=".95" stop-color="' + P.edge + '" stop-opacity="0"/></linearGradient>');
-        out.push('<path d="' + r.fill + '" fill="url(#' + id + ')" opacity="' + pair[1] + '"/>' +
-          '<path d="' + r.edge + '" fill="none" stroke="' + P.gloss + '" stroke-opacity="' + P.glossOp + '" stroke-width="8"/>' +
-          '<path d="' + r.edge + '" fill="none" stroke="url(#' + id + 'e)" stroke-width="1.5"/>');
-      });
+      ? { bg: ['#f8f0f1', '#ece2ea', '#dccfdc'], fold: ['#d5c5d6', '#e6d9e5', '#fdf7f5', '#fff8f2', '#d8cad9'],
+          under: ['#fdf7f5', '#e6d9e5', '#d5c5d6', '#d5c5d6'], edge: ['#ffffff', '#fdf7f5', '#ffffff', '#cdb9cf'], glow: '#f8f0f1' }
+      : { bg: ['#2b1d34', '#1a1022', '#100b15'], fold: ['#100b15', '#4a2c58', '#6a4579', '#6a4579', '#2e1c3d'],
+          under: ['#6a4579', '#4a2c58', '#100b15', '#160d20'], edge: ['#e6b5e6', '#9e6ca6', '#e6b5e6', '#5f3a70'], glow: '#2b1d34' };
+    var narrow = W < 700, sx = W / 768, sy = H / 860;
+    function p(d) { // scale the 768 x 860 drawing to this screen
+      return d.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g, function (_, x, y) { return (x * sx).toFixed(1) + ' ' + (y * sy).toFixed(1); });
     }
-    return '<svg xmlns="' + svgNS + '" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">' +
-      '<defs><linearGradient id="bg" x2="0" y2="1"><stop offset="0" stop-color="' + P.top + '"/><stop offset="1" stop-color="' + P.bot + '"/></linearGradient>' + gr.join('') + '</defs>' +
-      '<rect width="100%" height="100%" fill="url(#bg)"/>' + out.join('') + '</svg>';
+    // on a phone the ribbon moves down and right, so the words at the top sit on quiet ground
+    var main = narrow
+      ? 'M-40 640 C115 700 258 640 407 560 C554 470 623 400 807 330 L807 420 C620 430 508 530 371 610 C205 700 94 740 -40 700Z'
+      : 'M-40 477 C115 565 258 476 407 365 C554 255 623 175 807 110 L807 222 C620 229 508 357 371 455 C205 571 94 628 -40 561Z';
+    var mainEdge = narrow ? 'M-40 640 C115 700 258 640 407 560 C554 470 623 400 807 330' : 'M-40 477 C115 565 258 476 407 365 C554 255 623 175 807 110';
+    var under = narrow ? 'M-40 700 C94 740 205 700 371 610 C508 530 620 430 807 420 L807 860H-40Z' : 'M-40 561 C94 628 205 571 371 455 C508 357 620 229 807 222 L807 860H-40Z';
+    function stops(a, at) { return a.map(function (c, i) { return '<stop offset="' + at[i] + '" stop-color="' + c + '"/>'; }).join(''); }
+    return '<svg xmlns="' + svgNS + '" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '"><defs>' +
+      '<linearGradient id="bg" x2="1" y2="1">' + stops(P.bg, [0, .65, 1]) + '</linearGradient>' +
+      '<linearGradient id="fold" x1=".1" y1=".25" x2=".77" y2=".8">' + stops(P.fold, [0, .48, .74, .84, 1]) + '</linearGradient>' +
+      '<linearGradient id="under" x2=".5" y2="1">' + stops(P.under, [0, .17, .7, 1]) + '</linearGradient>' +
+      '<linearGradient id="edge" x2="1" y2=".8">' + stops(P.edge, [0, .45, .66, 1]) + '</linearGradient>' +
+      '<radialGradient id="glow" cx=".2" cy=".16" r=".72"><stop stop-color="' + P.glow + '" stop-opacity=".9"/><stop offset="1" stop-color="' + P.glow + '" stop-opacity="0"/></radialGradient>' +
+      '</defs><rect width="100%" height="100%" fill="url(#bg)"/>' +
+      '<path d="' + p(main) + '" fill="url(#fold)"/>' +
+      '<path d="' + p(mainEdge) + '" fill="none" stroke="url(#edge)" stroke-width="1.6"/>' +
+      '<path d="' + p(under) + '" fill="url(#under)" opacity=".6"/>' +
+      '<path d="' + p('M768 586 C670 595 552 656 447 806 L420 860H768Z') + '" fill="url(#fold)"/>' +
+      '<path d="' + p('M768 586 C670 595 552 656 447 806') + '" fill="none" stroke="url(#edge)" stroke-width="3.5"/>' +
+      '<path d="' + p('M768 702 C646 690 559 735 488 860H768Z') + '" fill="url(#under)"/>' +
+      '<rect width="100%" height="100%" fill="url(#glow)"/></svg>';
   }
   function paintGround() {
-    ground.style.height = '0px';
-    var W = root.clientWidth, H = Math.max(document.body.scrollHeight, innerHeight);
+    var W = root.clientWidth, H = innerHeight;
     G.w = W; G.h = H;
     G.url = 'url("data:image/svg+xml,' + encodeURIComponent(groundSVG(W, H, light())) + '")';
     ground.style.height = H + 'px';
@@ -179,6 +178,8 @@
 
   function glass(el, n) {
     var kind = el.classList.contains('optical') ? 'optical' : 'satin', o = MATS[kind];
+    if (el.classList.contains('drop')) kind = 'drop';
+    o = MATS[kind];
     var nested = el.parentElement && el.parentElement.closest('.mat');
     var rc = el.getBoundingClientRect(); if (rc.width < 4 || rc.height < 4 || getComputedStyle(el).display === 'none') return;
     var W = rc.width, H = rc.height;
@@ -196,16 +197,18 @@
       defs.appendChild(filterEl(id, mp));
       bg.style.cssText = 'left:' + (-m) + 'px;top:' + (-m) + 'px;width:' + (W + 2 * m) + 'px;height:' + (H + 2 * m) + 'px;' +
         'background-image:' + G.url + ';background-size:' + G.w + 'px ' + G.h + 'px;' +
-        'filter:url(#' + id + ') blur(' + o.blur + 'px) saturate(' + (kind === 'optical' ? 1.25 : 1.1) + ');';
+        'filter:url(#' + id + ') blur(' + o.blur + 'px) saturate(' + (kind === 'satin' ? 1.1 : 1.25) + ');';
       var entry = { el: el, bg: bg, m: m };
       place(entry);
-      if (el.hasAttribute('data-fixed')) fixed.push(entry);
+      fixed.push(entry);
     }
     el.classList.add('lit');
   }
   function place(e) {
+    // the scene is fixed to the screen, so each panel shows the part of it that is behind it right now
     var rc = e.el.getBoundingClientRect();
-    e.bg.style.backgroundPosition = (-(rc.left + scrollX - e.m)) + 'px ' + (-(rc.top + scrollY - e.m)) + 'px';
+    if (rc.bottom < -e.m || rc.top > innerHeight + e.m) return;   // off screen: nothing to redraw
+    e.bg.style.backgroundPosition = (-(rc.left - e.m)) + 'px ' + (-(rc.top - e.m)) + 'px';
   }
 
   var busy = false;

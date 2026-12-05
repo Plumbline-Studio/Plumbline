@@ -7,18 +7,18 @@
 :root {
   color-scheme: dark;
   /* dark: obsidian and plum, champagne light */
-  --ground: #120c15;
-  --ink: #f4eee7;
-  --muted: #cbc0cf;
-  --accent: #e0c48f;          /* champagne, for small text and lines */
-  --btn: #dcc08b; --on-btn: #1b1218;
+  --ground: #1d1325;          /* dark plum, not black (Kyle, Dec 4) */
+  --ink: #f9f3f0;
+  --muted: #e4dae6;
+  --accent: #e7c58c;          /* champagne, for small text and lines */
+  --btn: #d9b575; --on-btn: #251922;
   --hair: rgba(255,255,255,.14);
   --focus: #f1d9a8;
 
-  --opt-tint: rgba(28,16,32,.38);
-  --sat-tint: rgba(26,15,30,.48);
-  --can-fill: rgba(22,14,26,.95);
-  --solid-fill: #1f1424;
+  --opt-tint: rgba(29,19,37,.36);
+  --sat-tint: rgba(29,19,37,.46);
+  --can-fill: rgba(29,19,37,.95);
+  --solid-fill: #2a1d32;
 
   --spec: 255,248,236;        /* colour of the light that catches the rim */
   --shade: rgba(0,0,0,.5);
@@ -30,18 +30,18 @@
 html[data-theme="light"] {
   color-scheme: light;
   /* light: porcelain and champagne, plum shadows */
-  --ground: #f3eeeb;
-  --ink: #2a1d31;
-  --muted: #55485d;
-  --accent: #71541f;
-  --btn: #8a6a35; --on-btn: #ffffff;
+  --ground: #f2e8ed;
+  --ink: #26172e;
+  --muted: #4c4052;
+  --accent: #6e4a1a;
+  --btn: #d3aa66; --on-btn: #21151f;
   --hair: rgba(60,35,75,.14);
   --focus: #5b3d6c;
 
-  --opt-tint: rgba(255,252,249,.42);
-  --sat-tint: rgba(255,252,250,.66);
-  --can-fill: rgba(253,251,249,.96);
-  --solid-fill: #fbf8f6;
+  --opt-tint: rgba(255,250,247,.42);
+  --sat-tint: rgba(255,250,247,.62);
+  --can-fill: rgba(253,250,250,.96);
+  --solid-fill: #f7eff3;
 
   --spec: 255,255,255;
   --shade: rgba(70,40,90,.16);
@@ -56,8 +56,8 @@ body { margin: 0; color: var(--ink); font: 400 17px/1.6 Inter, system-ui, sans-s
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 
-/* the ground: still, curved surfaces drawn once by lab.js to the size of the page */
-.ground { position: absolute; left: 0; top: 0; width: 100%; z-index: -1; pointer-events: none; background: var(--ground); }
+/* the ground: one still scene the size of the screen. It never scrolls; the glass moves over it. */
+.ground { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; z-index: -1; pointer-events: none; background: var(--ground) no-repeat; }
 
 /* ---------- layout ---------- */
 .nav { position: fixed; z-index: 10; top: 14px; left: 50%; transform: translateX(-50%); width: min(1160px, calc(100% - 28px));
@@ -123,7 +123,7 @@ h3 { font-size: 24px; line-height: 1.2; }
 .mat > :not(.m-layer) { position: relative; z-index: 1; }
 .m-layer { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
 .m-lens { overflow: hidden; z-index: -3; }
-.m-bg { position: absolute; background-repeat: no-repeat; will-change: auto; }
+.m-bg { position: absolute; background-repeat: no-repeat; background-color: var(--ground); }
 .m-tint { z-index: -2; }
 .m-spec { z-index: -1; background-size: 100% 100%; mix-blend-mode: screen; }
 .m-rim { z-index: 0; }
@@ -131,12 +131,12 @@ h3 { font-size: 24px; line-height: 1.2; }
 /* Optical Glass: clear, strong bend at the rim, light tint, a coloured split on the far edges */
 .optical { border-radius: var(--r-opt); box-shadow: 0 1px 2px var(--drop-a), 0 10px 26px -14px var(--drop-b); }
 .optical > .m-tint { background: var(--opt-tint); }
-.optical > .m-rim { box-shadow: inset 0 0 0 1px rgba(var(--spec), .14), inset 0 -10px 18px -14px var(--shade); }
+.optical > .m-rim { box-shadow: inset 0 0 0 1px rgba(var(--spec), .26), inset 0 -10px 18px -14px var(--shade); }
 
 /* Satin Glass: thicker diffusion, gentler bend, more tint so text reads easily */
 .satin { border-radius: var(--r-sat); box-shadow: 0 2px 4px var(--drop-a), 0 30px 56px -28px var(--drop-b); }
 .satin > .m-tint { background: var(--sat-tint); }
-.satin > .m-rim { box-shadow: inset 0 0 0 1px rgba(var(--spec), .10), inset 0 -22px 34px -28px var(--shade); }
+.satin > .m-rim { box-shadow: inset 0 0 0 1px rgba(var(--spec), .22), inset 0 -22px 34px -28px var(--shade); }
 
 /* Quiet Canvas: solid, still, no bend, no shine */
 .quiet { border-radius: var(--r-can); background: var(--can-fill); box-shadow: 0 0 0 1px var(--hair), 0 18px 40px -30px var(--drop-b); }
@@ -169,3 +169,16 @@ html[data-solid] .mat { box-shadow: 0 0 0 2px var(--ink) !important; }
   .mobile-ctrls { display: flex !important; }
 }
 .mobile-ctrls { display: none; gap: 10px; flex-wrap: wrap; margin-top: 26px; }
+
+/* a glass drop in the hero: pure material, no words. It scrolls with the page, so it slides
+   over the still ribbon behind it and bends it. Hidden from screen readers. */
+.hero { position: relative; }
+.drop { position: absolute; z-index: -1; right: -200px; top: 40px; width: 210px; height: 210px; border-radius: 50%;
+  box-shadow: 0 30px 50px -24px var(--drop-b); }
+.drop.small { width: 64px; height: 64px; right: -10px; top: 18px; }
+.drop > .m-tint { background: transparent; }
+.drop > .m-rim { box-shadow: inset 0 0 0 1px rgba(var(--spec), .3), inset -10px -14px 24px -12px var(--shade); }
+html[data-theme="light"] .m-rim { box-shadow: inset 0 0 0 1px rgba(110,70,120,.20), inset 0 -18px 30px -26px var(--shade); }
+html[data-quiet] .drop, html[data-solid] .drop { display: none; }
+@media (max-width: 1200px) { .drop { right: 0; top: -40px; width: 150px; height: 150px; } .drop.small { display: none; } }
+@media (max-width: 860px) { .drop { width: 96px; height: 96px; right: 4px; top: -36px; } }
