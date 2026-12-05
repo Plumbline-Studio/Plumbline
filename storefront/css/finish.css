@@ -90,3 +90,6 @@ header.top { width: min(1200px, calc(100% - var(--gutter))); }
 @media (min-width: 600px) and (max-width: 859px) {
   .fixes > :last-child:nth-child(odd), .work > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
+
+/* hero and section intros: keep lines short enough to read in one sweep */
+.lede, .hero p.lede, .hero .lede { max-width: 34em; }
