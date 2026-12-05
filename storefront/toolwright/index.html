@@ -75,12 +75,12 @@
   ol.six li{counter-increment:six; padding:var(--s3) 0 var(--s3) 36px; position:relative; border-top:1px solid var(--line); max-width:40em;}
   ol.six li:first-child{border-top:0;}
   ol.six li::before{content:counter(six); position:absolute; left:0; top:var(--s3); font:400 .85rem/1.9 var(--f-mono); color:var(--accent);}
-  .guide{display:grid; grid-template-columns:auto minmax(0,1fr); gap:var(--s5); align-items:center; background:var(--paper); color:var(--paper-ink); border-radius:var(--r-md); padding:var(--s6);}
+  .guide{display:grid; grid-template-columns:auto minmax(0,1fr); gap:var(--s5); align-items:center; background:var(--surface); border:1px solid var(--glass-line); color:var(--paper-ink); border-radius:var(--r-md); padding:var(--s6);}
   .guide .doc{width:92px; height:118px; background:var(--cream); border:1px solid var(--paper-line); border-radius:4px; box-shadow:4px 4px 0 var(--paper-line); display:flex; flex-direction:column; justify-content:flex-end; padding:10px; font:500 .8rem/1.2 var(--f-display); color:var(--paper-ink);}
   .guide .doc span{font:400 .6rem var(--f-mono); color:var(--paper-accent); margin-top:4px;}
   .guide h2{margin-bottom:var(--s2);}
   .guide p{color:var(--paper-muted); margin:0 0 var(--s4);}
-  .guide .cta{background:var(--paper-ink); color:var(--cream);}
+  .guide .cta{background:var(--accent); color:var(--on-accent);}
   @media (max-width:520px){ .guide{grid-template-columns:1fr;} }
   .gform{display:grid; gap:var(--s3); max-width:30em;}
   .gform label{display:grid; gap:4px; font-size:.9rem; font-weight:600; color:var(--paper-ink);}
@@ -107,9 +107,9 @@
   footer .area{font-size:.82rem; margin-top:var(--s2);}
 
 /* glass cards (new look, Dec 5) */
-:is(.price) { background-image: var(--glass-sheen); border-radius: 22px; -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-shadow); }
+:is(.price, .guide) { background-image: var(--glass-sheen); border-radius: 22px; -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-shadow); }
 /* one layer only: a card inside a card is not glass again */
-:is(.price) :is(.price) { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+:is(.price, .guide) :is(.price, .guide) { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
 /* end glass */
 </style>
 <script type="application/ld+json">

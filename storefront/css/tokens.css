@@ -36,7 +36,7 @@
 
   /* the old light "paper" sections now sit on the same ground as the rest */
   --paper: transparent;
-  --cream: rgba(255,255,255,.04);
+  --cream: rgba(255,255,255,.07);
   --paper-ink: var(--ink);
   --paper-muted: var(--muted);
   --paper-line: var(--line);
