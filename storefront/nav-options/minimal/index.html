@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Minimal phone menu options · Plumbline Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/site.css">
+<style>
+  body{margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 var(--f-body);}
+  .opt{border-bottom:6px solid var(--deep); min-height:600px; position:relative; overflow:hidden;}
+  .tag{font:400 .75rem var(--f-mono); letter-spacing:.12em; text-transform:uppercase; color:var(--on-accent); background:var(--accent); padding:6px 16px;}
+  .bar{display:flex; align-items:center; gap:18px; padding:20px 20px;}
+  .bar .brand{margin-right:auto; font-size:12px; letter-spacing:.18em;}
+  .word{background:none; border:0; padding:10px 0; color:var(--ink); font:500 .8rem var(--f-mono); letter-spacing:.16em; text-transform:uppercase;}
+  .icon{background:none; border:0; padding:14px 2px; color:var(--ink); display:inline-flex; flex-direction:column; gap:6px;}
+  .icon i{display:block; width:22px; height:1.5px; background:currentColor;}
+  .icon i:last-child{width:14px; margin-left:auto;}
+  .call{color:var(--accent-bright); text-decoration:none; font:500 .88rem var(--f-body); padding:10px 0;}
+  .hero{padding:36px 20px;}
+  .hero .k{font:400 .78rem var(--f-mono); letter-spacing:.16em; text-transform:uppercase; color:var(--accent); margin:0 0 14px;}
+  .hero h1{font:500 2.3rem/1.12 var(--f-display); margin:0 0 16px;}
+  .hero p{color:var(--muted); font-size:1.1rem; margin:0;}
+  .list{padding:20px 20px 28px;}
+  .list a{display:block; padding:9px 0; color:var(--ink); text-decoration:none; font:500 1.6rem/1.25 var(--f-display);}
+  .list a.cur{color:var(--accent-bright);}
+  .list .foot{display:flex; justify-content:space-between; margin-top:28px; padding-top:18px; border-top:1px solid var(--line);}
+  .list .foot a{font:500 .95rem var(--f-body); padding:6px 0;}
+  .list .foot a.gold{color:var(--accent-bright);}
+  .list .foot a.dim{color:var(--muted);}
+</style>
+</head>
+<body>
+
+<section class="opt" id="m1">
+  <div class="tag">A · Just the word Menu</div>
+  <div class="bar"><a class="brand" href="#">Plumbline <b>Studio</b></a><button class="word">Menu</button></div>
+  <div class="hero"><p class="k">◆ Build partner for EOS Implementers</p><h1>You teach the system. I build what it's missing.</h1><p>Your clients keep hitting walls that aren't about people. A tool is missing.</p></div>
+</section>
+
+<section class="opt" id="m2">
+  <div class="tag">B · Just a small icon</div>
+  <div class="bar"><a class="brand" href="#">Plumbline <b>Studio</b></a><button class="icon" aria-label="Menu"><i></i><i></i></button></div>
+  <div class="hero"><p class="k">◆ Build partner for EOS Implementers</p><h1>You teach the system. I build what it's missing.</h1><p>Your clients keep hitting walls that aren't about people. A tool is missing.</p></div>
+</section>
+
+<section class="opt" id="m3">
+  <div class="tag">C · Book a call + small icon</div>
+  <div class="bar"><a class="brand" href="#">Plumbline <b>Studio</b></a><a class="call" href="#">Book a call</a><button class="icon" aria-label="Menu"><i></i><i></i></button></div>
+  <div class="hero"><p class="k">◆ Build partner for EOS Implementers</p><h1>You teach the system. I build what it's missing.</h1><p>Your clients keep hitting walls that aren't about people. A tool is missing.</p></div>
+</section>
+
+<section class="opt" id="mo">
+  <div class="tag">What opens (same for A, B and C)</div>
+  <div class="bar"><a class="brand" href="#">Plumbline <b>Studio</b></a><button class="word">Close</button></div>
+  <nav class="list">
+    <a href="#">Solutions</a>
+    <a class="cur" href="#">Operating Systems</a>
+    <a href="#">Proof</a>
+    <a href="#">How we work</a>
+    <a href="#">Resources</a>
+    <a href="#">Orchestrator</a>
+    <a href="#">About</a>
+    <div class="foot"><a class="gold" href="#">Book a call</a><a class="dim" href="#">Sign in</a></div>
+  </nav>
+</section>
+
+</body>
+</html>
