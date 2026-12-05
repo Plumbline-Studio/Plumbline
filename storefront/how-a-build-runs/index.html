@@ -182,6 +182,7 @@
 </style>
 <link rel="stylesheet" href="/css/finish.css">
 <link rel="stylesheet" href="/css/datum.css">
+<link rel="stylesheet" href="/css/build.css">
 <script src="/js/datum.js" defer></script>
 </head>
 <body>
@@ -195,122 +196,115 @@
   <div class="plumb" aria-hidden="true"><div class="line"></div><div class="bob"></div></div>
   <p class="kicker">How a build runs</p>
   <h1>What to expect,<br>step by step.</h1>
-  <p class="lede">Every build follows the same path, from the first call to the month after handover. Each step below says what happens, what you get, and shows a real example from a real project, with client details blurred. If your Visionary, your EOS Implementer or an advisor sent you here, it works the same way. Want a head start? <a href="https://orchestrator.plumblinestudio.dev/?eos=on">The Orchestrator</a> maps what is stuck before we talk, for free. Not sure what to build? <a href="/solutions/">See the list of problems I fix</a>.</p>
-  <a class="cta" href="https://calendly.com/plumblinestudio/30min" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/plumblinestudio/30min'});return false;}">Book the free 30-minute call</a>
+  <p class="lede">Every build follows the same path, from the first call to the month after handover.</p>
+  <div class="btns"><a class="cta btn" href="https://orchestrator.plumblinestudio.dev/?eos=on">Show me what's stuck</a><a class="cta ghost btn" href="https://calendly.com/plumblinestudio/30min" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/plumblinestudio/30min'});return false;}">Book the free 30-minute call</a></div>
   <span class="subcta">Prefer email? <a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a></span>
+  <span class="subcta">Talk it through → Get a map and a plan → If it needs building, we talk. The <a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a> is free. Not sure what to build? <a href="/solutions/">See the problems I fix</a>.</span>
 </header>
 </div>
 
-<section class="wrap" id="steps">
+<main class="wrap build-page">
 
-  <div class="stage" id="call">
-    <span class="num">01</span>
-    <div>
-      <h3>A free 30-minute call</h3>
-      <p>You describe the work that eats your week. I ask how it runs today, who touches it, and what it costs you when it goes wrong.</p>
+<section id="steps">
+  <p class="kicker">The path</p>
+  <h2>Nine steps, in order.</h2>
+  <ol class="journey">
+
+    <li id="call">
+      <h3><span class="n">01</span>A free 30-minute call</h3>
+      <p class="point">You describe the work that eats your week.</p>
       <p class="get"><b>You get:</b> a straight answer on whether it's worth fixing, and whether I'm the right person to fix it.</p>
-    </div>
-  </div>
+      <details class="more"><summary>What I ask on the call</summary><p>I ask how it runs today, who touches it, and what it costs you when it goes wrong.</p></details>
+    </li>
 
-  <div class="stage" id="diagnostic">
-    <span class="num">02</span>
-    <div>
-      <h3>The diagnostic</h3>
+    <li id="diagnostic">
+      <h3><span class="n">02</span>The diagnostic</h3>
       <p class="price">$500 to $2,000 · credited toward the build</p>
-      <p>I map how the work moves today and where time and money leak. I also check what your tools can already do. I write down what was decided and what is still open, so nothing said in a meeting is lost.</p>
+      <p class="point">I map how the work moves today and where time and money leak.</p>
       <p class="get"><b>You get:</b> a written verdict and the first fixes in order, with what each one is worth. It's yours to keep, whether or not we build.</p>
-    </div>
-  </div>
+      <details class="more"><summary>What else I check</summary><p>I also check what your tools can already do. I write down what was decided and what is still open, so nothing said in a meeting is lost.</p></details>
+    </li>
 
-  <div class="stage" id="done">
-    <span class="num">03</span>
-    <div>
-      <h3>One page defines "done"</h3>
-      <p>Before the build starts, we agree a short list of conditions, each one either true or not, and a fixed price. New ideas that come up mid-build are parked and quoted separately, so the price doesn't drift.</p>
-      <p class="get"><b>You get:</b> the list and the quote. Most case studies on this site show their list as it stands today, with what's still open marked open. <a href="/case-studies/stipend-automation/">See one →</a></p>
-    </div>
-  </div>
+    <li id="done">
+      <h3><span class="n">03</span>One page defines "done"</h3>
+      <p class="point">Before the build starts, we agree a short list of conditions, each one either true or not, and a fixed price.</p>
+      <p>New ideas that come up mid-build are parked and quoted separately, so the price doesn't drift.</p>
+      <p class="get"><b>You get:</b> the list and the quote.</p>
+      <details class="more"><summary>See a real list</summary><p>Most case studies on this site show their list as it stands today, with what's still open marked open. <a href="/case-studies/stipend-automation/">See one →</a></p></details>
+    </li>
 
-  <div class="stage" id="money">
-    <span class="num">04</span>
-    <div>
-      <h3>Quote and payment</h3>
-      <p>Each step is priced before it starts: the diagnostic, then the build at the price on the one-page scope. A build is paid half to start and half when it's done. If an EOS Implementer brings me in, they can pay, or their client can pay me directly. Changes are quoted in writing and approved before work starts. Outside costs, like hosting or paid services, are named in the scope and paid by you directly.</p>
+    <li id="money">
+      <h3><span class="n">04</span>Quote and payment</h3>
+      <p class="point">Each step is priced before it starts: the diagnostic, then the build at the price on the one-page scope.</p>
+      <ul class="terms">
+        <li class="key">A build is paid half to start and half when it's done.</li>
+        <li>If an EOS Implementer brings me in, they can pay, or their client can pay me directly.</li>
+        <li>Changes are quoted in writing and approved before work starts.</li>
+        <li>Outside costs, like hosting or paid services, are named in the scope and paid by you directly.</li>
+      </ul>
       <p class="get"><b>You get:</b> no surprises on the invoice, because there's nothing on it you didn't approve first.</p>
-    </div>
-  </div>
+    </li>
 
-  <div class="stage" id="map">
-    <span class="num">05</span>
-    <div>
-      <h3>The working map</h3>
-      <p>Every project goes the same way. A person must say yes three times: is it worth building, is the plan written first, and is it ready to go live. The map shows where your project is at any moment.</p>
-      <figure><a href="img/lifecycle.jpg"><img src="img/lifecycle.jpg" alt="The Plumbline project path: plan, a yes that it is worth building, set up, a yes that the plan is written, build, a yes that it is ready, then live." loading="lazy"></a><figcaption>The path every project follows, left to right: plan, a yes that it is worth building, set up, a yes that the plan is written, build, a yes that it is ready, then live. Each column is that step's checklist. Click to enlarge.</figcaption></figure>
-    </div>
-  </div>
+    <li id="map">
+      <h3><span class="n">05</span>The working map</h3>
+      <p class="point">Every project goes the same way. A person must say yes three times: is it worth building, is the plan written first, and is it ready to go live.</p>
+      <figure class="fig reach"><a href="img/lifecycle.jpg"><img src="/img/build/lifecycle-1600.webp" srcset="/img/build/lifecycle-800.webp 800w, /img/build/lifecycle-1600.webp 1600w" sizes="(min-width: 900px) 1080px, 100vw" width="1600" height="574" alt="The Plumbline project path, left to right: plan, a yes that it is worth building, set up, a yes that the plan is written, build, a yes that it is ready, then live. Each yes is a gold diamond, and each column is that step's checklist." loading="lazy"></a><figcaption>The gold diamonds are the three yeses. Each column is that step’s checklist.</figcaption></figure>
+    </li>
 
-  <div class="stage" id="demo">
-    <span class="num">06</span>
-    <div>
-      <h3>A demo, where it helps</h3>
-      <p>When it's useful and we've agreed it in the scope, you see a working demo with sample data early, so decisions get made on something you can click, not a description. Not every build needs one.</p>
-      <figure><a href="img/motors-funnel.jpg"><img src="img/motors-funnel.jpg" alt="A funnel map for a dealership app: how a dealer finds it, tries the demo on their own, picks add-ons and starts." loading="lazy"></a><figcaption>Planning a demo for a dealership app: how a dealer finds it, tries the demo on their own, picks add-ons and sees a public quote, then either starts straight away or books a 20-minute review. Click to enlarge.</figcaption></figure>
-    </div>
-  </div>
+    <li id="demo">
+      <h3><span class="n">06</span>A demo, where it helps</h3>
+      <p class="point">When it's useful and we've agreed it in the scope, you see a working demo with sample data early, so decisions get made on something you can click, not a description. Not every build needs one.</p>
+      <figure class="fig reach"><a href="img/motors-funnel.jpg"><img src="/img/build/motors-funnel-1600.webp" srcset="/img/build/motors-funnel-800.webp 800w, /img/build/motors-funnel-1600.webp 1600w" sizes="(min-width: 900px) 1080px, 100vw" width="1600" height="458" alt="Planning a demo for a dealership app: how a dealer finds it, tries the demo on their own, picks add-ons and sees a public quote, then either starts straight away or books a 20-minute review." loading="lazy"></a><figcaption>Planning a demo for a dealership app, from the first look to the start.</figcaption></figure>
+    </li>
 
-  <div class="stage" id="build">
-    <span class="num">07</span>
-    <div>
-      <h3>Build and verify, and how AI is used</h3>
-      <p>The schedule is the one agreed with the price, with your review time and any outside dependencies counted in. AI does a lot of the drafting, checking and record-keeping; every change still passes the same automated checks and a person's review before it's merged. Nothing is sent, published or paid in your name by an AI. You get a short written status note every week.</p>
-      <figure><a href="img/system-map.jpg"><img src="img/system-map.jpg" alt="The studio's system map: capture, intake workers, a shared record, build workers, quality gates, ship, oversight, and a person at the end." loading="lazy"></a><figcaption>How the studio runs, left to right: notes and messages are captured, AI workers file them into one shared record, build workers draft the changes, automated checks and a second AI review them, and a person merges. Click to enlarge. <a href="/case-studies/ai-staff/">More on the AI staff →</a></figcaption></figure>
-    </div>
-  </div>
+    <li id="build">
+      <h3><span class="n">07</span>Build and verify, and how AI is used</h3>
+      <p class="point">Nothing is sent, published or paid in your name by an AI.</p>
+      <p>AI does a lot of the drafting, checking and record-keeping; every change still passes the same automated checks and a person's review before it's merged.</p>
+      <p>The schedule is the one agreed with the price, with your review time and any outside dependencies counted in. You get a short written status note every week.</p>
+      <figure class="fig reach"><a href="img/system-map.jpg"><img src="/img/build/system-map-1600.webp" srcset="/img/build/system-map-800.webp 800w, /img/build/system-map-1600.webp 1600w" sizes="(min-width: 900px) 1080px, 100vw" width="1600" height="684" alt="The studio's system map, left to right: recordings, mail and calendar are captured, AI workers file them into one shared record, build workers draft changes, automated checks and a second AI review them, and the changes go out from there." loading="lazy"></a><figcaption>How the studio runs, left to right. At the end, a person merges. <a href="/case-studies/ai-staff/">More on the AI staff →</a></figcaption></figure>
+    </li>
 
-  <div class="stage" id="handover">
-    <span class="num">08</span>
-    <div>
-      <h3>Handover</h3>
-      <p>It has to work before you sign off; that's one of the written conditions. Switching on is planned step by step, and your team gets plain-language notes and a walkthrough.</p>
-      <figure><a href="img/switch-on.jpg"><img src="img/switch-on.jpg" alt="A client-facing switch-on plan for a customer portal, step by step." loading="lazy"></a><figcaption>A real switch-on plan, written for the client: everything is set up beforehand, and the one step that touches live data happens on one morning, after a dated backup. Client details blurred.</figcaption></figure>
+    <li id="handover">
+      <h3><span class="n">08</span>Handover</h3>
+      <p class="point">It has to work before you sign off; that's one of the written conditions.</p>
+      <p>Switching on is planned step by step, and your team gets plain-language notes and a walkthrough.</p>
+      <figure class="fig reach"><a href="img/switch-on.jpg"><img src="/img/build/switch-on-1600.webp" srcset="/img/build/switch-on-800.webp 800w, /img/build/switch-on-1600.webp 1600w" sizes="(min-width: 900px) 1080px, 100vw" width="1600" height="769" alt="A switch-on plan written for a client. Three steps are done beforehand and never touch the live tracker. One step, on one morning, touches live data, after a dated backup." loading="lazy"></a><figcaption>A real switch-on plan, written for the client. Client details blurred.</figcaption></figure>
       <p class="get"><b>You get:</b> the running tool, the keys to it, and the notes to run it without me.</p>
-    </div>
-  </div>
+    </li>
 
-  <div class="stage" id="care">
-    <span class="num">09</span>
-    <div>
-      <h3>Updates when you need them</h3>
+    <li id="care">
+      <h3><span class="n">09</span>Updates when you need them</h3>
       <p class="price">$100 an hour · only when you ask</p>
-      <p>Tools can break when the apps around them change. When you need a fix or a change, I tell you the hours first, then do the work. No monthly fee and no retainer.</p>
-    </div>
-  </div>
+      <p class="point">Tools can break when the apps around them change.</p>
+      <p>When you need a fix or a change, I tell you the hours first, then do the work. No monthly fee and no retainer.</p>
+    </li>
 
+  </ol>
 </section>
 
-<section class="wrap" id="faq">
+<section id="faq">
   <p class="kicker">Questions</p>
   <h2>Common questions</h2>
-  <dl class="faq">
-    <dt>Who owns what you build?</dt>
-    <dd>You do, once it's paid for, and it can run in accounts you own. I keep my own tools and methods, and you can use them inside what I built for as long as you like.</dd>
-    <dt>What will it cost to run after handover?</dt>
-    <dd>Usually little: hosting and any paid services, named in the scope before we start, and paid by you directly.</dd>
-    <dt>How is my data handled?</dt>
-    <dd>Passwords and keys live in your hosting settings, never in the code. Who can see what is set up per person and checked before launch. Nothing is sent to your customers or staff without a person deciding to send it. <a href="/trust/">What's agreed for every project →</a></dd>
-    <dt>What if something breaks?</dt>
-    <dd>Anything that fails the agreed "done" list gets fixed. After that, updates and fixes are $100 an hour, only when you need them.</dd>
-    <dt>Can my EOS Implementer, consultant or IT provider bring you in?</dt>
-    <dd>Yes. An Implementer, consultant or IT firm can bring me in. They keep coaching. I build. <a href="/partners/">How that works →</a></dd>
-  </dl>
+  <div class="qa">
+    <details open><summary>Who owns what you build?</summary><p>You do, once it's paid for, and it can run in accounts you own. I keep my own tools and methods, and you can use them inside what I built for as long as you like.</p></details>
+    <details open><summary>What if something breaks?</summary><p>Anything that fails the agreed "done" list gets fixed. After that, updates and fixes are $100 an hour, only when you need them.</p></details>
+    <details><summary>What will it cost to run after handover?</summary><p>Usually little: hosting and any paid services, named in the scope before we start, and paid by you directly.</p></details>
+    <details><summary>How is my data handled?</summary><p>Passwords and keys live in your hosting settings, never in the code. Who can see what is set up per person and checked before launch. Nothing is sent to your customers or staff without a person deciding to send it. <a href="/trust/">What's agreed for every project →</a></p></details>
+    <details><summary>Can my EOS Implementer, consultant or IT provider bring you in?</summary><p>Yes. An Implementer, consultant or IT firm can bring me in. They keep coaching. I build. <a href="/partners/">How that works →</a></p></details>
+  </div>
 </section>
 
-<section class="wrap" id="contact" style="text-align:center; padding-bottom:30px;">
-  <h2 style="text-wrap:balance">Start with the free call.</h2>
-  
-  <a class="cta" href="https://calendly.com/plumblinestudio/30min" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/plumblinestudio/30min'});return false;}">Pick a time on my calendar</a>
-  <span class="subcta"><a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a> · Roanoke, VA · remote everywhere</span>
+<section id="contact">
+  <div class="action">
+    <p class="kicker">Step one</p>
+    <h2>Start with the free call.</h2>
+    <div class="btns"><a class="cta btn" href="https://orchestrator.plumblinestudio.dev/?eos=on">Show me what's stuck</a><a class="cta ghost btn" href="https://calendly.com/plumblinestudio/30min" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/plumblinestudio/30min'});return false;}">Pick a time on my calendar</a></div>
+    <p class="small"><a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a> · Roanoke, VA · remote everywhere</p>
+  </div>
 </section>
+
+</main>
 
 <footer>
   <span class="bob" aria-hidden="true"></span>

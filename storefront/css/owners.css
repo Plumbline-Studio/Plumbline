@@ -1,0 +1,94 @@
+/* For business owners (Datum art direction, Dec 2026).
+   Story order: the yes you are waiting on, a real screen before and after, who I am and where,
+   work you can look at, what it costs, questions, then the next step.
+   Words stay on the datum line; screens and photos reach out to the right only.
+   Only the last panel (the call to action) is glass. Every rule is scoped to .owners-page. */
+
+.owners-page { --reach: clamp(0px, calc((100vw - var(--col-text)) / 2 - 40px), 260px); }
+.owners-page section { padding-block: var(--s8) var(--s2); }
+.owners-page h2 { margin-bottom: var(--s4); }
+.owners-page .reach { margin-right: calc(-1 * var(--reach)); }
+.owners-page .intro { font-size: 1.08rem; color: var(--muted); margin: 0 0 var(--s5); }
+.owners-page .anchor { position: relative; top: -40px; display: block; height: 0; }
+
+/* ---------- the same order, before and after the yes ---------- */
+.owners-page .yes-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); margin: var(--s5) 0 var(--s3); }
+.owners-page .yes-pair figure { margin: 0; }
+.owners-page .yes-pair a { display: block; border-radius: var(--r-md); }
+.owners-page .yes-pair a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.owners-page .yes-pair img, .owners-page .story img, .owners-page .portrait {
+  display: block; width: 100%; height: auto; border-radius: var(--r-md); border: 1px solid var(--hair); }
+.owners-page .yes-pair img { cursor: zoom-in; }
+.owners-page .yes-pair figcaption { position: relative; margin-top: var(--s3); padding-top: var(--s3); border-top: 1px solid var(--datum);
+  font: 500 1.1rem/1.3 var(--f-display); color: var(--ink); }
+.owners-page .yes-pair figcaption::before { content: ""; position: absolute; left: 0; top: -5px; width: 9px; height: 9px; background: var(--ground, var(--bg)); border: 1px solid var(--datum-d); transform: rotate(45deg); }
+.owners-page .yes-pair .after figcaption { color: var(--accent-bright); }
+.owners-page .yes-pair .after figcaption::before { background: var(--accent); border-color: var(--accent); }
+.owners-page .note { font: 400 .78rem/1.5 var(--f-mono); color: var(--muted); letter-spacing: .02em; margin: 0; }
+
+.owners-page .links-row { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); margin: var(--s4) 0 0; }
+.owners-page .links-row a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; text-decoration: none; border-bottom: 1px solid var(--datum); }
+.owners-page .links-row a:hover { border-bottom-color: var(--accent-bright); }
+
+/* ---------- Roanoke: a face and a place ---------- */
+.owners-page .local { display: grid; grid-template-columns: minmax(0, 1fr) 180px; gap: var(--s6); align-items: start; }
+.owners-page .local .portrait { order: 2; width: 180px; margin-top: var(--s7); }
+.owners-page .towns { display: flex; flex-wrap: wrap; gap: var(--s2); list-style: none; padding: 0; margin: var(--s4) 0 0; }
+.owners-page .towns li { border: 1px solid var(--hair); border-radius: var(--r-pill); padding: 4px 14px; font-size: .9rem; }
+
+/* ---------- work you can look at: open editorial tiles, not boxes ---------- */
+.owners-page .stories { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); margin-top: var(--s5); align-items: start; }
+.owners-page .story { display: flex; flex-direction: column; gap: 6px; color: var(--ink); text-decoration: none; }
+.owners-page .story img { margin-bottom: var(--s3); }
+.owners-page .story:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--r-md); }
+.owners-page .t-label { font: 400 .72rem var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent-bright); }
+.owners-page .story > b { font: 500 1.25rem/1.3 var(--f-display); color: var(--ink); }
+.owners-page .story:hover > b, .owners-page .story:focus-visible > b { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+.owners-page .story > b::after { content: " \2192"; color: var(--accent-bright); }
+.owners-page .t-fix { color: var(--muted); font-size: .95rem; }
+
+/* ---------- what it costs: three priced steps on one gold line ---------- */
+.owners-page .price-path { list-style: none; padding: 0; margin: var(--s5) 0 var(--s5); display: grid; grid-template-columns: 1fr 1.35fr 1fr; gap: var(--s5); counter-reset: pp; }
+.owners-page .price-path li { counter-increment: pp; position: relative; padding-top: var(--s4); border-top: 1px solid var(--datum); }
+.owners-page .price-path li::before { content: ""; position: absolute; left: 0; top: -5px; width: 9px; height: 9px; background: var(--ground, var(--bg)); border: 1px solid var(--datum-d); transform: rotate(45deg); }
+.owners-page .price-path li.key::before { background: var(--accent); border-color: var(--accent); width: 11px; height: 11px; top: -6px; }
+.owners-page .price-path h3 { font: 500 1.25rem/1.25 var(--f-display); margin: 0; color: var(--ink); }
+.owners-page .price-path h3::before { content: "0" counter(pp); display: block; font: 500 2rem/1 var(--f-display); color: var(--accent); margin-bottom: var(--s3); }
+.owners-page .price-path .price { font: 400 1rem var(--f-mono); color: var(--accent-bright); margin: var(--s2) 0 var(--s2); }
+.owners-page .price-path p { margin: 0; color: var(--muted); font-size: .95rem; }
+.owners-page .price-path .price { color: var(--accent-bright); }
+.owners-page .end { font: 400 1.08rem/1.5 var(--f-display); color: var(--ink); }
+
+/* ---------- questions ---------- */
+.owners-page .qa details { border-bottom: 1px solid var(--hair); }
+.owners-page .qa details:first-of-type { border-top: 1px solid var(--hair); }
+.owners-page .qa summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: var(--s4); min-height: 56px; padding-block: var(--s3); font: 500 1.12rem/1.35 var(--f-display); color: var(--ink); }
+.owners-page .qa summary::-webkit-details-marker { display: none; }
+.owners-page .qa summary::after { content: "+"; font: 300 1.5rem/1 var(--f-body); color: var(--accent); flex: none; }
+.owners-page .qa details[open] summary::after { content: "\2212"; }
+.owners-page .qa details p { margin: 0 0 var(--s4); color: var(--muted); }
+
+/* ---------- the next step: the one glass panel on the page ---------- */
+.owners-page .action { position: relative; padding: var(--s6); border-radius: 22px; border: 1px solid var(--glass-line);
+  background: var(--surface) var(--glass-sheen); -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-shadow); }
+.owners-page .action h2 { font-size: clamp(1.7rem, 3.4vw, 2.2rem); }
+.owners-page .action .muted { margin: 0 0 var(--s5); }
+.owners-page .action .small { margin: var(--s4) 0 0; font-size: .9rem; color: var(--muted); }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 900px) {
+  .owners-page .stories { grid-template-columns: 1fr; }
+  .owners-page .price-path { grid-template-columns: 1fr; gap: var(--s6); }
+}
+@media (max-width: 560px) {
+  .owners-page section { padding-block: var(--s7) var(--s1); }
+  .owners-page .yes-pair { grid-template-columns: 1fr; gap: var(--s5); }
+  .owners-page .local { grid-template-columns: 1fr; gap: var(--s4); }
+  .owners-page .local .portrait { order: 0; width: 120px; margin-top: 0; }
+  .owners-page .action { padding: var(--s5) var(--s4); }
+}
+
+/* Two actions: the Orchestrator first, the call second */
+.btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
+.cta.ghost { background: transparent; color: var(--accent-bright); border: 1px solid var(--accent); }
+.cta.ghost:hover { background: transparent; border-color: var(--accent-bright); }

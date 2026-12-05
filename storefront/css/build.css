@@ -1,0 +1,80 @@
+/* How a build runs (Datum art direction, Dec 2026).
+   The nine steps hang on the gold datum line: each step's diamond sits on it, so the page reads
+   as one path. Words stay on the line; the diagrams reach out to the right only.
+   Only the last panel (the call to action) is glass. Every rule is scoped to .build-page. */
+
+.build-page { --reach: clamp(0px, calc((100vw - var(--col-text)) / 2 - 40px), 260px); --jdx: 30px; }
+.build-page section { padding-block: var(--s8) var(--s2); }
+.build-page h2 { margin: 0 0 var(--s4); }
+.build-page p { max-width: var(--measure); }
+.build-page .reach { margin-right: calc(-1 * var(--reach)); }
+
+/* ---------- the path: nine steps on the datum line ---------- */
+.build-page .journey { list-style: none; padding: 0; margin: var(--s5) 0 0; }
+.build-page .journey > li { position: relative; padding-block: var(--s6) var(--s6); }
+.build-page .journey > li + li { border-top: 1px solid var(--hair); }
+/* each step's diamond sits on the gold line, a little larger than a section's, and hollow */
+.build-page .journey > li::before { content: ""; position: absolute; box-sizing: border-box;
+  left: calc(-1 * var(--jdx) - 6px); top: calc(var(--s6) + .55rem);
+  width: 12px; height: 12px; transform: rotate(45deg);
+  background: var(--ground, var(--bg)); border: 1.5px solid var(--accent); }
+.build-page .journey h3 { font: 500 1.45rem/1.25 var(--f-display); color: var(--ink); margin: 0 0 var(--s3); text-wrap: balance; }
+.build-page .journey h3 .n { color: var(--accent); margin-right: .55em; font-variant-numeric: lining-nums tabular-nums; }
+.build-page .journey p { margin: 0 0 var(--s3); }
+.build-page .point { font: 400 1.12rem/1.5 var(--f-display); color: var(--ink); }
+.build-page .price { font: 400 .92rem var(--f-mono); color: var(--accent-bright); letter-spacing: .02em; }
+.build-page .get { color: var(--muted); }
+.build-page .get b { color: var(--accent-bright); font-weight: 600; }
+
+/* the payment terms: the first one is the one people ask about */
+.build-page .terms { list-style: none; padding: 0; margin: var(--s2) 0 var(--s4); max-width: var(--measure); }
+.build-page .terms li { position: relative; padding: var(--s2) 0 var(--s2) 1.6em; border-bottom: 1px solid var(--hair); }
+.build-page .terms li::before { content: ""; position: absolute; left: 2px; top: 1.05em; width: 6px; height: 6px; background: var(--accent); transform: rotate(45deg); }
+.build-page .terms li.key { font: 500 1.1rem/1.4 var(--f-display); color: var(--ink); }
+
+/* ---------- the real diagrams, larger and reaching right ---------- */
+.build-page .fig { margin: var(--s5) 0 var(--s4); }
+.build-page .fig > a { display: block; border: 1px solid var(--hair); border-radius: var(--r-sm); overflow: hidden; background: #fff; cursor: zoom-in; }
+.build-page .fig > a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.build-page .fig img { display: block; width: 100%; height: auto; }
+.build-page .fig figcaption { margin-top: var(--s3); font: 400 .78rem/1.5 var(--f-mono); color: var(--muted); letter-spacing: .02em; max-width: var(--measure); }
+
+/* ---------- open-to-read details ---------- */
+.build-page .more { margin: var(--s2) 0 0; }
+.build-page .more summary { cursor: pointer; color: var(--accent-bright); font-weight: 500; list-style: none; display: inline-flex; align-items: center; gap: .5em; min-height: 44px; }
+.build-page .more summary::-webkit-details-marker, .build-page .qa summary::-webkit-details-marker { display: none; }
+.build-page .more summary::before { content: ""; width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform var(--t-fast, .15s) ease; }
+.build-page .more[open] summary::before { transform: rotate(45deg); }
+.build-page .more > p { color: var(--muted); }
+
+/* ---------- questions ---------- */
+.build-page .qa details { border-bottom: 1px solid var(--hair); }
+.build-page .qa details:first-of-type { border-top: 1px solid var(--hair); }
+.build-page .qa summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: var(--s4); min-height: 56px; padding-block: var(--s3); font: 500 1.12rem/1.35 var(--f-display); color: var(--ink); }
+.build-page .qa summary::after { content: "+"; font: 300 1.5rem/1 var(--f-body); color: var(--accent); flex: none; }
+.build-page .qa details[open] summary::after { content: "\2212"; }
+.build-page .qa details p { margin: 0 0 var(--s4); color: var(--muted); }
+
+/* ---------- the call to action: the one glass panel on the page ---------- */
+.build-page .action { position: relative; padding: var(--s6); border-radius: 22px; border: 1px solid var(--glass-line);
+  background: var(--surface) var(--glass-sheen); -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-shadow); }
+.build-page .action h2 { font-size: clamp(1.7rem, 3.4vw, 2.2rem); margin-bottom: var(--s5); }
+.build-page .action .cta { display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; }
+.build-page .action .small { margin: var(--s4) 0 0; font-size: .9rem; color: var(--muted); }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 860px) { .build-page { --jdx: 12px; } }
+@media (max-width: 560px) {
+  .build-page section { padding-block: var(--s7) var(--s1); }
+  .build-page .journey > li { padding-block: var(--s5); }
+  .build-page .journey > li::before { top: calc(var(--s5) + .45rem); width: 10px; height: 10px; left: calc(-1 * var(--jdx) - 5px); }
+  .build-page .journey h3 { font-size: 1.25rem; }
+  .build-page .point { font-size: 1.05rem; }
+  .build-page .action { padding: var(--s5) var(--s4); }
+}
+@media (prefers-reduced-motion: reduce) { .build-page .more summary::before { transition: none; } }
+
+/* Two actions: the Orchestrator first, the call second */
+.btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
+.cta.ghost { background: transparent; color: var(--accent-bright); border: 1px solid var(--accent); }
+.cta.ghost:hover { background: transparent; border-color: var(--accent-bright); }
