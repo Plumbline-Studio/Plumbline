@@ -99,3 +99,8 @@ header.top { width: min(1200px, calc(100% - var(--gutter))); }
 
 /* every page's opening lines up with the rest of the page */
 header.hero { padding-inline: var(--gutter); }
+
+/* gold stays an accent: the first three steps get a gold rim, not a gold fill */
+.sixgrid .first li { background-color: var(--surface); border-color: var(--accent); color: var(--ink); }
+.sixgrid .first li span { color: var(--accent); opacity: 1; }
+.sixgrid .first li small { color: var(--muted); opacity: 1; }
