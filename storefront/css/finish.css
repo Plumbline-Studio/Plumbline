@@ -107,3 +107,8 @@ header.hero { padding-inline: var(--gutter); }
 
 /* case studies use the same small gold diamond before their label as every other page */
 .eyebrow::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: .75em; vertical-align: .12em; background: currentColor; transform: rotate(45deg); }
+
+/* calm ground (Kyle, Dec 5): the checks, leather, grain and shading are off. A plain background,
+   so the words come first. The cards, text and Dark/Light switch stay as they were. */
+body::before { background: var(--bg); transform: none; inset: 0; left: 0; top: 0; width: auto; height: auto; }
+body::after, html::after { content: none; }
