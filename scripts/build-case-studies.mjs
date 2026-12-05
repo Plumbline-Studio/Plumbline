@@ -222,6 +222,7 @@ ${jsonld ? `<script type="application/ld+json">\n${JSON.stringify(jsonld, null, 
 <script src="/js/theme.js"></script>
 <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/css/case-studies.css">
+<link rel="stylesheet" href="/css/finish.css">
 </head>
 <body>
 <header class="top wide">

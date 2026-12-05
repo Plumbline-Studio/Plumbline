@@ -192,6 +192,7 @@ ${JSON.stringify(jsonld, null, 1)}
 <link rel="stylesheet" href="/css/site.css">
 <link rel="stylesheet" href="/css/case-studies.css">
 <link rel="stylesheet" href="/css/resources.css">
+<link rel="stylesheet" href="/css/finish.css">
 </head>
 <body>
 <header class="top wide">
