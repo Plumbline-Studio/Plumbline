@@ -2,6 +2,7 @@
 title: AI staff that never act in my name
 summary: A roster of AI workers, each with a written contract of what it may read, write and must stop before, plus a memory that carries every session into the next.
 client: My own studio
+art: seam
 visibility: public
 date: 2026-11-15
 role: Founder and builder
