@@ -428,7 +428,7 @@ function indexPage(pub) {
   <header class="proof-head">
     <p class="kicker">Proof</p>
     <h1>Proof: the tool, the wall it fixed, and who it was for</h1>
-    <p class="lede">Your clients keep hitting walls that are not about people. A tool is missing. Each card here is one wall, the tool I built for it, and the kind of client. I don't teach EOS, and I don't replace you. <a href="/solutions/">See every wall and tool on the Solutions page.</a></p>
+    <p class="lede">Your clients keep hitting walls that are not about people. A tool is missing. Each story here is one wall, the tool I built for it, and the kind of client. I don't teach EOS, and I don't replace you. <a href="/solutions/">See every wall and tool on the Solutions page.</a></p>
   </header>
 ${first ? leadCase(first) : ''}
 ${rest.length ? `  <section class="more-cases">
