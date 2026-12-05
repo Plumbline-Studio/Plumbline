@@ -16,10 +16,10 @@
 .shot figcaption { margin-top: var(--s3); font: 400 .78rem/1.5 var(--f-mono); color: var(--muted); letter-spacing: .02em; max-width: var(--measure); }
 
 /* ---------- the six steps of a customer's yes ---------- */
-.flow { list-style: none; padding: 0; margin: var(--s5) 0 var(--s4); display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; counter-reset: step; }
+.flow { list-style: none; padding: 0; margin: var(--s7) 0 var(--s4); display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; counter-reset: step; }
 .flow li { position: relative; padding: var(--s5) var(--s3) 0 0; border-top: 1px solid var(--datum); counter-increment: step; }
 .flow li::before { content: ""; position: absolute; left: 0; top: -5px; width: 9px; height: 9px; background: var(--bg); border: 1px solid var(--datum-d); transform: rotate(45deg); }
-.flow li::after { content: "0" counter(step); position: absolute; left: 18px; top: -.7em; font: 400 .7rem var(--f-mono); color: var(--muted); letter-spacing: .1em; }
+.flow li::after { content: "0" counter(step); position: absolute; left: 0; top: -2em; font: 400 .7rem var(--f-mono); color: var(--muted); letter-spacing: .1em; }
 .flow b { display: block; font: 500 1.3rem/1.2 var(--f-display); color: var(--ink); }
 .flow span { display: block; margin-top: 4px; font-size: .88rem; color: var(--muted); line-height: 1.4; }
 .flow .key::before { background: var(--accent); border-color: var(--accent); width: 11px; height: 11px; top: -6px; }
@@ -123,3 +123,5 @@
   .signs-list li { font-size: 1.08rem; }
 }
 @media (prefers-reduced-motion: reduce) { .more summary::before, .note-box summary::before, .tool-tile, .story { transition: none; } }
+/* the portal screen is tall: show its top, the full screen opens on a tap */
+.shot img { aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 0; }
