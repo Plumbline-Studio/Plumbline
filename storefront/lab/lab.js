@@ -40,36 +40,38 @@
   function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
 
   /* ---------- the ground: large, still, curved surfaces ---------- */
-  function ribbon(W, x0, y0, c1x, c1y, c2x, c2y, x1, y1, ox, oy, mirror) {
-    function X(x) { return mirror ? W - x : x; }
-    var a = 'M' + X(x0) + ' ' + y0 + ' C' + X(c1x) + ' ' + c1y + ' ' + X(c2x) + ' ' + c2y + ' ' + X(x1) + ' ' + y1;
-    var b = 'L' + X(x1 + ox) + ' ' + (y1 + oy) + ' C' + X(c2x + ox) + ' ' + (c2y + oy) + ' ' + X(c1x + ox) + ' ' + (c1y + oy) + ' ' + X(x0 + ox) + ' ' + (y0 + oy) + 'Z';
-    var mx = X((c1x + c2x) / 2), my = (c1y + c2y) / 2;
-    return { fill: a + ' ' + b, edge: a, gx1: mx, gy1: my, gx2: X((c1x + c2x) / 2 + ox), gy2: my + oy, ex1: X(x0), ex2: X(x1) };
+  // one curved wall: it comes in from the page edge, bows toward the middle and goes back out,
+  // so no cut end ever shows. "f" is how far in it reaches, "w" how thick the wall looks.
+  function arch(W, y0, h, f, w, left) {
+    var o = W + 80;
+    function X(x) { return left ? W - x : x; }
+    function curve(ax) { return [X(o), y0, X(ax), y0 + h * .14, X(ax), y0 + h * .86, X(o), y0 + h]; }
+    var a = curve(W * f), b = curve(W * (f + w));
+    var fill = 'M' + a[0] + ' ' + a[1] + ' C' + a.slice(2).join(' ') + ' C' + [b[4], b[5], b[2], b[3], b[0], b[1]].join(' ') + 'Z';
+    var edge = 'M' + a[0] + ' ' + a[1] + ' C' + a.slice(2).join(' ');
+    var apex = .25 * o + .75 * W * f, apexB = .25 * o + .75 * W * (f + w);
+    return { fill: fill, edge: edge, gx1: X(apex), gx2: X(apexB), y: y0, h: h };
   }
   function groundSVG(W, H, lt) {
     var P = lt
-      ? { top: '#f6f2ef', bot: '#efe7e9', lit: '#fefcfa', mid: '#f1eaee', dark: '#ddd0dd', edge: '#d3b276', edgeOp: .75, gloss: '#ffffff', glossOp: .9, far: '#e8dfe6' }
-      : { top: '#140d18', bot: '#100a12', lit: '#4a2a52', mid: '#2c1834', dark: '#160d1a', edge: '#e6c891', edgeOp: .6, gloss: '#f6e7c8', glossOp: .18, far: '#1d1222' };
-    var S = Math.max(1000, Math.round(innerHeight * 1.2)), out = [], gr = [], n = 0;
-    for (var y0 = 0, k = 0; y0 < H + S * .2; y0 += S, k++) {
-      var mirror = lt ? (k % 2 === 0) : (k % 2 === 1);
-      // a broad surface and a narrower fold beside it: one arch per scene, alternating sides
-      var A = lt
-        ? ribbon(W, W * .55, y0 - S * .18, W * .78, y0 + S * .05, W * .9, y0 + S * .36, W * 1.1, y0 + S * .5, W * .2, -S * .2, mirror)
-        : ribbon(W, W * .64, y0 - S * .2, W * .74, y0 + S * .2, W * .88, y0 + S * .44, W * 1.1, y0 + S * .6, W * .18, -S * .1, mirror);
-      var B = lt
-        ? ribbon(W, W * .74, y0 - S * .2, W * .88, y0, W * .96, y0 + S * .22, W * 1.12, y0 + S * .3, W * .14, -S * .12, mirror)
-        : ribbon(W, W * .8, y0 - S * .2, W * .86, y0 + S * .08, W * .95, y0 + S * .3, W * 1.12, y0 + S * .38, W * .14, -S * .08, mirror);
-      [[A, 1], [B, .8]].forEach(function (pair) {
+      ? { top: '#f6f2ef', bot: '#efe8ea', lit: '#fffdfb', mid: '#f3ecef', dark: '#dccfdc', edge: '#cfae72', edgeOp: .8, gloss: '#ffffff', glossOp: .95 }
+      : { top: '#140d18', bot: '#100a12', lit: '#4d2c56', mid: '#2d1835', dark: '#150c19', edge: '#e6c891', edgeOp: .62, gloss: '#f6e7c8', glossOp: .16 };
+    var S = Math.max(1000, Math.round(innerHeight * 1.25)), out = [], gr = [], n = 0;
+    var narrow = W < 700;
+    for (var y0 = -S * .25, k = 0; y0 < H; y0 += S * .78, k++) {
+      var left = lt ? (k % 2 === 0) : (k % 2 === 1);
+      // dark: tall plum walls standing at the sides. light: broader, shallower porcelain folds.
+      var f = lt ? (narrow ? .64 : .7) : (narrow ? .6 : .68), w = lt ? .17 : .13, h = lt ? S * 1.0 : S * 1.15;
+      var walls = [[arch(W, y0, h, f, w, left), 1], [arch(W, y0 + h * .06, h * .9, f + w + .015, w * .7, left), .75]];
+      walls.forEach(function (pair) {
         var r = pair[0], id = 'g' + (n++);
-        gr.push('<linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="' + r.gx1 + '" y1="' + r.gy1 + '" x2="' + r.gx2 + '" y2="' + r.gy2 + '">' +
-          '<stop offset="0" stop-color="' + P.lit + '"/><stop offset=".28" stop-color="' + P.mid + '"/><stop offset="1" stop-color="' + P.dark + '"/></linearGradient>' +
-          '<linearGradient id="' + id + 'e" gradientUnits="userSpaceOnUse" x1="' + r.ex1 + '" y1="0" x2="' + r.ex2 + '" y2="0">' +
-          '<stop offset="0" stop-color="' + P.edge + '" stop-opacity="0"/><stop offset=".45" stop-color="' + P.edge + '" stop-opacity="' + P.edgeOp + '"/><stop offset="1" stop-color="' + P.edge + '" stop-opacity=".1"/></linearGradient>');
+        gr.push('<linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="' + r.gx1 + '" y1="0" x2="' + r.gx2 + '" y2="0">' +
+          '<stop offset="0" stop-color="' + P.lit + '"/><stop offset=".3" stop-color="' + P.mid + '"/><stop offset="1" stop-color="' + P.dark + '"/></linearGradient>' +
+          '<linearGradient id="' + id + 'e" gradientUnits="userSpaceOnUse" x1="0" y1="' + r.y + '" x2="0" y2="' + (r.y + r.h) + '">' +
+          '<stop offset=".05" stop-color="' + P.edge + '" stop-opacity="0"/><stop offset=".4" stop-color="' + P.edge + '" stop-opacity="' + P.edgeOp + '"/><stop offset=".95" stop-color="' + P.edge + '" stop-opacity="0"/></linearGradient>');
         out.push('<path d="' + r.fill + '" fill="url(#' + id + ')" opacity="' + pair[1] + '"/>' +
-          '<path d="' + r.edge + '" fill="none" stroke="' + P.gloss + '" stroke-opacity="' + P.glossOp + '" stroke-width="7"/>' +
-          '<path d="' + r.edge + '" fill="none" stroke="url(#' + id + 'e)" stroke-width="1.4"/>');
+          '<path d="' + r.edge + '" fill="none" stroke="' + P.gloss + '" stroke-opacity="' + P.glossOp + '" stroke-width="8"/>' +
+          '<path d="' + r.edge + '" fill="none" stroke="url(#' + id + 'e)" stroke-width="1.5"/>');
       });
     }
     return '<svg xmlns="' + svgNS + '" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">' +
@@ -116,7 +118,7 @@
       if (mag > maxD) maxD = mag;
       var far = Math.max(0, nx * .7071 + ny * .7071);         // bottom and right edges only
       chro[idx] = far * mag;
-      var face = Math.max(0, -(nx * Lx + ny * Ly)), back = Math.max(0, nx * Lx + ny * Ly);
+      var face = Math.max(0, nx * Lx + ny * Ly), back = Math.max(0, -(nx * Lx + ny * Ly));
       spec[idx] = o.spec * Math.pow(face, 2.5) * Math.exp(-t * 5) + o.back * Math.pow(back, 4) * Math.exp(-t * 9);
     }
     var minS = Math.min(Wm, Hm), sAttr = maxD ? 2.2 * o.refract / minS : 0, cAttr = 2.2 * Math.max(o.chroma, .01) / minS;
