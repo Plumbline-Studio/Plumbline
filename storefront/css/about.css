@@ -1,0 +1,144 @@
+/* About page layout (Datum art direction, Dec 2026).
+   The left edge of every section stays on the datum line. The portrait, the six steps and the
+   timeline reach out to the right only. Only the closing action panel is glass. */
+
+.about-hero, .about-page { --reach: clamp(0px, calc((100vw - var(--col-text)) / 2 - 40px), 260px); }
+
+/* ---------- hero: words on the line, the portrait out to the right ---------- */
+.about-hero { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: var(--s6); align-items: end; }
+.about-hero .hero-text { min-width: 0; }
+.about-hero .plumb { grid-column: 1 / -1; }
+.about-hero .lede { margin-bottom: var(--s5); }
+.about-hero .reach { margin-right: calc(-1 * var(--reach)); }
+.about-hero .portrait { margin: 0 0 var(--s2); }
+.about-hero .portrait img { display: block; width: 100%; height: auto; border-radius: var(--r-md); border: 1px solid var(--hair); }
+.about-hero .btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); }
+.about-page .text-link, .about-hero .text-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; text-decoration: none; border-bottom: 1px solid var(--datum); }
+.about-hero .text-link:hover { border-bottom-color: var(--accent-bright); }
+
+/* ---------- sections ---------- */
+.about-page section { padding-block: var(--s8) var(--s2); }
+.about-page .reach { margin-right: calc(-1 * var(--reach)); }
+.about-page h2 { margin-bottom: var(--s4); }
+.about-page .statement { font: 500 clamp(1.3rem, 2.6vw, 1.6rem)/1.35 var(--f-display); color: var(--ink); max-width: 30em; margin: var(--s5) 0 var(--s3); }
+.about-page .quiet h2 { font-size: clamp(1.8rem, 4vw, 2.4rem); line-height: 1.15; }
+.about-page .big { font: 500 1.25rem/1.4 var(--f-display); color: var(--ink); }
+.about-page .note-line { color: var(--muted); font-size: .95rem; margin-top: var(--s4); }
+.about-page .anchor { position: relative; top: -40px; display: block; height: 0; }
+
+/* ---------- open-to-read details ---------- */
+.about-page .more { margin: var(--s3) 0; max-width: var(--measure); }
+.about-page .more summary { cursor: pointer; color: var(--accent-bright); font-weight: 500; list-style: none; display: inline-flex; align-items: center; gap: .5em; min-height: 44px; }
+.about-page .more summary::-webkit-details-marker { display: none; }
+.about-page .more summary::before { content: ""; width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); transition: transform var(--t-fast, .15s) ease; }
+.about-page .more[open] summary::before { transform: rotate(45deg); }
+.about-page .more p { color: var(--muted); }
+
+/* ---------- six steps on a gold line ---------- */
+.about-page .six-line { display: grid; grid-template-columns: 1fr 1fr; margin: var(--s5) 0 0; counter-reset: six; }
+.about-page .six-line .lab { margin: 0 0 var(--s3); font: 400 .74rem var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.about-page .six-line .pre .lab { color: var(--accent-bright); }
+.about-page .six-line ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+.about-page .six-line li { counter-increment: six; position: relative; display: flex; flex-direction: column; gap: 4px; padding: var(--s4) var(--s3) 0 0; border-top: 1px dashed var(--datum); }
+.about-page .six-line .pre li { border-top: 2px solid var(--accent); }
+.about-page .six-line li::before { content: ""; position: absolute; left: 0; top: -6px; width: 9px; height: 9px; background: var(--bg); border: 1px solid var(--datum-d); transform: rotate(45deg); }
+.about-page .six-line .pre li::before { background: var(--accent); border-color: var(--accent); top: -6.5px; }
+.about-page .six-line li::after { content: "0" counter(six); order: -1; font: 500 1.9rem/1 var(--f-display); color: var(--muted); margin-bottom: var(--s2); }
+.about-page .six-line .pre li::after { color: var(--accent); }
+.about-page .six-line b { font: 500 1.15rem/1.3 var(--f-display); color: var(--ink); }
+.about-page .six-line span { color: var(--muted); font-size: .92rem; line-height: 1.4; }
+.about-page ol.six { margin-top: var(--s2); }
+
+/* ---------- build it true ---------- */
+.about-page .true { margin-top: var(--s6); padding-top: var(--s5); border-top: 1px solid var(--hair); max-width: var(--measure); }
+.about-page .true h3 { font: 500 1.5rem/1.2 var(--f-display); color: var(--accent-bright); margin: 0 0 var(--s2); }
+.about-page .marks, .about-page .evidence { list-style: none; padding: 0; margin: var(--s3) 0 0; }
+.about-page .marks li, .about-page .evidence li { position: relative; padding: var(--s2) 0 var(--s2) 1.6em; border-bottom: 1px solid var(--hair); }
+.about-page .marks li::before, .about-page .evidence li::before { content: ""; position: absolute; left: 2px; top: 1.05em; width: 6px; height: 6px; background: var(--accent); transform: rotate(45deg); }
+
+/* ---------- the three questions ---------- */
+.about-page .questions { list-style: none; padding: 0 0 0 var(--s4); margin: var(--s4) 0; border-left: 2px solid var(--accent); max-width: var(--measure); }
+.about-page .questions li { font: 500 italic clamp(1.15rem, 2.2vw, 1.35rem)/1.4 var(--f-display); color: var(--ink); padding: 6px 0; }
+
+/* ---------- the owner as the system: now and after ---------- */
+.about-page .for-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: var(--s6); align-items: center; }
+.about-page .office { margin: 0; }
+.about-page .office img { display: block; width: 100%; height: auto; border-radius: var(--r-md); border: 1px solid var(--hair); }
+.about-page .beats { list-style: none; padding: 0; margin: var(--s4) 0 var(--s4); display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); }
+.about-page .beats li { position: relative; padding-top: var(--s4); border-top: 1px dashed var(--datum); }
+.about-page .beats li::before { content: ""; position: absolute; left: 0; top: -5px; width: 9px; height: 9px; background: var(--bg); border: 1px solid var(--datum-d); transform: rotate(45deg); }
+.about-page .beats b { display: block; font: 500 1.15rem/1.25 var(--f-display); color: var(--ink); }
+.about-page .beats span { display: block; margin-top: 4px; color: var(--muted); font-size: .95rem; line-height: 1.45; }
+.about-page .beats .key { border-top: 2px solid var(--accent); }
+.about-page .beats .key::before { background: var(--accent); border-color: var(--accent); width: 11px; height: 11px; top: -6.5px; }
+.about-page .beats .key b { color: var(--accent-bright); }
+
+/* ---------- where the studio is: a ladder on the line ---------- */
+.about-page .rungs { list-style: none; padding: 0 0 0 var(--s5); margin: var(--s4) 0 0; position: relative; counter-reset: rung; max-width: 40em; }
+.about-page .rungs::before { content: ""; position: absolute; left: 4px; top: 1.2em; bottom: 1.2em; width: 1px; background: var(--datum); }
+.about-page .rungs li { counter-increment: rung; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s1) var(--s3); align-items: start; padding: var(--s3) 0; border-bottom: 1px solid var(--hair); }
+.about-page .rungs li::before { content: ""; position: absolute; left: calc(-1 * var(--s5) + 0px); top: calc(var(--s3) + .45em); width: 9px; height: 9px; background: var(--bg); border: 1px solid var(--datum-d); transform: rotate(45deg); }
+.about-page .rungs li.done::before { background: var(--accent); border-color: var(--accent); }
+.about-page .rungs li.now::before { background: var(--bg); border: 2px solid var(--accent); }
+.about-page .rungs b { display: block; }
+.about-page .rungs p { margin: 2px 0 0; color: var(--muted); font-size: .95rem; }
+.about-page .rungs li.later b { color: var(--muted); }
+
+/* ---------- sixteen years: a timeline on the line ---------- */
+.about-page .years { list-style: none; padding: 0; margin: var(--s5) 0 0; max-width: 52em; }
+.about-page .years li { position: relative; display: grid; grid-template-columns: 7.5em minmax(0, 1fr); column-gap: var(--s6); padding-bottom: var(--s4); }
+.about-page .years li::before { content: ""; position: absolute; left: calc(7.5em + var(--s6) / 2); top: .5em; bottom: -.5em; width: 1px; background: var(--datum); }
+.about-page .years li:last-child::before { bottom: auto; height: 1.2em; }
+.about-page .years li::after { content: ""; position: absolute; left: calc(7.5em + var(--s6) / 2 - 4px); top: .5em; width: 9px; height: 9px; background: var(--bg); border: 1px solid var(--datum-d); transform: rotate(45deg); }
+.about-page .years li.key::after { background: var(--accent); border-color: var(--accent); }
+.about-page .years .y { font: 400 .8rem/1.9 var(--f-mono); color: var(--accent-bright); }
+.about-page .years b { display: block; font: 500 1.15rem/1.35 var(--f-display); color: var(--ink); }
+.about-page .years p { margin: 2px 0 0; color: var(--muted); max-width: var(--measure); }
+.about-page .years .more { margin: 0; }
+
+/* ---------- check me ---------- */
+.about-page .evidence { max-width: var(--measure); }
+.about-page .evidence li { padding-block: var(--s3); }
+
+/* ---------- the action: the one glass panel on the page ---------- */
+.about-page .action { position: relative; padding: var(--s6); border-radius: 22px; border: 1px solid var(--glass-line);
+  background: var(--surface) var(--glass-sheen); -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-shadow); }
+.about-page .action h2 { font-size: clamp(1.7rem, 3.4vw, 2.2rem); }
+.about-page .action .muted { margin: 0 0 var(--s5); }
+.about-page .action .subrow { margin: var(--s4) 0 0; font-size: .92rem; color: var(--muted); }
+.about-page .action .subrow a { display: inline-block; padding-block: 10px; }
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 900px) {
+  .about-hero { grid-template-columns: minmax(0, 1fr) 180px; gap: var(--s5); }
+  .about-page .for-grid { grid-template-columns: minmax(0, 1fr) 220px; gap: var(--s5); }
+  .about-page .six-line { grid-template-columns: 1fr; row-gap: var(--s5); }
+}
+@media (max-width: 560px) {
+  .about-hero { grid-template-columns: 1fr; gap: var(--s3); }
+  .about-hero .portrait { width: 150px; margin: 0; }
+  .about-hero .reach, .about-page .reach { margin-right: 0; }
+  .about-page section { padding-block: var(--s7) var(--s1); }
+  .about-page .six-line ol { grid-template-columns: 1fr; border-left: 1px dashed var(--datum); margin-left: 4px; }
+  .about-page .six-line .pre ol { border-left: 2px solid var(--accent); }
+  .about-page .six-line li, .about-page .six-line .pre li { border-top: 0; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 4px var(--s2); padding: var(--s2) 0 var(--s2) var(--s4); }
+  .about-page .six-line li::before { left: -5.5px; top: calc(var(--s2) + .45em); }
+  .about-page .six-line .pre li::before { left: -6px; top: calc(var(--s2) + .45em); }
+  .about-page .six-line li::after { font-size: 1rem; margin: 0; }
+  .about-page .six-line span { flex-basis: 100%; }
+  .about-page .for-grid { grid-template-columns: 1fr; }
+  .about-page .office { max-width: 260px; }
+  .about-page .beats { grid-template-columns: 1fr; }
+  .about-page .years li { grid-template-columns: 1fr; padding-left: var(--s5); }
+  .about-page .years li::before { left: 4px; }
+  .about-page .years li::after { left: 0; }
+  .about-page .rungs li { grid-template-columns: 1fr; }
+  .about-page .rungs .st { justify-self: start; }
+  .about-page .action { padding: var(--s5) var(--s4); }
+}
+@media (prefers-reduced-motion: reduce) { .about-page .more summary::before { transition: none; } }
+
+/* Two actions: the Orchestrator first, the call second */
+.btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
+.cta.ghost { background: transparent; color: var(--accent-bright); border: 1px solid var(--accent); }
+.cta.ghost:hover { background: transparent; border-color: var(--accent-bright); }
