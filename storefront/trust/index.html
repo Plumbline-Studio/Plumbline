@@ -83,6 +83,7 @@
 </style>
 <link rel="stylesheet" href="/css/finish.css">
 <link rel="stylesheet" href="/css/datum.css">
+<link rel="stylesheet" href="/css/trust.css">
 <script src="/js/datum.js" defer></script>
 </head>
 <body>
@@ -93,98 +94,114 @@
   <a class="book" href="https://calendly.com/plumblinestudio/30min" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/plumblinestudio/30min'});return false;}">Book a call</a><button class="navbtn" type="button" aria-label="Menu" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('open');this.setAttribute('aria-expanded',t.classList.contains('open'))"><i></i><i></i><i></i></button><nav class="links" aria-label="Site"><a href="/solutions/">Solutions</a><a href="/operating-systems/">Operating Systems</a><a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/">Proof</a><a href="/resources/">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a><span class="mode" role="group" aria-label="Look"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="light" aria-pressed="false">Light</button></span></nav>
 </header>
 <div style="position:relative">
-<header class="hero wrap">
+<header class="hero wrap trust-hero">
   <div class="plumb" aria-hidden="true"><div class="line"></div><div class="bob"></div></div>
   <p class="kicker">Trust</p>
   <h1>What I put in writing before I start.</h1>
   <p class="lede">Every job's scope says where it runs, what data it touches, who can get in, how AI is used, and what you get at the end. If you are an Integrator checking me before you say yes, or an IT firm checking me for a client, start here.</p>
+  <div class="btns"><a class="cta btn" href="https://orchestrator.plumblinestudio.dev/?eos=on">Show me what's stuck</a><a class="cta ghost btn" href="https://calendly.com/plumblinestudio/30min" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/plumblinestudio/30min'});return false;}">Book a 30-minute call</a></div>
+  <p class="small"><a href="#scope">See what goes in a scope →</a></p>
 </header>
 </div>
 
-<section class="wrap" id="company">
-  <p class="kicker">Who you are hiring</p>
-  <h2>The company behind the work</h2>
-  <div class="points">
-    <div class="point"><b>Plumbline Studio LLC</b><p>A Virginia company, started in 2026, run by <a href="/about/">Kyle Knight</a> in Roanoke.</p></div>
-    <div class="point"><b>A written agreement</b><p>Every job has a signed scope with its price. Half is paid to start, and half when it is done. You see it before you say yes.</p></div>
-  </div>
-</section>
+<main class="wrap trust-page">
+  <section id="company" class="who">
+    <img class="portrait" src="/img/trust/kyle-420.webp" srcset="/img/trust/kyle-240.webp 240w, /img/trust/kyle-420.webp 420w" sizes="(max-width: 560px) 120px, 180px" width="420" height="506" alt="Kyle Knight, who runs Plumbline Studio, in a black and white portrait.">
+    <div>
+      <p class="kicker">Who you are hiring</p>
+      <h2>The company behind the work</h2>
+      <dl class="terms">
+        <div><dt>Plumbline Studio LLC</dt><dd>A Virginia company, started in 2026, run by <a href="/about/">Kyle Knight</a> in Roanoke.</dd></div>
+        <div><dt>A written agreement</dt><dd>Every job has a signed scope with its price. Half is paid to start, and half when it is done. You see it before you say yes.</dd></div>
+      </dl>
+    </div>
+  </section>
 
-<section class="wrap" id="scope">
-  <p class="kicker">In every scope</p>
-  <h2>Written down for each job</h2>
-  <div class="points">
-    <div class="point"><b>Hosting</b><p>Where it runs, whose account it is in, and what it costs each month. When I can, it runs in an account you or your client own.</p></div>
-    <div class="point"><b>Data</b><p>What the tool keeps or passes along, where it lives, and how long it stays. Private data is named. Nothing is guessed.</p></div>
-    <div class="point"><b>Access</b><p>Who can sign in to what, and how much they can do. How my own access works during the build, and after. If your customers sign in, like on an approvals portal, each one sees only their own jobs.</p></div>
-    <div class="point"><b>AI use</b><p>Which AI tools may touch your data, if any, and for what. If the answer is none, the page says none. My AI helpers never send, post, pay or publish anything in anyone's name.</p></div>
-    <div class="point"><b>Your rules</b><p>If you or your client have rules for passwords, backups, logs or vendors, they go on the page and on the “done” list.</p></div>
-    <div class="point"><b>Handover</b><p>What you get at the end: the working tool, the accounts, plain notes and a walkthrough.</p></div>
-  </div>
-</section>
+  <section id="scope">
+    <p class="kicker">In every scope</p>
+    <h2>Written down for each job</h2>
+    <div class="sheet reach">
+      <p class="sheet-head" aria-hidden="true">Scope</p>
+      <dl class="terms ruled">
+        <div><dt>Hosting</dt><dd>Where it runs, whose account it is in, and what it costs each month. When I can, it runs in an account you or your client own.</dd></div>
+        <div><dt>Data</dt><dd>What the tool keeps or passes along, where it lives, and how long it stays. Private data is named. Nothing is guessed.</dd></div>
+        <div><dt>Access</dt><dd>Who can sign in to what, and how much they can do. How my own access works during the build, and after. If your customers sign in, like on an approvals portal, each one sees only their own jobs.</dd></div>
+        <div><dt>AI use</dt><dd>Which AI tools may touch your data, if any, and for what. If the answer is none, the page says none. My AI helpers never send, post, pay or publish anything in anyone's name.</dd></div>
+        <div><dt>Your rules</dt><dd>If you or your client have rules for passwords, backups, logs or vendors, they go on the page and on the “done” list.</dd></div>
+        <div><dt>Handover</dt><dd>What you get at the end: the working tool, the accounts, plain notes and a walkthrough.</dd></div>
+      </dl>
+    </div>
+  </section>
 
-<section class="wrap" id="rules">
-  <p class="kicker">On every job</p>
-  <h2>Rules that don't change</h2>
-  <div class="points">
-    <div class="point"><b>No secrets in code</b><p>Passwords and keys live in the host's settings. They are never in the code or its history.</p></div>
-    <div class="point"><b>Access checked before launch</b><p>Who can see what is set up for each person, and checked before the tool goes live.</p></div>
-    <div class="point"><b>A person says yes to every change</b><p>AI drafts and checks code. Every change passes automatic checks and a person's review before it goes in.</p></div>
-    <div class="point"><b>Nothing sent in your name</b><p>No email, post or payment goes to your customers or staff because an AI decided to. A person decides.</p></div>
-    <div class="point"><b>Live data touched last</b><p>Changes to live systems are planned step by step, with a backup first. <a href="/how-a-build-runs/#handover">See a real switch-on plan →</a></p></div>
-  </div>
-</section>
+  <section id="rules">
+    <p class="kicker">On every job</p>
+    <h2>Rules that don't change</h2>
+    <ol class="rule-list">
+      <li><b>No secrets in code</b><span>Passwords and keys live in the host's settings. They are never in the code or its history.</span></li>
+      <li><b>Access checked before launch</b><span>Who can see what is set up for each person, and checked before the tool goes live.</span></li>
+      <li><b>A person says yes to every change</b><span>AI drafts and checks code. Every change passes automatic checks and a person's review before it goes in.</span></li>
+      <li><b>Nothing sent in your name</b><span>No email, post or payment goes to your customers or staff because an AI decided to. A person decides.</span></li>
+      <li><b>Live data touched last</b><span>Changes to live systems are planned step by step, with a backup first. <a href="/how-a-build-runs/#handover">See a real switch-on plan →</a></span></li>
+    </ol>
+  </section>
 
-<section class="wrap" id="owns">
-  <p class="kicker">Who owns what</p>
-  <h2>Once you pay, it's yours</h2>
-  <div class="points">
-    <div class="point"><b>You own the work</b><p>The code, the prompts, the setup and what the AI makes for your job belong to you, or to your client if you say so.</p></div>
-    <div class="point"><b>Your data stays your data</b><p>Your data is used only for your job. It is not used to train AI models.</p></div>
-    <div class="point"><b>My own tools</b><p>I keep the tools I had before the job. You may use them inside your build, free, for good.</p></div>
-  </div>
-</section>
+  <section id="owns" class="vow">
+    <p class="kicker">Who owns what</p>
+    <h2 class="statement">Once you pay, it's yours</h2>
+    <ul class="vows">
+      <li><b>You own the work</b><span>The code, the prompts, the setup and what the AI makes for your job belong to you, or to your client if you say so.</span></li>
+      <li><b>Your data stays your data</b><span>Your data is used only for your job. It is not used to train AI models.</span></li>
+      <li><b>My own tools</b><span>I keep the tools I had before the job. You may use them inside your build, free, for good.</span></li>
+    </ul>
+  </section>
 
-<section class="wrap" id="week">
-  <p class="kicker">Every week, in writing</p>
-  <h2>You always know what changed</h2>
-  <div class="points">
-    <div class="point"><b>A weekly note</b><p>What got done, what is next, and anything that is stuck. In plain words you can send to your client.</p></div>
-    <div class="point"><b>Each change on the record</b><p>What changed, what it cost, and who said yes.</p></div>
-    <div class="point"><b>Who can get in</b><p>Each person gets their own account. No shared passwords. When the job ends, my access ends too, unless you ask me to stay.</p></div>
-  </div>
-</section>
+  <section id="week">
+    <p class="kicker">Every week, in writing</p>
+    <h2>You always know what changed</h2>
+    <ol class="beats reach" aria-label="What you get in writing">
+      <li><b>A weekly note</b><span>What got done, what is next, and anything that is stuck. In plain words you can send to your client.</span></li>
+      <li><b>Each change on the record</b><span>What changed, what it cost, and who said yes.</span></li>
+      <li class="key"><b>Who can get in</b><span>Each person gets their own account. No shared passwords. When the job ends, my access ends too, unless you ask me to stay.</span></li>
+    </ol>
+  </section>
 
-<section class="wrap" id="incident">
-  <p class="kicker">If something goes wrong</p>
-  <h2>You hear from me within 24 hours</h2>
-  <p>If I find out your data, or your client's, may have been seen by someone who should not see it, I tell you within 24 hours of finding out. Then I tell you what happened, what I did, and what comes next.</p>
-  <!-- Insurance slot: Kyle has not decided on cover yet. Add one line here when he does, e.g. "I carry [kind] insurance." Do not publish until then. -->
-</section>
+  <section id="incident" class="clock">
+    <p class="kicker">If something goes wrong</p>
+    <h2>You hear from me within 24 hours</h2>
+    <div class="clock-row">
+      <p class="big-num" aria-hidden="true">24<span>hours</span></p>
+      <p>If I find out your data, or your client's, may have been seen by someone who should not see it, I tell you within 24 hours of finding out. Then I tell you what happened, what I did, and what comes next.</p>
+    </div>
+    <!-- Insurance slot: Kyle has not decided on cover yet. Add one line here when he does, e.g. "I carry [kind] insurance." Do not publish until then. -->
+  </section>
 
-<section class="wrap" id="plainly">
-  <p class="kicker">Plainly</p>
-  <h2>What I don't have</h2>
-  <p>I'm one builder, not a security firm. I don't have a SOC 2 report or any other certificate. If your client needs one, or has a security form to fill in, tell me on the first call. I will answer it honestly, or tell you I'm not the right fit.</p>
-</section>
+  <section id="plainly" class="plain-note">
+    <p class="kicker">Plainly</p>
+    <h2>What I don't have</h2>
+    <p class="honest">I'm one builder, not a security firm. I don't have a SOC 2 report or any other certificate. If your client needs one, or has a security form to fill in, tell me on the first call. I will answer it honestly, or tell you I'm not the right fit.</p>
+  </section>
 
-<section class="wrap" id="privacy">
-  <p class="kicker">Privacy</p>
-  <h2>What this site keeps</h2>
-  <ul class="plain">
-    <li>Visits are counted with Cloudflare Web Analytics. It does not use cookies or follow you to other sites.</li>
-    <li>If you book a call, Calendly takes your name and email to set it up.</li>
-    <li>If you email me, I keep the email so I can answer it.</li>
-    <li>I don't sell or share your details. Ask me to delete them at <a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a> and I will.</li>
-  </ul>
-</section>
+  <section id="privacy">
+    <p class="kicker">Privacy</p>
+    <h2>What this site keeps</h2>
+    <ul class="keeps">
+      <li>Visits are counted with Cloudflare Web Analytics. It does not use cookies or follow you to other sites.</li>
+      <li>If you book a call, Calendly takes your name and email to set it up.</li>
+      <li>If you email me, I keep the email so I can answer it.</li>
+      <li>I don't sell or share your details. Ask me to delete them at <a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a> and I will.</li>
+    </ul>
+  </section>
 
-<section class="wrap contact" id="contact">
-  <h2>Have rules to meet?</h2>
-  <p class="muted" style="margin:0 auto var(--s5)">Bring them to the first call.</p>
-  <a class="cta" href="https://calendly.com/plumblinestudio/30min" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/plumblinestudio/30min'});return false;}">Book a 30-minute call</a>
-  <span class="subcta"><a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a> · <a href="/partners/">How we work →</a></span>
-</section>
+  <section id="contact" class="end">
+    <p class="kicker">Next step</p>
+    <div class="action">
+      <h2>Have rules to meet?</h2>
+      <p class="muted">Bring them to the first call.</p>
+      <div class="btns"><a class="cta btn" href="https://orchestrator.plumblinestudio.dev/?eos=on">Show me what's stuck</a><a class="cta ghost btn" href="https://calendly.com/plumblinestudio/30min" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/plumblinestudio/30min'});return false;}">Book a 30-minute call</a></div>
+      <p class="subcta"><a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a> · <a href="/partners/">How we work →</a></p>
+    </div>
+  </section>
+</main>
 
 <footer>
   <span class="bob" aria-hidden="true"></span>
