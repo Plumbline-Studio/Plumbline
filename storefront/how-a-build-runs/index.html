@@ -158,7 +158,7 @@
   .stage::before{content:""; position:absolute; left:11px; top:0; bottom:0; width:1px; background:var(--gold); opacity:.55;}
   .stage:first-of-type::before{top:36px;}
   .stage:last-of-type::before{bottom:auto; height:36px;}
-  .stage .num{position:relative; z-index:1; align-self:start; justify-self:start; background:var(--navy); color:var(--gold); padding:4px 0;}
+  .stage .num{position:relative; z-index:1; align-self:start; justify-self:start; background:var(--bar); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); border-radius:8px; color:var(--gold); padding:4px 4px;}
   .stage .num::after{content:""; display:block; width:9px; height:9px; background:var(--gold); transform:rotate(45deg); margin:8px 0 0 7px;}
   .stage:first-of-type{border-top:0;}
   .stage .num{font:500 .85rem 'JetBrains Mono',monospace; color:var(--gold); padding-top:6px;}
