@@ -93,8 +93,6 @@
   footer .bob{display:inline-block; width:8px; height:8px; background:var(--accent); transform:rotate(45deg); margin-bottom:var(--s3);}
   footer .tagline{font:500 1.15rem var(--f-display); color:var(--accent); margin:0 auto var(--s2);}
   footer .area{font-size:.82rem; margin-top:var(--s2);}
-  .check{background:var(--deep); border:1px dashed var(--line); border-radius:var(--r-md); padding:var(--s6);}
-  .check p{margin:0;}
 </style>
 <link rel="stylesheet" href="/css/finish.css">
 <link rel="stylesheet" href="/css/datum.css">
@@ -119,23 +117,19 @@
 
 <main class="wrap home">
   <section id="h-approvals" class="feat">
-    <p class="kicker">01 / Where most builds start</p>
-    <h2>Get the customer’s yes, and keep it.</h2>
-    <p class="intro">Jobs stall while they wait on a customer’s yes. The Approvals Portal gives the customer one private link to check the order and say yes.</p>
+    <p class="kicker">The wall I see most</p>
+    <h2>The job is ready. The customer hasn’t said yes.</h2>
+    <ol class="beats" aria-label="Before and after">
+      <li><b>Before</b><span>The drawings sit in someone’s inbox. The crew waits.</span></li>
+      <li><b>One link</b><span>The customer checks the order and says yes.</span></li>
+      <li class="key"><b>The clock starts</b><span>Anything new after that is a change order.</span></li>
+    </ol>
     <figure class="shot reach">
       <img src="/img/home/portal-1400.webp" srcset="/img/home/portal-760.webp 760w, /img/home/portal-1400.webp 1400w" sizes="(min-width: 900px) 1020px, 100vw" width="1400" height="960" alt="A customer’s order page after they said yes. A clock shows 44 days of lead time left, and a progress bar shows the order is in progress. Sample data." data-full="/case-studies/fabricator-order-portal/img/confirmed.jpg" fetchpriority="high">
-      <figcaption>Built for a commercial fabricator. The lead-time clock starts when the customer says yes. Sample data, client name blurred.</figcaption>
+      <figcaption>The Approvals Portal, built for a commercial fabricator. Sample data, client name blurred.</figcaption>
     </figure>
-    <ol class="flow reach" aria-label="The six steps of a customer’s yes">
-      <li><b>Pick</b><span>Selections</span></li>
-      <li><b>Show</b><span>Proofs, drawings</span></li>
-      <li><b>Answer</b><span>Yes, or change it</span></li>
-      <li class="key"><b>Lock</b><span>The clock starts</span></li>
-      <li><b>Change</b><span>Change order</span></li>
-      <li class="warn"><b>Remind</b><span>Where jobs break</span></li>
-    </ol>
     <details class="more">
-      <summary>What each step means</summary>
+      <summary>The six steps of a customer’s yes</summary>
       <p>Many companies wait on a customer’s yes before work can move. Contractors wait on a homeowner’s pick. Agencies wait on a client’s okay. Fabricators wait on signed drawings. They use different words. The steps are the same.</p>
       <dl class="defs">
         <dt>Pick</dt><dd>The customer chooses from what you offer: finishes, materials, options. Trade words: selections.</dd>
@@ -150,8 +144,8 @@
   </section>
 
   <section id="h-build">
-    <p class="kicker">02 / What else I build</p>
-    <h2>A named problem. A named tool.</h2>
+    <p class="kicker">Two more I hear about</p>
+    <h2>Same kind of wall. Different tool.</h2>
     <div class="pair reach">
       <a class="tool-tile" href="/solutions/#intake">
         <img src="/img/home/intake-960.webp" srcset="/img/home/intake-560.webp 560w, /img/home/intake-960.webp 960w" sizes="(min-width: 900px) 560px, 100vw" width="960" height="667" alt="A short form that asks what the person wants made before anything else." loading="lazy">
@@ -161,83 +155,16 @@
       </a>
       <a class="tool-tile type" href="/solutions/#scorecard">
         <span class="t-label">Auto Scorecard</span>
-        <span class="t-prob big">Someone types the weekly numbers by hand.</span>
+        <span class="t-prob big">The weekly numbers are typed by hand. No one trusts them.</span>
         <span class="t-fix">The numbers come in from QuickBooks or job software each week. No one copies them on Monday.</span>
       </a>
     </div>
     <p class="links-row"><a href="/solutions/#more">See all 12 problems and tools →</a></p>
   </section>
 
-  <section id="signs">
-    <p class="kicker">03 / When to send someone</p>
-    <h2>Five signs a client needs a build.</h2>
-    <ol class="signs-list">
-      <li>Jobs stall while they wait on the customer’s yes.</li>
-      <li>The weekly numbers are typed in by hand, and no one trusts them.</li>
-      <li>A 90-day priority is stuck because a tool doesn’t exist yet.</li>
-      <li>The same problem comes back quarter after quarter, and the fix is a tool.</li>
-      <li>The process is written down, but the software doesn’t match it.</li>
-    </ol>
-    <p class="aside">If the wall is about people, roles or trust, that is your work, not mine. I will say so.</p>
-  </section>
-
-  <section id="intro-note">
-    <div class="action">
-      <p class="kicker">04 / The intro note</p>
-      <h2>One short note is the whole intro.</h2>
-      <p class="muted">Put in the names. Send it to your client’s Integrator.</p>
-      <div class="note-row">
-        <button class="cta btn" type="button" id="copy-note" hidden>Copy the intro note</button>
-        <p class="status" id="copy-status" aria-live="polite">Select the note to copy it.</p>
-      </div>
-      <details class="note-box" id="note-box" open>
-        <summary>Read the note first</summary>
-        <div class="note-text" id="note-text">Hi [name],
-
-I’d like you to meet Kyle Knight at Plumbline Studio. He builds the tools a company’s plan needs, like a place where customers say yes to a job, or weekly numbers that fill in on their own. He doesn’t coach. I still do that.
-
-Start here. It’s free: https://orchestrator.plumblinestudio.dev/?eos=on
-
-Tell it what is stuck, and it maps it in your words. If a build would help, Kyle takes it from there.
-
-[Your name]</div>
-      </details>
-      <p class="small">Rather talk first? <a href="https://calendly.com/plumblinestudio/30min">Book 30 minutes</a>.</p>
-    </div>
-  </section>
-
-  <section id="h-promises" class="vow">
-    <div class="vow-text">
-      <p class="kicker">05 / The promises</p>
-      <h2 class="statement">The client stays yours.</h2>
-      <ul class="vows">
-        <li>I will not go around you.</li>
-        <li>I never teach EOS. I build.</li>
-        <li>No referral fees, so your advice stays clean.</li>
-        <li>One small job first, at a fixed price, with a short note in writing every week.</li>
-        <li>With your client’s okay, you hear how it went, so you have it for your next session.</li>
-      </ul>
-      <p class="small">The full terms are on <a href="/partners/">How we work</a>.</p>
-    </div>
-    <figure class="vow-art reach">
-      <img src="/img/home/plumb-bob-1536.webp" srcset="/img/home/plumb-bob-900.webp 900w, /img/home/plumb-bob-1536.webp 1536w" sizes="(min-width: 900px) 640px, 100vw" width="1536" height="1024" alt="" loading="lazy">
-    </figure>
-  </section>
-
-  <section id="how">
-    <p class="kicker">06 / How it goes</p>
-    <h2>Four steps, and you stay the coach.</h2>
-    <ol class="datum-steps reach">
-      <li><b>You send the note.</b><span>Two lines about the client and the wall.</span></li>
-      <li><b>We map the wall.</b><span>In the free <a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a>, in the client’s words.</span></li>
-      <li><b>One small job.</b><span>One page with the plan and the price. A note every week.</span></li>
-      <li><b>It is handed back.</b><span>The client owns it and runs it.</span></li>
-    </ol>
-  </section>
-
   <section id="proof">
-    <p class="kicker">07 / Real work</p>
-    <h2>Real builds, with the limits shown.</h2>
+    <p class="kicker">Real work</p>
+    <h2>Built, shipped and still running.</h2>
     <p class="muted">Some name the client. The rest stay unnamed until the client says yes.</p>
     <div class="stories reach">
       <a class="story lead-story" href="/case-studies/renaissance/">
@@ -258,10 +185,39 @@ Tell it what is stuck, and it maps it in your words. If a build would help, Kyle
     <p class="links-row"><a href="/case-studies/">All case studies →</a></p>
   </section>
 
+  <section id="h-promises" class="vow">
+    <div class="vow-text">
+      <p class="kicker">If you send someone</p>
+      <h2 class="statement">The client stays yours.</h2>
+      <ul class="vows">
+        <li>I will not go around you.</li>
+        <li>I never teach EOS. I build.</li>
+        <li>No referral fees, so your advice stays clean.</li>
+        <li>One small job first, at a fixed price, with a short note in writing every week.</li>
+        <li>With your client’s okay, you hear how it went, so you have it for your next session.</li>
+      </ul>
+      <p class="small">The full terms are on <a href="/partners/">How we work</a>.</p>
+    </div>
+    <figure class="vow-art reach">
+      <img src="/img/home/plumb-bob-1536.webp" srcset="/img/home/plumb-bob-900.webp 900w, /img/home/plumb-bob-1536.webp 1536w" sizes="(min-width: 900px) 640px, 100vw" width="1536" height="1024" alt="" loading="lazy">
+    </figure>
+  </section>
+
+  <section id="how">
+    <p class="kicker">How it goes</p>
+    <h2>Four steps, and you stay the coach.</h2>
+    <ol class="datum-steps reach">
+      <li><b>You send the note.</b><span>Two lines about the client and the wall.</span></li>
+      <li><b>We map the wall.</b><span>In the free <a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a>, in the client’s words.</span></li>
+      <li><b>One small job.</b><span>One page with the plan and the price. A note every week.</span></li>
+      <li><b>It is handed back.</b><span>The client owns it and runs it.</span></li>
+    </ol>
+  </section>
+
   <section id="about" class="me">
     <img class="portrait" src="/img/home/kyle-420.webp" width="420" height="506" alt="Kyle Knight, founder of Plumbline Studio." loading="lazy">
     <div>
-      <p class="kicker">08 / Who builds it</p>
+      <p class="kicker">Who builds it</p>
       <h2>Kyle Knight</h2>
       <p>I have spent 16 years fixing how companies run. Then I build the tools that keep the fix in place.</p>
       <p>At a custom lighting and furniture maker, I built two websites, the back end its staff use to run them, a catalog with spec sheets and a staff handbook. It runs for about $100 a month. Vendors had asked for $90,000 a year.</p>
@@ -270,7 +226,7 @@ Tell it what is stuck, and it maps it in your words. If a build would help, Kyle
   </section>
 
   <section id="questions" class="faq">
-    <p class="kicker">09 / Questions</p>
+    <p class="kicker">Questions</p>
     <h2>What people ask first.</h2>
     <details><summary>What does a build cost?</summary><p>Most builds cost $2,500 to $15,000. The Approvals Portal usually runs $6,000 to $12,000, and the Auto Scorecard $4,000 to $8,000. After a 30-minute call, you get one page with the plan and one fixed price. You pay half to start and half when it is done. <a href="/solutions/#pricing">See the price for each tool</a>.</p></details>
     <details><summary>Do you teach EOS or coach the team?</summary><p>No. That is the EOS Implementer’s work. I build.</p></details>
@@ -278,12 +234,36 @@ Tell it what is stuck, and it maps it in your words. If a build would help, Kyle
     <details><summary>What do you build?</summary><p>Tools for the walls a plan keeps hitting, like the Approvals Portal or the Auto Scorecard. <a href="/solutions/">See all the products</a>.</p></details>
   </section>
 
-  <section>
-    <div class="check">
-      <p class="kicker">Your turn</p>
-      <h2>Seen one of these walls this week?</h2>
-      <p>Send the intro note, or book 30 minutes to talk it through.</p>
-      <div class="btns" style="margin-top:var(--s4)"><a class="cta btn" href="#intro-note">Get the intro note</a><a class="cta ghost btn" href="https://calendly.com/plumblinestudio/30min">Book 30 minutes</a></div>
+  <section id="intro-note">
+    <span id="signs" class="anchor" aria-hidden="true"></span>
+    <div class="action">
+      <p class="kicker">The intro note</p>
+      <h2>One short note is the whole intro.</h2>
+      <p class="muted">Send it when you hear:</p>
+      <ul class="when">
+        <li>“That 90-day priority is stuck. The tool doesn’t exist yet.”</li>
+        <li>“This keeps coming back every quarter.”</li>
+        <li>“It’s written down, but the software doesn’t match it.”</li>
+      </ul>
+      <p class="aside">If the wall is about people, roles or trust, that is your work, not mine. I will say so.</p>
+      <p class="muted">Put in the names. Send it to your client’s Integrator.</p>
+      <div class="note-row">
+        <button class="cta btn" type="button" id="copy-note" hidden>Copy the intro note</button>
+        <p class="status" id="copy-status" aria-live="polite">Select the note to copy it.</p>
+      </div>
+      <details class="note-box" id="note-box" open>
+        <summary>Read the note first</summary>
+        <div class="note-text" id="note-text">Hi [name],
+
+I’d like you to meet Kyle Knight at Plumbline Studio. He builds the tools a company’s plan needs, like a place where customers say yes to a job, or weekly numbers that fill in on their own. He doesn’t coach. I still do that.
+
+Start here. It’s free: https://orchestrator.plumblinestudio.dev/?eos=on
+
+Tell it what is stuck, and it maps it in your words. If a build would help, Kyle takes it from there.
+
+[Your name]</div>
+      </details>
+      <p class="small">Rather talk first? <a href="https://calendly.com/plumblinestudio/30min">Book 30 minutes</a>.</p>
     </div>
   </section>
 </main>

@@ -15,17 +15,22 @@
   border: 1px solid var(--hair); box-shadow: var(--glass-shadow-sm, 0 10px 30px rgba(0,0,0,.25)); }
 .shot figcaption { margin-top: var(--s3); font: 400 .78rem/1.5 var(--f-mono); color: var(--muted); letter-spacing: .02em; max-width: var(--measure); }
 
-/* ---------- the six steps of a customer's yes ---------- */
-.flow { list-style: none; padding: 0; margin: var(--s7) 0 var(--s4); display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; counter-reset: step; }
-.flow li { position: relative; padding: var(--s5) var(--s3) 0 0; border-top: 1px solid var(--datum); counter-increment: step; }
-.flow li::before { content: ""; position: absolute; left: 0; top: -5px; width: 9px; height: 9px; background: var(--bg); border: 1px solid var(--datum-d); transform: rotate(45deg); }
-.flow li::after { content: "0" counter(step); position: absolute; left: 0; top: -2em; font: 400 .7rem var(--f-mono); color: var(--muted); letter-spacing: .1em; }
-.flow b { display: block; font: 500 1.3rem/1.2 var(--f-display); color: var(--ink); }
-.flow span { display: block; margin-top: 4px; font-size: .88rem; color: var(--muted); line-height: 1.4; }
-.flow .key::before { background: var(--accent); border-color: var(--accent); width: 11px; height: 11px; top: -6px; }
-.flow .key b { color: var(--accent-bright); }
-.flow .warn { border-top-style: dashed; }
-.flow .warn span { color: var(--accent-bright); }
+/* ---------- before, one link, the clock starts ---------- */
+.beats { list-style: none; padding: 0; margin: var(--s5) 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); max-width: 46em; }
+.beats li { position: relative; padding-top: var(--s4); border-top: 1px solid var(--datum); }
+.beats li::before { content: ""; position: absolute; left: 0; top: -5px; width: 9px; height: 9px; background: var(--bg); border: 1px solid var(--datum-d); transform: rotate(45deg); }
+.beats b { display: block; font: 500 1.2rem/1.25 var(--f-display); color: var(--ink); }
+.beats span { display: block; margin-top: 4px; color: var(--muted); font-size: .95rem; line-height: 1.45; }
+.beats li:first-child { border-top-style: dashed; }
+.beats .key::before { background: var(--accent); border-color: var(--accent); width: 11px; height: 11px; top: -6px; }
+.beats .key b { color: var(--accent-bright); }
+
+/* ---------- when to send the note ---------- */
+.when { list-style: none; padding: 0; margin: var(--s2) 0 var(--s3); }
+.when li { font: 400 1.08rem/1.45 var(--f-display); color: var(--ink); padding: 6px 0 6px 1.4em; position: relative; }
+.when li::before { content: ""; position: absolute; left: 2px; top: .8em; width: 6px; height: 6px; background: var(--accent); transform: rotate(45deg); }
+.action .aside { margin: 0 0 var(--s4); font-size: .95rem; }
+.anchor { position: relative; top: -40px; display: block; height: 0; }
 
 /* ---------- open-to-read details ---------- */
 .more { margin: var(--s4) 0; }
@@ -58,11 +63,6 @@
 .story .go::after { content: " →"; }
 .lead-story > b { font-size: 1.5rem; }
 
-/* ---------- five signs ---------- */
-.signs-list { list-style: none; padding: 0; margin: var(--s4) 0 0; counter-reset: sign; max-width: 36em; }
-.signs-list li { counter-increment: sign; display: grid; grid-template-columns: 2.6em 1fr; padding: var(--s3) 0; border-bottom: 1px solid var(--hair); font: 400 1.18rem/1.45 var(--f-display); color: var(--ink); }
-.signs-list li:first-child { border-top: 1px solid var(--hair); }
-.signs-list li::before { content: "0" counter(sign); font: 400 .78rem/2.3 var(--f-mono); color: var(--accent); letter-spacing: .08em; }
 .aside { color: var(--muted); margin-top: var(--s4); }
 
 /* ---------- the intro note: the one glass panel on the page ---------- */
@@ -109,18 +109,16 @@
   .vow-art img { min-height: 0; aspect-ratio: 3 / 2; }
   .tool-tile.type { min-height: 0; }
   .datum-steps { grid-template-columns: repeat(2, 1fr); }
-  .flow { grid-template-columns: repeat(3, 1fr); row-gap: var(--s6); }
+  .beats { grid-template-columns: 1fr; gap: var(--s4); }
 }
 @media (max-width: 560px) {
   .home section { padding-block: var(--s7) var(--s1); }
-  .flow { grid-template-columns: repeat(2, 1fr); }
   .datum-steps { grid-template-columns: 1fr; }
   .defs { grid-template-columns: 1fr; gap: 2px; }
   .defs dd { margin-bottom: var(--s3); }
   .me { grid-template-columns: 1fr; gap: var(--s4); }
   .portrait { order: 0; width: 120px; margin-top: 0; }
   .action { padding: var(--s5) var(--s4); }
-  .signs-list li { font-size: 1.08rem; }
 }
 @media (prefers-reduced-motion: reduce) { .more summary::before, .note-box summary::before, .tool-tile, .story { transition: none; } }
 /* the portal screen is tall: show its top, the full screen opens on a tap */
