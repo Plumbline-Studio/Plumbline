@@ -155,17 +155,16 @@
   }
 
   /* ---------- the plumb bob ----------
-     A cap where the cord ties on, a rounded shoulder, then a straight taper to a soft point.
+     A rounded shoulder under a small brass cap (drawn in CSS), then a straight taper to a soft point.
      The lens bends the scene by the real distance to this outline, so the glass reads as a
      solid, weighted bob and not a flat cut-out. */
   function bobPath(W, H) {
     function P(u, v) { return (u * W).toFixed(1) + ' ' + (v * H).toFixed(1); }
-    return 'M' + P(.42, 0) + ' L' + P(.58, 0) + ' L' + P(.58, .055) +
-      ' C' + P(.82, .075) + ' ' + P(1, .17) + ' ' + P(1, .30) +
-      ' C' + P(1, .37) + ' ' + P(.975, .41) + ' ' + P(.94, .46) +
+    return 'M' + P(.5, 0) + ' C' + P(.80, 0) + ' ' + P(1, .14) + ' ' + P(1, .29) +
+      ' C' + P(1, .36) + ' ' + P(.975, .40) + ' ' + P(.94, .45) +
       ' L' + P(.535, .975) + ' Q' + P(.5, 1.012) + ' ' + P(.465, .975) +
-      ' L' + P(.06, .46) + ' C' + P(.025, .41) + ' ' + P(0, .37) + ' ' + P(0, .30) +
-      ' C' + P(0, .17) + ' ' + P(.18, .075) + ' ' + P(.42, .055) + ' Z';
+      ' L' + P(.06, .45) + ' C' + P(.025, .40) + ' ' + P(0, .36) + ' ' + P(0, .29) +
+      ' C' + P(0, .14) + ' ' + P(.20, 0) + ' ' + P(.5, 0) + ' Z';
   }
   function edt(f, w, h) { // exact squared distance to the nearest feature (Felzenszwalb)
     var INF = 1e20, n = Math.max(w, h), d = new Float64Array(n), v = new Int32Array(n), z = new Float64Array(n + 1), g = new Float64Array(n);
@@ -242,7 +241,7 @@
     if (el.getAttribute('data-shape') === 'bob') {
       var path = bobPath(W, H);
       el.style.clipPath = "path('" + path + "')"; el.style.webkitClipPath = el.style.clipPath;
-      oo = { bezel: 999, thick: W * .5, refract: o.refract, chroma: o.chroma, blur: o.blur, ior: o.ior, spec: o.spec, back: o.back, hair: .55,
+      oo = { bezel: 999, thick: W * .3, refract: 16, chroma: 1.4, blur: .6, ior: o.ior, spec: o.spec, back: o.back, hair: .55,
              sd: shapeSD(path, W, H, m, k) };
     }
     var mp = maps(W, H, m, r, oo, k);

@@ -204,13 +204,17 @@ main.datum > section > .eyebrow::before, main.datum > section > div > .eyebrow::
 .split > div > .eyebrow { margin-left: 0; }
 
 /* the plumb bob */
-.drop.bob { border-radius: 0; right: -150px; top: 20px; width: 120px; height: 186px; box-shadow: none; }
+.drop.bob { border-radius: 0; right: -150px; top: 24px; width: 120px; height: 186px; box-shadow: none; }
 .drop.bob > .m-rim { display: none; }
 .cord { position: absolute; z-index: -1; right: -90px; top: -200px; width: 1.5px; height: 221px; transform: translateX(50%);
-  background: linear-gradient(to bottom, var(--datum), var(--datum-d)); }
+  background: linear-gradient(to bottom, transparent, transparent 55%, var(--datum) 75%, var(--datum-d)); }
+/* the brass cap where the cord ties on: brass marks the point of reference */
+.cord::after { content: ""; position: absolute; left: 50%; bottom: -3px; width: 14px; height: 9px; transform: translateX(-50%);
+  border-radius: 3px 3px 2px 2px; background: linear-gradient(to right, #8a6326, #e7c58c 45%, #b98d45); }
 html[data-quiet] .cord, html[data-solid] .cord { display: none; }
 @media (max-width: 1200px) { .drop.bob { right: 0; top: -20px; width: 92px; height: 142px; } .cord { right: 46px; top: -200px; height: 181px; } }
 @media (max-width: 860px) {
+  .cord::after { width: 9px; height: 6px; bottom: -2px; }
   main.datum::before { left: -12px; top: 100px; } main.datum::after { left: -16px; }
   main.datum > section > .eyebrow::before, main.datum > section > div > .eyebrow::before { left: -16px; width: 8px; height: 8px; }
   .drop.bob { right: 2px; top: -30px; width: 58px; height: 90px; } .cord { right: 31px; top: -200px; height: 171px; }
