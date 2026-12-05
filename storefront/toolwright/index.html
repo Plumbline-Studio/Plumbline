@@ -83,6 +83,7 @@
   .guide .cta{background:var(--accent); color:var(--on-accent);}
   @media (max-width:520px){ .guide{grid-template-columns:1fr;} }
   .gform{display:grid; gap:var(--s3); max-width:30em;}
+  .gform label .opt{font-weight:400; color:var(--muted);}
   .gform label{display:grid; gap:4px; font-size:.9rem; font-weight:600; color:var(--paper-ink);}
   .gform label span{font-weight:400; color:var(--paper-muted);}
   .gform input{font:inherit; font-size:16px; min-height:46px; padding:0 12px; border:1px solid var(--paper-line); border-radius:var(--r-sm); background:var(--cream); color:var(--paper-ink); width:100%; box-sizing:border-box;}
@@ -247,8 +248,8 @@
       <form class="gform" id="guide-form" method="post" action="/guides/toolwright">
         <label>Your email<input type="email" name="email" required autocomplete="email" inputmode="email" maxlength="200"></label>
         <div class="row2">
-          <label>First name <span>(optional)</span><input type="text" name="name" autocomplete="given-name" maxlength="80"></label>
-          <label>Business <span>(optional)</span><input type="text" name="business" autocomplete="organization" maxlength="120"></label>
+          <label><span>First name <span class="opt">(optional)</span></span><input type="text" name="name" autocomplete="given-name" maxlength="80"></label>
+          <label><span>Business <span class="opt">(optional)</span></span><input type="text" name="business" autocomplete="organization" maxlength="120"></label>
         </div>
         <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         <button class="cta" type="submit">Get the guide (PDF)</button>
