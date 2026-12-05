@@ -129,15 +129,15 @@ body::after, html::after { content: none; }
    Behind it, two faint, still pools of light give the glass something to bend. Nothing moves. */
 :root {
   --glass-r: 28px;
-  --spec: rgba(255,255,255,.13);      /* the bright spot where light enters, top left */
-  --caustic: rgba(255,255,255,.06);   /* light gathering at the bottom edge */
-  --edge-lit: rgba(255,255,255,.40);  /* the rim that faces the light */
+  --spec: rgba(255,255,255,.19);      /* the bright spot where light enters, top left */
+  --caustic: rgba(255,255,255,.09);   /* light gathering at the bottom edge */
+  --edge-lit: rgba(255,255,255,.55);  /* the rim that faces the light */
   --edge-dim: rgba(255,255,255,.07);  /* the rim away from it */
-  --bevel-lite: rgba(255,255,255,.09);
+  --bevel-lite: rgba(255,255,255,.14);
   --bevel-dark: rgba(0,0,0,.42);
   --glass-line: rgba(255,255,255,.05);
-  --pool-a: rgba(122,72,142,.16);     /* plum */
-  --pool-b: rgba(210,178,126,.06);    /* gold */
+  --pool-a: rgba(122,72,142,.22);     /* plum */
+  --pool-b: rgba(210,178,126,.08);    /* gold */
   --glass-filter: blur(20px) saturate(165%) brightness(1.06);
   --glass-sheen:
     radial-gradient(85% 55% at 24% -10%, var(--spec), transparent 62%),
@@ -145,7 +145,7 @@ body::after, html::after { content: none; }
     linear-gradient(to bottom, var(--fog), transparent 50%);
   --glass-shadow:
     0 1px 2px rgba(0,0,0,.40), 0 8px 16px -8px rgba(0,0,0,.45), 0 34px 64px -26px rgba(0,0,0,.72),
-    inset 1.5px 1.5px 0 -.5px var(--edge-lit), inset -1px -1px 0 var(--edge-dim),
+    inset 1.5px 1.5px 0 -.5px var(--edge-lit), inset -1px -1px 0 var(--edge-dim), inset 0 3px 6px -3px var(--edge-lit), inset 0 -1.5px 0 -.5px var(--caustic),
     inset 0 20px 30px -24px var(--bevel-lite), inset 0 -18px 28px -20px var(--bevel-dark);
 }
 html[data-theme="light"] {
@@ -160,7 +160,7 @@ html[data-theme="light"] {
   --pool-b: rgba(210,178,126,.14);
   --glass-shadow:
     0 1px 2px rgba(70,40,95,.10), 0 8px 16px -8px rgba(70,40,95,.16), 0 34px 64px -26px rgba(70,40,95,.32),
-    inset 1.5px 1.5px 0 -.5px var(--edge-lit), inset -1px -1px 0 var(--edge-dim),
+    inset 1.5px 1.5px 0 -.5px var(--edge-lit), inset -1px -1px 0 var(--edge-dim), inset 0 3px 6px -3px var(--edge-lit), inset 0 -1.5px 0 -.5px var(--caustic),
     inset 0 20px 30px -24px var(--bevel-lite), inset 0 -18px 28px -20px var(--bevel-dark);
 }
 body::before {
