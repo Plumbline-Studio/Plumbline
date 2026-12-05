@@ -60,7 +60,7 @@
 html[data-theme="light"] {
   /* light: light violet checks, same glass */
   --chk-a: #ece6f3;
-  --chk-b: #ddd2ea;
+  --chk-b: #e1d7ed;
   --leather-op: .35;
   --leather-blend: multiply;
 
