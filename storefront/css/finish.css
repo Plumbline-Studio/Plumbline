@@ -4,18 +4,18 @@
 
 :root {
   --gutter: clamp(22px, 5.6vw, 32px);           /* the side margin of all content, phone to desktop */
-  --sec: clamp(72px, 7vw + 40px, 128px);        /* space above each section */
+  --sec: clamp(64px, 4.5vw + 44px, 104px);        /* space above each section */
   --fs-h1: clamp(2.35rem, 1.55rem + 3.4vw, 3.75rem);
   --fs-h2: clamp(1.7rem, 1.3rem + 1.6vw, 2.35rem);
   --fs-lede: clamp(1.1rem, 1.02rem + .35vw, 1.24rem);
   --fs-body: clamp(16px, 15.3px + .22vw, 17.5px);
 
   /* leather, dark: deep panels, a faint warm thread */
-  --panel-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E %3Cdefs%3E%3CradialGradient id='p' cx='.4' cy='.34' r='.8'%3E %3Cstop offset='0' stop-color='%23fff' stop-opacity='0.06'/%3E%3Cstop offset='.55' stop-color='%23fff' stop-opacity='0'/%3E %3Cstop offset='1' stop-color='%23000' stop-opacity='0.38'/%3E%3C/radialGradient%3E%3C/defs%3E %3Crect width='64' height='64' fill='url(%23p)'/%3E %3Cpath d='M0 .5H64M.5 0V64' stroke='%23fff' stroke-opacity='0.193'/%3E %3Cpath d='M0 63.5H64M63.5 0V64' stroke='%23000' stroke-opacity='0.550'/%3E %3Crect x='6.5' y='7' width='51' height='51' fill='none' stroke='%23000' stroke-opacity='0.35' stroke-dasharray='3.2 2.6' stroke-linecap='round'/%3E %3Crect x='6' y='6.5' width='51' height='51' fill='none' stroke='%23e9dcc8' stroke-opacity='0.13' stroke-dasharray='3.2 2.6' stroke-linecap='round'/%3E %3C/svg%3E");
+  --panel-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E %3Cdefs%3E %3ClinearGradient id='v' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='0.07'/%3E%3Cstop offset='.16' stop-color='%23fff' stop-opacity='0'/%3E%3Cstop offset='.8' stop-color='%23000' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23000' stop-opacity='0.28'/%3E%3C/linearGradient%3E %3ClinearGradient id='h'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='0.049'/%3E%3Cstop offset='.16' stop-color='%23fff' stop-opacity='0'/%3E%3Cstop offset='.8' stop-color='%23000' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23000' stop-opacity='0.196'/%3E%3C/linearGradient%3E %3C/defs%3E %3Crect width='72' height='72' fill='url(%23v)'/%3E%3Crect width='72' height='72' fill='url(%23h)'/%3E %3Cpath d='M0 .5H72M.5 0V72' stroke='%23fff' stroke-opacity='0.150'/%3E %3Cpath d='M0 71.5H72M71.5 0V72' stroke='%23000' stroke-opacity='0.500'/%3E %3Crect x='7.5' y='8' width='57' height='57' fill='none' stroke='%23000' stroke-opacity='0.3' stroke-dasharray='3.4 2.8' stroke-linecap='round'/%3E %3Crect x='7' y='7.5' width='57' height='57' fill='none' stroke='%23e9dcc8' stroke-opacity='0.11' stroke-dasharray='3.4 2.8' stroke-linecap='round'/%3E %3C/svg%3E");
   --grain-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E %3Cfilter id='g' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E %3CfeTurbulence type='fractalNoise' baseFrequency='.26' numOctaves='3' seed='3' stitchTiles='stitch' result='a'/%3E %3CfeTurbulence type='fractalNoise' baseFrequency='.014' numOctaves='2' seed='11' stitchTiles='stitch' result='b'/%3E %3CfeComposite in='a' in2='b' operator='arithmetic' k2='.7' k3='.55' k4='-.12' result='h'/%3E %3CfeDiffuseLighting in='h' surfaceScale='2.6' diffuseConstant='1.05' lighting-color='%239e9e9e'%3E %3CfeDistantLight azimuth='225' elevation='52'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E %3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-  --grain-op: .55;
+  --grain-op: .42;
   --grain-blend: overlay;
-  --frost-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E %3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E %3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='5' stitchTiles='stitch'/%3E %3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.6 -0.22'/%3E%3C/filter%3E %3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --frost-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E %3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E %3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='5' stitchTiles='stitch'/%3E %3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.38 -0.15'/%3E%3C/filter%3E %3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
   --fog: rgba(255,255,255,.035);
   --glass-filter: blur(22px) saturate(140%) brightness(1.12);
   --bar-filter: blur(24px) saturate(150%) brightness(1.08);
@@ -25,11 +25,11 @@
 }
 html[data-theme="light"] {
   /* leather, light: pale violet panels, a cream thread */
-  --panel-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E %3Cdefs%3E%3CradialGradient id='p' cx='.4' cy='.34' r='.8'%3E %3Cstop offset='0' stop-color='%23fff' stop-opacity='0.38'/%3E%3Cstop offset='.55' stop-color='%23fff' stop-opacity='0'/%3E %3Cstop offset='1' stop-color='%23000' stop-opacity='0.13'/%3E%3C/radialGradient%3E%3C/defs%3E %3Crect width='64' height='64' fill='url(%23p)'/%3E %3Cpath d='M0 .5H64M.5 0V64' stroke='%23fff' stroke-opacity='0.070'/%3E %3Cpath d='M0 63.5H64M63.5 0V64' stroke='%23000' stroke-opacity='0.200'/%3E %3Crect x='6.5' y='7' width='51' height='51' fill='none' stroke='%23000' stroke-opacity='0.1' stroke-dasharray='3.2 2.6' stroke-linecap='round'/%3E %3Crect x='6' y='6.5' width='51' height='51' fill='none' stroke='%23ffffff' stroke-opacity='0.6' stroke-dasharray='3.2 2.6' stroke-linecap='round'/%3E %3C/svg%3E");
+  --panel-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E %3Cdefs%3E %3ClinearGradient id='v' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='0.45'/%3E%3Cstop offset='.16' stop-color='%23fff' stop-opacity='0'/%3E%3Cstop offset='.8' stop-color='%23000' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23000' stop-opacity='0.08'/%3E%3C/linearGradient%3E %3ClinearGradient id='h'%3E%3Cstop offset='0' stop-color='%23fff' stop-opacity='0.315'/%3E%3Cstop offset='.16' stop-color='%23fff' stop-opacity='0'/%3E%3Cstop offset='.8' stop-color='%23000' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23000' stop-opacity='0.056'/%3E%3C/linearGradient%3E %3C/defs%3E %3Crect width='72' height='72' fill='url(%23v)'/%3E%3Crect width='72' height='72' fill='url(%23h)'/%3E %3Cpath d='M0 .5H72M.5 0V72' stroke='%23fff' stroke-opacity='0.048'/%3E %3Cpath d='M0 71.5H72M71.5 0V72' stroke='%23000' stroke-opacity='0.160'/%3E %3Crect x='7.5' y='8' width='57' height='57' fill='none' stroke='%23000' stroke-opacity='0.08' stroke-dasharray='3.4 2.8' stroke-linecap='round'/%3E %3Crect x='7' y='7.5' width='57' height='57' fill='none' stroke='%23ffffff' stroke-opacity='0.65' stroke-dasharray='3.4 2.8' stroke-linecap='round'/%3E %3C/svg%3E");
   --grain-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E %3Cfilter id='g' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E %3CfeTurbulence type='fractalNoise' baseFrequency='.26' numOctaves='3' seed='3' stitchTiles='stitch' result='a'/%3E %3CfeTurbulence type='fractalNoise' baseFrequency='.014' numOctaves='2' seed='11' stitchTiles='stitch' result='b'/%3E %3CfeComposite in='a' in2='b' operator='arithmetic' k2='.7' k3='.55' k4='-.12' result='h'/%3E %3CfeDiffuseLighting in='h' surfaceScale='2.6' diffuseConstant='1.05' lighting-color='%23a2a2a2'%3E %3CfeDistantLight azimuth='225' elevation='52'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E %3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
-  --grain-op: .42;
+  --grain-op: .38;
   --grain-blend: soft-light;
-  --frost-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E %3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E %3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='5' stitchTiles='stitch'/%3E %3CfeColorMatrix values='0 0 0 0 0.24 0 0 0 0 0.16 0 0 0 0 0.28 0 0 0 0.45 -0.2'/%3E%3C/filter%3E %3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+  --frost-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E %3Cfilter id='f' x='0' y='0' width='100%25' height='100%25'%3E %3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='5' stitchTiles='stitch'/%3E %3CfeColorMatrix values='0 0 0 0 0.24 0 0 0 0 0.16 0 0 0 0 0.28 0 0 0 0.3 -0.13'/%3E%3C/filter%3E %3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
   --fog: rgba(255,255,255,.28);
   --glass-filter: blur(22px) saturate(125%) brightness(1.05);
   --bar-filter: blur(24px) saturate(130%) brightness(1.06);
@@ -38,9 +38,9 @@ html[data-theme="light"] {
   --lift: 0 1px 1px rgba(60,35,80,.10), 0 18px 50px -14px rgba(60,35,80,.28);
 }
 
-/* ── leather: quilted panels in the diagonal checks, a pebble grain over all of it. It never moves. ── */
+/* leather: quilted panels in the diagonal checks, a pebble grain over all of it. It never moves. */
 body::before {
-  background: var(--panel-img) 0 0 / 64px 64px, conic-gradient(var(--chk-a) 25%, var(--chk-b) 0 50%, var(--chk-a) 0 75%, var(--chk-b) 0) 0 0 / 128px 128px; }
+  background: var(--panel-img) 0 0 / 72px 72px, conic-gradient(var(--chk-a) 25%, var(--chk-b) 0 50%, var(--chk-a) 0 75%, var(--chk-b) 0) 0 0 / 144px 144px; }
 body::after {
   opacity: 1; mix-blend-mode: normal;
   background: radial-gradient(130% 90% at 50% 0%, transparent 45%, rgba(0,0,0,.32)); }
@@ -48,7 +48,7 @@ html[data-theme="light"] body::after { background: radial-gradient(130% 90% at 5
 html::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
   background: var(--grain-img) 0 0 / 320px 320px; opacity: var(--grain-op); mix-blend-mode: var(--grain-blend); }
 
-/* ── frosted glass: clear but fogged, a fine frost, light catching the top rim ── */
+/* frosted glass: clear but fogged, a fine frost, light catching the top rim */
 :root {
   --glass-sheen: linear-gradient(160deg, var(--sheen) 0%, transparent 28%, transparent 72%, var(--sheen) 100%),
     linear-gradient(to bottom, var(--fog), transparent 60%), var(--frost-img);
@@ -65,7 +65,7 @@ header.top::before { background-color: var(--bar); background-image: var(--glass
     -webkit-backdrop-filter: var(--bar-filter); backdrop-filter: var(--bar-filter); }
 }
 
-/* ── one type scale ── */
+/* one type scale */
 body { font-size: var(--fs-body); line-height: 1.68; text-rendering: optimizeLegibility; font-feature-settings: "ss01", "cv11"; }
 h1 { font-size: var(--fs-h1); line-height: 1.07; letter-spacing: -.018em; }
 h2 { font-size: var(--fs-h2); line-height: 1.16; letter-spacing: -.012em; }
@@ -73,7 +73,7 @@ h2 { font-size: var(--fs-h2); line-height: 1.16; letter-spacing: -.012em; }
 .kicker, .eyebrow { font-size: .72rem; letter-spacing: .16em; }
 p, li { text-wrap: pretty; }
 
-/* ── one spacing rhythm ── */
+/* one spacing rhythm */
 .wrap, .wide { padding-inline: var(--gutter); }
 section { padding-top: var(--sec); }
 .kicker { margin-bottom: 14px; }
@@ -82,3 +82,11 @@ h2 + p, h2 + .lede { margin-top: 0; }
 /* header lines up with the content edge on phones */
 header.top { width: min(1200px, calc(100% - var(--gutter))); }
 @media (max-width: 1100px) { header.top { padding-left: calc(var(--gutter) / 2); } }
+
+/* page by page: grids that left one card alone on a row now fill evenly */
+@media (min-width: 860px) {
+  .fixes, .work { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 600px) and (max-width: 859px) {
+  .fixes > :last-child:nth-child(odd), .work > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
