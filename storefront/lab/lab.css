@@ -120,6 +120,10 @@ h3 { font-size: 24px; line-height: 1.2; }
 
 /* ---------- the material system ---------- */
 .mat { position: relative; isolation: isolate; }
+.nav.mat { position: fixed; }   /* the top bar stays pinned while the page moves under it */
+/* phones and touch screens: cards and forms frost what is behind them with the browser's own
+   blur, which costs almost nothing to scroll. The top bar and the drop keep the full lens. */
+.mat.bd { -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2); }
 .mat > :not(.m-layer) { position: relative; z-index: 1; }
 .m-layer { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
 .m-lens { overflow: hidden; z-index: -3; }

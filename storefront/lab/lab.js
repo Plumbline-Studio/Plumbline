@@ -15,6 +15,8 @@
   var ground = document.querySelector('.ground');
   var G = { url: '', w: 0, h: 0 };
   var fixed = [];
+  // phones and touch screens get the light version: only the top bar and the drop bend the scene
+  function lite() { return matchMedia('(pointer: coarse), (max-width: 860px)').matches; }
 
   var MATS = {
     optical: { bezel: 22, refract: 18, chroma: 2.6, blur: 1.2, ior: 1.5,  spec: 1,   back: .5 },
@@ -79,7 +81,9 @@
       '<rect width="100%" height="100%" fill="url(#glow)"/></svg>';
   }
   function paintGround() {
-    var W = root.clientWidth, H = innerHeight;
+    // a phone's screen grows when its address bar hides; draw the scene tall enough for that,
+    // so scrolling never has to redraw it
+    var W = root.clientWidth, H = Math.round(Math.max(innerHeight, lite() ? Math.max(screen.height, screen.width) : 0));
     G.w = W; G.h = H;
     G.url = 'url("data:image/svg+xml,' + encodeURIComponent(groundSVG(W, H, light())) + '")';
     ground.style.height = H + 'px';
@@ -181,6 +185,9 @@
     if (el.classList.contains('drop')) kind = 'drop';
     o = MATS[kind];
     var nested = el.parentElement && el.parentElement.closest('.mat');
+    var pinned = getComputedStyle(el).position === 'fixed';
+    el.classList.remove('bd');
+    if (!nested && kind === 'satin' && lite()) { nested = true; el.classList.add('bd'); }
     var rc = el.getBoundingClientRect(); if (rc.width < 4 || rc.height < 4 || getComputedStyle(el).display === 'none') return;
     var W = rc.width, H = rc.height;
     var r = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, Math.min(W, H) / 2);
@@ -200,7 +207,7 @@
         'filter:url(#' + id + ') blur(' + o.blur + 'px) saturate(' + (kind === 'satin' ? 1.1 : 1.25) + ');';
       var entry = { el: el, bg: bg, m: m };
       place(entry);
-      fixed.push(entry);
+      if (!pinned) fixed.push(entry);   // the pinned top bar never moves over the scene, so it never needs redrawing
     }
     el.classList.add('lit');
   }
@@ -225,7 +232,12 @@
     if (tick || !fixed.length) return; tick = true;
     requestAnimationFrame(function () { tick = false; fixed.forEach(place); });
   }, { passive: true });
-  var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(build, 200); });
+  // rebuild only when the width changes; a phone's address bar showing or hiding is not a real resize
+  var lastW = root.clientWidth, rt;
+  addEventListener('resize', function () {
+    if (root.clientWidth === lastW && innerHeight <= G.h) return;
+    lastW = root.clientWidth; clearTimeout(rt); rt = setTimeout(build, 200);
+  });
 
   sync();
   build();
