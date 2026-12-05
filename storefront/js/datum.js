@@ -317,11 +317,46 @@
     bg.style.cssText = 'left:' + (-m) + 'px;top:' + (-m) + 'px;width:' + (W + 2 * m) + 'px;height:' + (H + 2 * m) + 'px;' +
       'background-image:' + G.url + ';background-size:' + G.w + 'px ' + G.h + 'px;' +
       'filter:url(#' + id + ') blur(' + oo.blur + 'px) saturate(' + (kind === 'satin' ? 1.1 : 1.25) + ');';
-    var entry = { el: el, bg: bg, m: m };
+    var entry = { el: el, bg: bg, m: m, n: n, kind: kind, w: W, h: H };
     el.classList.add('lit', 'lit-' + kind);
     place(entry, true);
     if (!pinned) fixed.push(entry);
+    lits.push(entry);
+    if (ro) ro.observe(el);
   }
+
+  /* a panel that opens or grows gets its lens cut again at the new size */
+  var lits = [], ro = null, rz = null, regrow = [];
+  function reglass() {
+    rz = null;
+    var todo = regrow; regrow = [];
+    todo.forEach(function (e) {
+      if (!e.el.classList.contains('lit')) return;
+      var old = defs.querySelector('#lens-' + e.n); if (old) old.remove();
+      fixed = fixed.filter(function (f) { return f !== e; });
+      lits = lits.filter(function (f) { return f !== e; });
+      glass(e.el, e.n, e.kind);
+    });
+    drawLine(); hangBob();
+    fixed.forEach(function (f) { place(f, true); });
+  }
+  if (window.ResizeObserver) ro = new ResizeObserver(function (list) {
+    list.forEach(function (it) {
+      if (it.target === document.body) return;
+      var e = null; for (var i = 0; i < lits.length; i++) if (lits[i].el === it.target) { e = lits[i]; break; }
+      if (!e) return;
+      var r = it.target.getBoundingClientRect();
+      if (Math.abs(r.width - e.w) < 1.5 && Math.abs(r.height - e.h) < 1.5) return;
+      if (regrow.indexOf(e) < 0) regrow.push(e);
+    });
+    if (!rz) rz = setTimeout(reglass, 140);
+  });
+  /* the page grows or shrinks: move the line's end and every lens with it */
+  var pageH = 0;
+  if (window.ResizeObserver) new ResizeObserver(function () {
+    var h = document.body.scrollHeight; if (Math.abs(h - pageH) < 2) return; pageH = h;
+    if (!rz) rz = setTimeout(reglass, 140);
+  }).observe(document.body);
   function place(e, force) {
     var rc = e.el.getBoundingClientRect();
     if (!force && (rc.bottom < -e.m || rc.top > innerHeight + e.m)) return;
@@ -370,7 +405,7 @@
 
   function build() {
     unlight();
-    fixed = [];
+    fixed = []; lits = []; regrow = []; if (ro) ro.disconnect();
     paintGround();
     drawLine();
     if (!quiet()) {
