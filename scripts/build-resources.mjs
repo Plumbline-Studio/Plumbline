@@ -73,6 +73,9 @@ function inline(s) {
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => `<a href="${u}">${t}</a>`);
 }
+// Context art: a calm decorative photo (a Datum study) under the title. Decorative only (empty alt), never proof.
+// Front matter `art: <name>` uses /img/context/<name>-1200.webp and -700.webp.
+const ctxArt = (name) => name ? `  <figure class="ctx-art ${esc(name)}"><img src="/img/context/${esc(name)}-1200.webp" srcset="/img/context/${esc(name)}-700.webp 700w, /img/context/${esc(name)}-1200.webp 1200w" sizes="(min-width: 820px) 760px, 100vw" width="1200" height="800" alt="" loading="lazy" decoding="async"></figure>\n` : '';
 const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 // Blocks: ## / ### headings, paragraphs, "- " and "1. " lists, images on their own line
@@ -237,7 +240,7 @@ ${a.run ? `    <pre class="code"><code>${esc(a.run)}</code></pre>\n` : ''}    <a
     <p class="lede">${esc(a.summary)}</p>
     ${tags ? `<span class="pills">${tags}</span>` : ''}
   </header>
-  ${shareBar(a, url)}
+${ctxArt(a.art)}  ${shareBar(a, url)}
   <article class="body">
 ${html}
   </article>
@@ -293,7 +296,7 @@ ${COMING.map(([t, s]) => `      <li><b>${esc(t)}</b><span>${esc(s)}</span></li>`
     <h1>How we build it true</h1>
     <p class="lede">Short, plain articles on how we build software you can trust, and on the tools our partners use. When an article has code, it comes with a small example you can run yourself.</p>
   </header>
-${list.length ? `  <div class="grid">\n${cards}\n  </div>` : empty}
+${ctxArt('shelf')}${list.length ? `  <div class="grid">\n${cards}\n  </div>` : empty}
 ${behind.length ? `  <section class="index-head" id="behind-the-work" style="margin-top:var(--s7, 56px)">
     <h2>Behind the work</h2>
     <p>How my own studio runs. This is not client work. Some of it is still being built, and each page shows where it stands.</p>

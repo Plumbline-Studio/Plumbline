@@ -2,6 +2,7 @@
 title: Plumb-bob, a checker that asks whether it should exist
 summary: A GitHub Action that checks a change in three layers, from "does it work?" to "should it exist this way?". It is built and released, and honestly not yet reliable enough to gate client work.
 client: My own studio
+art: hanging-bob
 visibility: public
 date: 2026-10-01
 role: Founder and builder

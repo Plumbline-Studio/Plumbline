@@ -283,6 +283,10 @@ function glance(cs) {
   return `  <div class="glance" aria-label="At a glance">${tiles.map(([v, ...r]) => `<div class="fact"><b>${inline(v.trim())}</b><span>${inline(r.join('|').trim())}</span></div>`).join('')}</div>`;
 }
 
+// Context art: a calm decorative photo (a Datum study) under the title. Decorative only (empty alt), never proof.
+// Front matter `art: <name>` uses /img/context/<name>-1200.webp and -700.webp.
+const ctxArt = (name) => name ? `  <figure class="ctx-art ${esc(name)}"><img src="/img/context/${esc(name)}-1200.webp" srcset="/img/context/${esc(name)}-700.webp 700w, /img/context/${esc(name)}-1200.webp 1200w" sizes="(min-width: 820px) 760px, 100vw" width="1200" height="800" alt="" loading="lazy" decoding="async"></figure>\n` : '';
+
 function casePage(cs) {
   const url = `${ORIGIN}/case-studies/${cs.slug}/`;
   // One picture, shown once. If the lead image is also the only image in the story, it stays in the story and the top goes without.
@@ -311,7 +315,7 @@ function casePage(cs) {
     <h1>${esc(cs.title)}</h1>
     <p class="lede">${esc(cs.summary)}</p>
 ${cs.solutions_line ? `    <p>${inline(cs.solutions_line)}</p>\n` : ''}  </header>
-${hasPlain && hasTech ? `  <div class="switch" role="group" aria-label="Choose a version">
+${lead.show ? '' : ctxArt(cs.art)}${hasPlain && hasTech ? `  <div class="switch" role="group" aria-label="Choose a version">
     <span class="switch-label">Read it as</span>
     <button type="button" data-show="plain" aria-pressed="true">Plain-language</button>
     <button type="button" data-show="technical" aria-pressed="false">Technical</button>
