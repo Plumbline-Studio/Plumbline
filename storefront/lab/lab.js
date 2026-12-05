@@ -146,7 +146,7 @@
       var q = (jj * sw + ii) * 4; d3.data[q] = sc[0]; d3.data[q + 1] = sc[1]; d3.data[q + 2] = sc[2]; d3.data[q + 3] = Math.round(a * 255);
     }
     g3.putImageData(d3, 0, 0);
-    return { map: c1.toDataURL(), cmap: c2.toDataURL(), spec: c3.toDataURL(), s: sAttr, c: o.chroma ? cAttr : 0 };
+    return { map: c1.toDataURL(), cmap: c2.toDataURL(), spec: c3.toDataURL(), s: sAttr, c: o.chroma ? cAttr : 0, g: (getComputedStyle(root).getPropertyValue('--ground') || '#888').trim() };
   }
 
   function filterEl(id, mp) {
@@ -155,7 +155,9 @@
     f.setAttribute('width', '1'); f.setAttribute('height', '1');
     f.setAttribute('primitiveUnits', 'objectBoundingBox'); f.setAttribute('color-interpolation-filters', 'sRGB');
     var h = '<feImage href="' + mp.map + '" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="m"/>' +
-      '<feDisplacementMap in="SourceGraphic" in2="m" scale="' + mp.s + '" xChannelSelector="R" yChannelSelector="G" result="d"/>';
+      '<feDisplacementMap in="SourceGraphic" in2="m" scale="' + mp.s + '" xChannelSelector="R" yChannelSelector="G" result="d0"/>' +
+      // fill any see-through edge pixel with the ground colour, so a split colour can never show as a stain
+      '<feFlood flood-color="' + mp.g + '" result="fl"/><feComposite in="d0" in2="fl" operator="over" result="d"/>';
     if (mp.c) h += '<feImage href="' + mp.cmap + '" x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="cm"/>' +
       '<feDisplacementMap in="d" in2="cm" scale="' + mp.c + '" xChannelSelector="R" yChannelSelector="G" result="dr"/>' +
       '<feDisplacementMap in="d" in2="cm" scale="' + (mp.c / 2) + '" xChannelSelector="R" yChannelSelector="G" result="dg"/>' +
