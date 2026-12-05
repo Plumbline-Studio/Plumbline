@@ -30,7 +30,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-event
 
 /* header: one glass bar that floats at the top. On phones the menu opens inside the same bar. */
 header.top { position: sticky; top: 12px; z-index: 50; display: flex; align-items: center; flex-wrap: wrap; gap: 0 var(--s4);
-  width: min(var(--col-wide), calc(100% - 24px)); max-width: none; margin: 12px auto 0; padding: 8px 12px 8px 22px; border-radius: 18px; }
+  width: min(1200px, calc(100% - 24px)); max-width: none; margin: 12px auto 0; padding: 8px 10px 8px 22px; border-radius: 18px; }
 /* the glass of the bar lives on a layer behind it, so the menu under it can be glass too */
 header.top::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
   background: var(--bar) var(--glass-sheen); border: 1px solid var(--glass-line);
@@ -39,7 +39,7 @@ header.top::before { content: ""; position: absolute; inset: 0; z-index: -1; bor
 .brand { margin-right: auto; font: 600 12px var(--f-body); letter-spacing: .24em; text-transform: uppercase; color: var(--ink); text-decoration: none; white-space: nowrap; }
 .brand b { color: var(--accent); font-weight: 600; }
 .top .links { order: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 0 2px; }
-.links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 9px; font: 500 .86rem var(--f-body); color: var(--ink); text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease); }
+.links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; font: 500 .86rem var(--f-body); color: var(--ink); text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; transition: color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease); }
 .links a:hover { color: var(--accent-bright); }
 .links a[aria-current="page"] { color: var(--accent-bright); border-bottom-color: var(--accent); }
 .top .book { order: 3; display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; margin-left: var(--s2); font: 600 .86rem var(--f-body); text-decoration: none; white-space: nowrap; border-radius: 999px; background: var(--accent); color: var(--on-accent); transition: background var(--t-fast) var(--ease); }
@@ -49,10 +49,18 @@ header.top::before { content: ""; position: absolute; inset: 0; z-index: -1; bor
 .mode button { border: 0; background: none; color: var(--muted); font: 500 .76rem var(--f-body); padding: 5px 10px; border-radius: 999px; cursor: pointer; }
 .mode button[aria-pressed="true"] { background: var(--glass-hi); color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,.15); }
 html:not([data-theme="light"]) .mode button[aria-pressed="true"] { background: rgba(255,255,255,.14); }
+@media (min-width: 1101px) {
+  .mode button { font-size: 0; width: 30px; height: 26px; padding: 0; display: inline-grid; place-items: center; }
+  .mode button::before { font-size: 13px; line-height: 1; }
+  .mode button[data-t="dark"]::before { content: "\263E"; }
+  .mode button[data-t="light"]::before { content: "\2600"; }
+}
+.navbtn:focus-visible, .mode button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 10px; }
+.navbtn:focus:not(:focus-visible) { outline: none; }
 /* menu button: three lines, only on phones */
 .navbtn { display: none; }
-@media (max-width: 960px) {
-  /* phones and small tablets (Kyle, Dec 5): wordmark, "Book a call" in gold, three-line menu button.
+@media (max-width: 1100px) {
+  /* phones, tablets and small laptops (Kyle, Dec 5): wordmark, "Book a call" in gold, three-line menu button.
      The menu lowers out of the same glass bar and rises back into it; Orchestrator first. */
   header.top { gap: 0 var(--s3); padding: 6px 6px 6px 18px; }
   .top .book { order: 1; margin: 0; padding: 0 4px; min-height: 44px; background: none; color: var(--accent-bright); font-weight: 500; }
