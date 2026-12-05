@@ -196,3 +196,8 @@ footer .credit { font-size: .78rem; margin-top: var(--s3); max-width: 40em; }
 /* one layer only: a card inside a card is not glass again */
 :is(.link-card) :is(.link-card) { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
 /* end glass */
+
+/* ---------- context art: calm decorative photos (Datum studies), never proof of work ---------- */
+.ctx-art { margin: var(--s4) 0 var(--s5); max-width: 760px; }
+.ctx-art img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-md); border: 1px solid var(--hair, var(--line)); }
+.ctx-art.gauge img { object-position: 58% 50%; }

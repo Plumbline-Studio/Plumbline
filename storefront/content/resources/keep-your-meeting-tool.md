@@ -2,6 +2,7 @@
 title: Keep your meeting tool. Fix what it can't do.
 summary: The software teams use for the weekly meeting and the 90-day plan, and when a small build is worth it.
 date: 2026-12-01
+art: gauge
 visibility: public
 tags: [EOS, Software, Weekly numbers]
 og: /og/resources/keep-your-meeting-tool.png

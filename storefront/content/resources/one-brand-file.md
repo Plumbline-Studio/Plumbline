@@ -2,6 +2,7 @@
 title: One brand file. Everything I make reads it.
 summary: How my reports and website all look the same without a designer, and why it is the same idea as a process everyone follows.
 date: 2026-12-01
+art: swatch
 visibility: public
 tags: [How I work, Brand, EOS]
 og: /og/resources/one-brand-file.png
