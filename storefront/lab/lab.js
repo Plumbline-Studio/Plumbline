@@ -103,15 +103,16 @@
   function maps(W, H, m, r, o, k) {
     // W,H: panel size; m: margin round it; r: corner radius; o: optics; k: drawing scale
     var Wm = W + 2 * m, Hm = H + 2 * m, cw = Math.max(2, Math.round(Wm * k)), ch = Math.max(2, Math.round(Hm * k));
-    var b = Math.min(o.bezel, Math.min(W, H) / 2 - 1), T = b * .9;
+    var SD = o.sd || function (x, y) { return sdRound(x, y, W, H, r); };
+    var b = Math.min(o.bezel, o.thick || Math.min(W, H) / 2 - 1), T = b * .9;
     var disp = new Float32Array(cw * ch * 2), chro = new Float32Array(cw * ch), spec = new Float32Array(cw * ch);
     var maxD = 0;
     var Lx = -.6, Ly = -.8;               // light from the top left
     for (var j = 0; j < ch; j++) for (var i = 0; i < cw; i++) {
       var x = (i + .5) / k - m, y = (j + .5) / k - m, idx = j * cw + i;
-      var sd = sdRound(x, y, W, H, r), d = -sd;
+      var sd = SD(x, y), d = -sd;
       if (d <= 0 || d >= b) continue;
-      var e = .5, nx = sdRound(x + e, y, W, H, r) - sdRound(x - e, y, W, H, r), ny = sdRound(x, y + e, W, H, r) - sdRound(x, y - e, W, H, r);
+      var e = .75, nx = SD(x + e, y) - SD(x - e, y), ny = SD(x, y + e) - SD(x, y - e);
       var nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl;   // points outward
       var t = d / b;
       var th = Math.atan(slope(t) * T / b);                  // tilt of the surface here
@@ -123,6 +124,7 @@
       chro[idx] = far * mag;
       var face = Math.max(0, nx * Lx + ny * Ly), back = Math.max(0, -(nx * Lx + ny * Ly));
       spec[idx] = o.spec * Math.pow(face, 2.5) * Math.exp(-t * 5) + o.back * Math.pow(back, 4) * Math.exp(-t * 9);
+      if (o.hair && d < 1.4) spec[idx] += o.hair * (1 - d / 1.4);   // a hairline rim that follows any shape
     }
     var minS = Math.min(Wm, Hm), sAttr = maxD ? 2.2 * o.refract / minS : 0, cAttr = 2.2 * Math.max(o.chroma, .01) / minS;
     var c1 = document.createElement('canvas'); c1.width = cw; c1.height = ch;
@@ -150,6 +152,50 @@
     }
     g3.putImageData(d3, 0, 0);
     return { map: c1.toDataURL(), cmap: c2.toDataURL(), spec: c3.toDataURL(), s: sAttr, c: o.chroma ? cAttr : 0, g: (getComputedStyle(root).getPropertyValue('--ground') || '#888').trim() };
+  }
+
+  /* ---------- the plumb bob ----------
+     A cap where the cord ties on, a rounded shoulder, then a straight taper to a soft point.
+     The lens bends the scene by the real distance to this outline, so the glass reads as a
+     solid, weighted bob and not a flat cut-out. */
+  function bobPath(W, H) {
+    function P(u, v) { return (u * W).toFixed(1) + ' ' + (v * H).toFixed(1); }
+    return 'M' + P(.42, 0) + ' L' + P(.58, 0) + ' L' + P(.58, .055) +
+      ' C' + P(.82, .075) + ' ' + P(1, .17) + ' ' + P(1, .30) +
+      ' C' + P(1, .37) + ' ' + P(.975, .41) + ' ' + P(.94, .46) +
+      ' L' + P(.535, .975) + ' Q' + P(.5, 1.012) + ' ' + P(.465, .975) +
+      ' L' + P(.06, .46) + ' C' + P(.025, .41) + ' ' + P(0, .37) + ' ' + P(0, .30) +
+      ' C' + P(0, .17) + ' ' + P(.18, .075) + ' ' + P(.42, .055) + ' Z';
+  }
+  function edt(f, w, h) { // exact squared distance to the nearest feature (Felzenszwalb)
+    var INF = 1e20, n = Math.max(w, h), d = new Float64Array(n), v = new Int32Array(n), z = new Float64Array(n + 1), g = new Float64Array(n);
+    function pass(len, get, set) {
+      for (var q = 0; q < len; q++) g[q] = get(q);
+      var k = 0; v[0] = 0; z[0] = -INF; z[1] = INF;
+      for (q = 1; q < len; q++) {
+        var s = ((g[q] + q * q) - (g[v[k]] + v[k] * v[k])) / (2 * q - 2 * v[k]);
+        while (s <= z[k]) { k--; s = ((g[q] + q * q) - (g[v[k]] + v[k] * v[k])) / (2 * q - 2 * v[k]); }
+        k++; v[k] = q; z[k] = s; z[k + 1] = INF;
+      }
+      k = 0; for (q = 0; q < len; q++) { while (z[k + 1] < q) k++; d[q] = (q - v[k]) * (q - v[k]) + g[v[k]]; set(q, d[q]); }
+    }
+    for (var x = 0; x < w; x++) pass(h, function (y) { return f[y * w + x]; }, function (y, val) { f[y * w + x] = val; });
+    for (var y = 0; y < h; y++) pass(w, function (x) { return f[y * w + x]; }, function (x, val) { f[y * w + x] = val; });
+    return f;
+  }
+  function shapeSD(path, W, H, m, k) {
+    var cw = Math.max(2, Math.round((W + 2 * m) * k)), ch = Math.max(2, Math.round((H + 2 * m) * k));
+    var c = document.createElement('canvas'); c.width = cw; c.height = ch;
+    var g = c.getContext('2d'); g.setTransform(k, 0, 0, k, m * k, m * k); g.fill(new Path2D(path));
+    var a = g.getImageData(0, 0, cw, ch).data, N = cw * ch, inn = new Float64Array(N), out = new Float64Array(N), sd = new Float32Array(N);
+    for (var i = 0; i < N; i++) { var on = a[i * 4 + 3] > 127; inn[i] = on ? 1e20 : 0; out[i] = on ? 0 : 1e20; }
+    edt(inn, cw, ch); edt(out, cw, ch);
+    for (i = 0; i < N; i++) sd[i] = (inn[i] > 0 ? -(Math.sqrt(inn[i]) - .5) : Math.sqrt(out[i]) - .5) / k;
+    return function (x, y) { // smooth lookup, in the panel's own pixels
+      var px = Math.min(cw - 1.001, Math.max(0, (x + m) * k - .5)), py = Math.min(ch - 1.001, Math.max(0, (y + m) * k - .5));
+      var x0 = px | 0, y0 = py | 0, fx = px - x0, fy = py - y0, p = y0 * cw + x0;
+      return (sd[p] * (1 - fx) + sd[p + 1] * fx) * (1 - fy) + (sd[p + cw] * (1 - fx) + sd[p + cw + 1] * fx) * fy;
+    };
   }
 
   function filterEl(id, mp) {
@@ -193,6 +239,12 @@
     var r = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, Math.min(W, H) / 2);
     var m = Math.ceil(o.blur * 3 + o.refract + o.chroma * 2) + 4, k = Math.min(1, 420 / Math.max(W + 2 * m, H + 2 * m));
     var oo = nested ? { bezel: Math.min(o.bezel, 12), refract: 0, chroma: 0, blur: o.blur, ior: o.ior, spec: o.spec * .6, back: o.back * .6 } : o;
+    if (el.getAttribute('data-shape') === 'bob') {
+      var path = bobPath(W, H);
+      el.style.clipPath = "path('" + path + "')"; el.style.webkitClipPath = el.style.clipPath;
+      oo = { bezel: 999, thick: W * .5, refract: o.refract, chroma: o.chroma, blur: o.blur, ior: o.ior, spec: o.spec, back: o.back, hair: .55,
+             sd: shapeSD(path, W, H, m, k) };
+    }
     var mp = maps(W, H, m, r, oo, k);
     layer(el, 'm-rim'); var sp = layer(el, 'm-spec'); layer(el, 'm-tint');
     sp.style.backgroundImage = 'url(' + mp.spec + ')';

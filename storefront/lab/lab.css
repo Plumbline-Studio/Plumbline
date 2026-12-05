@@ -179,13 +179,39 @@ html[data-solid] .mat { box-shadow: 0 0 0 2px var(--ink) !important; }
 .hero { position: relative; }
 .drop { position: absolute; z-index: -1; right: -200px; top: 40px; width: 210px; height: 210px; border-radius: 50%;
   box-shadow: 0 30px 50px -24px var(--drop-b); }
-.drop.small { width: 64px; height: 64px; right: -10px; top: 18px; }
 .drop > .m-tint { background: transparent; }
 .drop > .m-rim { box-shadow: inset 0 0 0 1px rgba(var(--spec), .3), inset -10px -14px 24px -12px var(--shade); }
 html[data-theme="light"] .m-rim { box-shadow: inset 0 0 0 1px rgba(110,70,120,.20), inset 0 -18px 30px -26px var(--shade); }
 html[data-quiet] .drop, html[data-solid] .drop { display: none; }
-@media (max-width: 1200px) { .drop { right: 0; top: -40px; width: 150px; height: 150px; } .drop.small { display: none; } }
-@media (max-width: 860px) { .drop { width: 96px; height: 96px; right: 4px; top: -36px; } }
 
 /* jump links land below the pinned top bar */
 html { scroll-padding-top: 100px; }
+
+/* ---------- Datum (Kyle, Dec 5): the line is true, the form is free ----------
+   One thin gold line runs down the left of the words. Every section's diamond sits on it.
+   The ribbon curves and the glass bends light; the line never moves and never bends.
+   A glass plumb bob hangs from a gold cord in the top section: still, weighted, true. */
+main.datum { position: relative; }
+main.datum::before { content: ""; position: absolute; left: -30px; top: 118px; bottom: 0; width: 1px;
+  background: linear-gradient(to bottom, transparent, var(--datum) 60px, var(--datum)); pointer-events: none; }
+main.datum::after { content: ""; position: absolute; left: -34px; bottom: -4px; width: 9px; height: 9px;
+  background: var(--datum-d); transform: rotate(45deg); }
+:root { --datum: rgba(217,181,117,.55); --datum-d: #d9b575; }
+html[data-theme="light"] { --datum: rgba(110,74,26,.45); --datum-d: #8a6326; }
+main.datum > section > .eyebrow, main.datum > section > div > .eyebrow { position: relative; }
+main.datum > section > .eyebrow::before, main.datum > section > div > .eyebrow::before {
+  content: ""; position: absolute; left: -34px; top: .42em; width: 9px; height: 9px; background: var(--datum-d); transform: rotate(45deg); }
+.split > div > .eyebrow { margin-left: 0; }
+
+/* the plumb bob */
+.drop.bob { border-radius: 0; right: -150px; top: 20px; width: 120px; height: 186px; box-shadow: none; }
+.drop.bob > .m-rim { display: none; }
+.cord { position: absolute; z-index: -1; right: -90px; top: -200px; width: 1.5px; height: 221px; transform: translateX(50%);
+  background: linear-gradient(to bottom, var(--datum), var(--datum-d)); }
+html[data-quiet] .cord, html[data-solid] .cord { display: none; }
+@media (max-width: 1200px) { .drop.bob { right: 0; top: -20px; width: 92px; height: 142px; } .cord { right: 46px; top: -200px; height: 181px; } }
+@media (max-width: 860px) {
+  main.datum::before { left: -12px; top: 100px; } main.datum::after { left: -16px; }
+  main.datum > section > .eyebrow::before, main.datum > section > div > .eyebrow::before { left: -16px; width: 8px; height: 8px; }
+  .drop.bob { right: 2px; top: -30px; width: 58px; height: 90px; } .cord { right: 31px; top: -200px; height: 171px; }
+}
