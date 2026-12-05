@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Phone menu options · Plumbline Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/site.css">
+<style>
+  body{margin:0; background:var(--bg); color:var(--ink); font:16px/1.6 var(--f-body);}
+  .opt{border-bottom:6px solid var(--deep); min-height:760px; position:relative; overflow:hidden;}
+  .tag{font:400 .75rem var(--f-mono); letter-spacing:.12em; text-transform:uppercase; color:var(--on-accent); background:var(--accent); padding:6px 16px;}
+  .bar{display:flex; align-items:center; gap:10px; padding:18px 20px; border-bottom:1px solid var(--line);}
+  .bar .brand{margin-right:auto; font-size:12px; letter-spacing:.18em;}
+  .bk{display:inline-flex; align-items:center; min-height:44px; padding:0 14px; border:1px solid var(--accent); border-radius:var(--r-sm); color:var(--accent-bright); font:500 .86rem var(--f-body); text-decoration:none;}
+  .menu{display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 14px; border:1px solid var(--line); border-radius:var(--r-sm); color:var(--ink); font:500 .86rem var(--f-body); background:transparent;}
+  .burger{display:inline-block; width:16px; height:2px; background:currentColor; box-shadow:0 -5px 0 currentColor, 0 5px 0 currentColor;}
+  .x{font-size:1.2rem; line-height:1;}
+  .hero{padding:40px 20px;}
+  .hero .k{font:400 .78rem var(--f-mono); letter-spacing:.16em; text-transform:uppercase; color:var(--accent); margin:0 0 14px;}
+  .hero h1{font:500 2.3rem/1.12 var(--f-display); margin:0 0 16px;}
+  .hero p{color:var(--muted); font-size:1.1rem; margin:0;}
+  /* option 1 open */
+  .sheet{padding:8px 20px 24px;}
+  .sheet a{display:flex; justify-content:space-between; align-items:center; min-height:56px; border-bottom:1px solid var(--line); color:var(--ink); text-decoration:none; font:500 1.15rem var(--f-display);}
+  .sheet a span{color:var(--accent); font-size:.9rem;}
+  .sheet a.cur{color:var(--accent-bright);}
+  .sheet .sm{display:flex; gap:24px; margin-top:18px;}
+  .sheet .sm a{border:0; min-height:44px; font:500 .95rem var(--f-body); color:var(--muted);}
+  .sheet .bkwide{display:flex; justify-content:center; margin-top:16px; min-height:52px; background:var(--accent); color:var(--on-accent); border-radius:var(--r-sm); font:600 1rem var(--f-body); align-items:center; text-decoration:none;}
+  /* option 2 strip */
+  .strip{display:flex; gap:4px; overflow-x:auto; padding:0 12px; border-bottom:1px solid var(--line); white-space:nowrap; scrollbar-width:none; -webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);}
+  .strip a{display:inline-flex; align-items:center; min-height:48px; padding:0 12px; color:var(--ink); text-decoration:none; font:500 .92rem var(--f-body); border-bottom:2px solid transparent;}
+  .strip a.cur{border-bottom-color:var(--accent); color:var(--accent-bright);}
+  /* option 3 top three + more */
+  .three{display:grid; grid-template-columns:repeat(4,auto); justify-content:space-between; padding:0 12px; border-bottom:1px solid var(--line);}
+  .three a,.three button{display:inline-flex; align-items:center; gap:6px; min-height:48px; padding:0 8px; color:var(--ink); text-decoration:none; font:500 .92rem var(--f-body); background:none; border:0; border-bottom:2px solid transparent;}
+  .three a.cur{border-bottom-color:var(--accent); color:var(--accent-bright);}
+  .three .more{color:var(--accent-bright);}
+  .drop{margin:0 12px; background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); padding:6px 0;}
+  .drop a{display:flex; align-items:center; min-height:48px; padding:0 18px; color:var(--ink); text-decoration:none; font:500 .98rem var(--f-body);}
+</style>
+</head>
+<body>
+
+<section class="opt" id="o1">
+  <div class="tag">Option 1 · Menu button (closed)</div>
+  <div class="bar"><a class="brand" href="#">Plumbline <b>Studio</b></a><a class="bk" href="#">Book a call</a><button class="menu"><span class="burger"></span>Menu</button></div>
+  <div class="hero"><p class="k">◆ Build partner for EOS Implementers</p><h1>You teach the system. I build what it's missing.</h1><p>Your clients keep hitting walls that aren't about people. A tool is missing.</p></div>
+</section>
+
+<section class="opt" id="o1b">
+  <div class="tag">Option 1 · Menu button (open)</div>
+  <div class="bar"><a class="brand" href="#">Plumbline <b>Studio</b></a><button class="menu"><span class="x">✕</span>Close</button></div>
+  <nav class="sheet">
+    <a href="#">Solutions <span>→</span></a>
+    <a class="cur" href="#">Operating Systems <span>→</span></a>
+    <a href="#">Proof <span>→</span></a>
+    <a href="#">How we work <span>→</span></a>
+    <a href="#">Resources <span>→</span></a>
+    <a href="#">Orchestrator <span>→</span></a>
+    <a href="#">About <span>→</span></a>
+    <div class="sm"><a href="#">Sign in</a></div>
+    <a class="bkwide" href="#">Book a call</a>
+  </nav>
+</section>
+
+<section class="opt" id="o2">
+  <div class="tag">Option 2 · One row you swipe sideways</div>
+  <div class="bar"><a class="brand" href="#">Plumbline <b>Studio</b></a><a class="bk" href="#">Book a call</a></div>
+  <nav class="strip"><a href="#">Solutions</a><a class="cur" href="#">Operating Systems</a><a href="#">Proof</a><a href="#">How we work</a><a href="#">Resources</a><a href="#">Orchestrator</a><a href="#">About</a><a href="#">Sign in</a></nav>
+  <div class="hero"><p class="k">◆ Build partner for EOS Implementers</p><h1>You teach the system. I build what it's missing.</h1><p>Your clients keep hitting walls that aren't about people. A tool is missing.</p></div>
+</section>
+
+<section class="opt" id="o3">
+  <div class="tag">Option 3 · Top three, plus More</div>
+  <div class="bar"><a class="brand" href="#">Plumbline <b>Studio</b></a><a class="bk" href="#">Book a call</a></div>
+  <nav class="three"><a href="#">Solutions</a><a class="cur" href="#">Systems</a><a href="#">Proof</a><button class="more">More ▾</button></nav>
+  <div class="hero"><p class="k">◆ Build partner for EOS Implementers</p><h1>You teach the system. I build what it's missing.</h1><p>Your clients keep hitting walls that aren't about people. A tool is missing.</p></div>
+</section>
+
+<section class="opt" id="o3b">
+  <div class="tag">Option 3 · More, opened</div>
+  <div class="bar"><a class="brand" href="#">Plumbline <b>Studio</b></a><a class="bk" href="#">Book a call</a></div>
+  <nav class="three"><a href="#">Solutions</a><a class="cur" href="#">Systems</a><a href="#">Proof</a><button class="more">More ▴</button></nav>
+  <div class="drop"><a href="#">How we work</a><a href="#">Resources</a><a href="#">Orchestrator</a><a href="#">About</a><a href="#">Sign in</a></div>
+  <div class="hero"><p class="k">◆ Build partner for EOS Implementers</p><h1>You teach the system.</h1></div>
+</section>
+
+</body>
+</html>
