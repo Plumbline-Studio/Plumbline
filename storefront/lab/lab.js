@@ -61,7 +61,7 @@
     for (var y0 = -S * .25, k = 0; y0 < H; y0 += S * .78, k++) {
       var left = lt ? (k % 2 === 0) : (k % 2 === 1);
       // dark: tall plum walls standing at the sides. light: broader, shallower porcelain folds.
-      var f = lt ? (narrow ? .62 : .66) : (narrow ? .58 : .62), w = lt ? .22 : .2, h = lt ? S * 1.0 : S * 1.15;
+      var f = lt ? (narrow ? .8 : .66) : (narrow ? .8 : .62), w = narrow ? .16 : (lt ? .22 : .2), h = lt ? S * 1.0 : S * 1.15;
       var walls = [[arch(W, y0, h, f, w, left), 1], [arch(W, y0 + h * .06, h * .9, f + w + .015, w * .7, left), .75]];
       walls.forEach(function (pair) {
         var r = pair[0], id = 'g' + (n++);
