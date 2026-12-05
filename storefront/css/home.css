@@ -51,9 +51,15 @@
 .pair { display: grid; grid-template-columns: 1.25fr 1fr; gap: var(--s4); margin-top: var(--s5); }
 .stories { display: grid; grid-template-columns: 1.4fr 1fr; gap: var(--s4); margin-top: var(--s5); align-items: start; }
 .tool-tile, .story { display: flex; flex-direction: column; gap: 6px; color: var(--ink); text-decoration: none; padding: var(--s3); border: 1px solid var(--hair); border-radius: calc(var(--r-md) + 6px); background: var(--deep); transition: border-color var(--t-fast, .15s) ease; }
-.tool-tile:hover, .story:hover, .tool-tile:focus-visible, .story:focus-visible { border-color: var(--accent); }
+.tool-tile:hover, .tool-tile:focus-visible { border-color: var(--accent); }
 .tool-tile img, .story img { margin-bottom: var(--s3); box-shadow: none; }
-.tool-tile > span, .story > span, .story > b { padding-inline: var(--s2); }
+/* Proof reads as open editorial work, not another row of cards */
+.story { padding: 0; border: 0; background: none; }
+.story img { border: 1px solid var(--hair); }
+.story > span, .story > b { padding-inline: 0; }
+.story:hover > b, .story:focus-visible > b { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+.story .go { padding-bottom: 0; }
+.tool-tile > span { padding-inline: var(--s2); }
 .t-label { font: 400 .72rem var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--accent-bright); }
 .t-prob, .story > b { font: 500 1.25rem/1.3 var(--f-display); color: var(--ink); }
 .t-prob.big { font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.2; margin-block: var(--s3); }
