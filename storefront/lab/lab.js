@@ -181,7 +181,7 @@
     var rc = el.getBoundingClientRect(); if (rc.width < 4 || rc.height < 4 || getComputedStyle(el).display === 'none') return;
     var W = rc.width, H = rc.height;
     var r = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, Math.min(W, H) / 2);
-    var m = Math.ceil(o.blur * 3) + 2, k = Math.min(1, 420 / Math.max(W + 2 * m, H + 2 * m));
+    var m = Math.ceil(o.blur * 3 + o.refract + o.chroma * 2) + 4, k = Math.min(1, 420 / Math.max(W + 2 * m, H + 2 * m));
     var oo = nested ? { bezel: Math.min(o.bezel, 12), refract: 0, chroma: 0, blur: o.blur, ior: o.ior, spec: o.spec * .6, back: o.back * .6 } : o;
     var mp = maps(W, H, m, r, oo, k);
     layer(el, 'm-rim'); var sp = layer(el, 'm-spec'); layer(el, 'm-tint');
