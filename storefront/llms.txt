@@ -55,12 +55,16 @@ marketing and case studies, AI helpers that only draft and propose, and a Contro
 Django container on the buyer's own Render account, with the buyer's own database, AI keys and
 Stripe account, white-labeled with the buyer's brand. Plumbline Studio runs on it every day.
 For AI builders, automation studios, fractional tech leads and agencies.
-Price: $4,950 once (half at purchase, half when the copy is live); optional updates $97 a month;
-hosting about $44 a month paid to Render; AI use paid to the buyer's own provider. Agencies may
+Price: $8,500 once (half at purchase, half when the copy is live), including the first year of
+updates and help; after that, optional updates $1,500 a year. No monthly fee. First five buyers:
+$5,950 once, then $1,000 a year optional. Hosting about $44 a month paid to Render. AI work runs
+on the buyer's own Claude plan by default; pay-per-use only with the buyer's own key and a cap. Agencies may
 resell it at or above list, split 50/50 of gross through Stripe. The EOS pack is sold only to
 buyers who hold their own license from EOS Worldwide.
 Page: https://plumblinestudio.dev/toolwright/
 Free 15-page technical sales guide (PDF), sent after a short email form: https://plumblinestudio.dev/toolwright/#guide
+One-page sales sheet (PDF): https://plumblinestudio.dev/toolwright/toolwright-sales-sheet.pdf
+Buyer walkthrough (PDF, 15 pages): https://plumblinestudio.dev/toolwright/toolwright-walkthrough.pdf
 
 ## For EOS Implementers (the main offer)
 
