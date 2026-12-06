@@ -46,6 +46,7 @@ ScrumMaster.
 
 ## Operating systems
 Whole business systems you buy once and run on your own hosting: https://plumblinestudio.dev/operating-systems/ . Toolwright is ready now; a Tree Service OS and a Tradesmith OS are coming.
+Parts you can add on their own: https://plumblinestudio.dev/operating-systems/#parts . Toolwright is built from parts, and 17 of them can be added to a business on their own or put inside a custom build: CRM, Agreements, Client Portal, Project Board, Partners, Intake, Field Jobs, Site Estimates, Office Inbox, Upkeep, Yard Loads, Shop Stock, True Cost, Campaigns, Funnels, Brand Studio and Logo Lab. Each is set up for you; no prices are listed. Ask for a walkthrough.
 
 ## Toolwright (a Plumbline Studio operating system)
 

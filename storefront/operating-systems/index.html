@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Operating systems · Plumbline Studio</title>
-<meta name="description" content="Whole business systems you buy once and run on your own hosting. Each one sets itself up, walks you through setup, and comes with a free guide. Toolwright is ready now.">
+<meta name="description" content="Whole business systems you buy once and run on your own hosting. Each one sets itself up, walks you through setup, and comes with a free guide. Toolwright is ready now, and its parts can be added on their own.">
 <link rel="canonical" href="https://plumblinestudio.dev/operating-systems/">
 <meta property="og:title" content="Operating systems · Plumbline Studio">
-<meta property="og:description" content="Whole business systems you buy once and run on your own hosting. Each one sets itself up, walks you through setup, and comes with a free guide. Toolwright is ready now.">
+<meta property="og:description" content="Whole business systems you buy once and run on your own hosting. Each one sets itself up, walks you through setup, and comes with a free guide. Toolwright is ready now, and its parts can be added on their own.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://plumblinestudio.dev/operating-systems/">
 <meta property="og:image" content="https://plumblinestudio.dev/og/plumbline-studio-eos.png">
@@ -177,10 +177,24 @@
   footer .tagline{font:500 1.15rem var(--f-display); color:var(--accent); margin:0 auto var(--s2);}
   footer .area{font-size:.82rem; margin-top:var(--s2);}
 
+  /* parts you can add on their own: one plain card each, no price, no buy button */
+  .parts-group{margin-top:var(--s6);}
+  .parts-group .gh{margin-bottom:var(--s3);}
+  .parts{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr)); gap:var(--s3); margin:0; padding:0; list-style:none;}
+  .part{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); padding:var(--s4); min-width:0; display:flex; flex-direction:column; gap:var(--s1);}
+  .part h4{font:500 1.2rem/1.25 var(--f-display); margin:0; color:var(--ink);}
+  .part p{margin:0; font-size:.94rem;}
+  .part .was{color:var(--muted); font-size:.86rem; border-top:1px solid var(--line); padding-top:var(--s2); margin-top:auto;}
+  .part .was span{font:400 .7rem var(--f-mono); color:var(--accent); letter-spacing:.06em; text-transform:uppercase; display:block; margin-bottom:2px;}
+  .part .with{color:var(--muted); font-size:.86rem;}
+  .parts-ask{margin-top:var(--s6);}
+  .parts-ask .subcta{display:block; margin-top:var(--s3); font-size:.9rem; color:var(--muted);}
+  @media (max-width:520px){ .part{padding:var(--s3) var(--s4);} }
+
 /* glass cards (new look, Dec 5) */
-:is(.feature, .fix, .tool, .osband .prod, .prod, .pfacts div, .note) { background-image: var(--glass-sheen); border-radius: 22px; -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-shadow); }
+:is(.feature, .fix, .tool, .osband .prod, .prod, .pfacts div, .note, .part) { background-image: var(--glass-sheen); border-radius: 22px; -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-shadow); }
 /* one layer only: a card inside a card is not glass again */
-:is(.feature, .fix, .tool, .osband .prod, .prod, .pfacts div, .note) :is(.feature, .fix, .tool, .osband .prod, .prod, .pfacts div, .note) { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+:is(.feature, .fix, .tool, .osband .prod, .prod, .pfacts div, .note, .part) :is(.feature, .fix, .tool, .osband .prod, .prod, .pfacts div, .note, .part) { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
 /* end glass */
 </style>
 <link rel="stylesheet" href="/css/finish.css">
@@ -198,7 +212,7 @@
   <p class="kicker">Operating systems</p>
   <h1>A whole business, run from one system.</h1>
   <p class="lede">A single tool fixes one wall. An operating system runs a whole kind of business: the clients, the jobs, the yes in writing, the billing and the follow-up. You buy it once and run it on your own hosting, under your own name.</p>
-  <p class="muted" style="font-size:.95rem">Each one is built from parts, so we add or take away what your business needs. Each one sets itself up, walks you through every step, and comes with a free guide that shows exactly what it does.</p>
+  <p class="muted" style="font-size:.95rem">Each one is <a href="#parts">built from parts</a>, so we add or take away what your business needs. Each one sets itself up, walks you through every step, and comes with a free guide that shows exactly what it does.</p>
   <div class="btns"><a class="cta btn" href="#systems">See the systems</a><a class="cta ghost btn" href="/toolwright/toolwright-sales-guide.pdf">Read the Toolwright guide (PDF)</a></div>
 </header>
 </div>
@@ -223,6 +237,49 @@
     </div>
   </section>
 
+  <section id="parts">
+    <p class="kicker">Parts you can add on their own</p>
+    <h2>Need one part, not a whole system?</h2>
+    <p>Toolwright, the system we run Plumbline Studio on, is built from parts. Each part below does one job. We can add one to the business you run today, or put it inside a custom build for you.</p>
+    <p class="muted" style="font-size:.95rem">We are still finishing parts of Toolwright. Each one is set up for you, not bought off a shelf. Ask, and we will show you how a part works and if it fits.</p>
+    <div class="parts-group">
+      <h3 class="gh">Sales and clients</h3>
+      <ul class="parts">
+        <li class="part"><h4>CRM</h4><p>Keep track of your clients and your deals in one place.</p><p class="was"><span>Takes the place of</span>A separate CRM app</p></li>
+        <li class="part"><h4>Agreements</h4><p>Send an agreement before each job, and keep track of every one.</p><p class="was"><span>Takes the place of</span>A contract template and tracking app</p></li>
+        <li class="part"><h4>Client Portal</h4><p>Your clients can see where their job stands, any time.</p><p class="was"><span>Takes the place of</span>A separate client portal app</p></li>
+        <li class="part"><h4>Project Board</h4><p>See every client job and what step it is on. Good for a business that runs a few jobs at a time.</p><p class="was"><span>Takes the place of</span>A separate project board app</p></li>
+        <li class="part"><h4>Partners</h4><p>Keep track of the partner firms that send you work.</p><p class="was"><span>Takes the place of</span>A referral partner tracking app</p></li>
+        <li class="part"><h4>Intake</h4><p>Sort the mail, meetings and tasks that pile up on an owner.</p><p class="was"><span>Takes the place of</span>An inbox sorting app</p></li>
+      </ul>
+    </div>
+    <div class="parts-group">
+      <h3 class="gh">Running jobs and the shop</h3>
+      <ul class="parts">
+        <li class="part"><h4>Field Jobs</h4><p>Plan the jobs your people go out to do.</p><p class="was"><span>Takes the place of</span>A job scheduling app and the whiteboard in the shop</p></li>
+        <li class="part"><h4>Site Estimates</h4><p>Price the work while you stand at the customer's place.</p><p class="was"><span>Takes the place of</span>A separate estimate and quote app</p></li>
+        <li class="part"><h4>Office Inbox</h4><p>One inbox for the office of a business that sends people out on jobs.</p><p class="with">Comes with Field Jobs.</p><p class="was"><span>Takes the place of</span>A shared inbox or help desk app</p></li>
+        <li class="part"><h4>Upkeep</h4><p>Keep your trucks, trailers and machines running, with a record of each fix.</p><p class="was"><span>Takes the place of</span>A fleet repair log app, or a paper list on the wall</p></li>
+        <li class="part"><h4>Yard Loads</h4><p>Keep track of the loads other companies drop at your yard, and the fee for each.</p><p class="was"><span>Takes the place of</span>A paper binder and a separate billing app</p></li>
+        <li class="part"><h4>Shop Stock</h4><p>Count what is on your store's shelves.</p><p class="was"><span>Takes the place of</span>An inventory app for a small store</p></li>
+        <li class="part"><h4>True Cost</h4><p>See what goods you bring in by the container really cost you.</p><p class="was"><span>Takes the place of</span>A spreadsheet for what imported goods cost</p></li>
+      </ul>
+    </div>
+    <div class="parts-group">
+      <h3 class="gh">Marketing and brand</h3>
+      <ul class="parts">
+        <li class="part"><h4>Campaigns</h4><p>Plan your posts ahead, and check each one before it goes out.</p><p class="was"><span>Takes the place of</span>A social post planner app</p></li>
+        <li class="part"><h4>Funnels</h4><p>Plan who you want to reach and where they go next.</p><p class="was"><span>Takes the place of</span>A sales funnel planning app</p></li>
+        <li class="part"><h4>Brand Studio</h4><p>Set up each client's colors, fonts and logo in one place.</p><p class="was"><span>Takes the place of</span>A brand kit app</p></li>
+        <li class="part"><h4>Logo Lab</h4><p>Draw and test logos for your clients.</p><p class="was"><span>Takes the place of</span>A logo maker app</p></li>
+      </ul>
+    </div>
+    <div class="parts-ask">
+      <a class="cta" href="https://calendly.com/plumblinestudio/30min" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/plumblinestudio/30min'});return false;}">Ask for a walkthrough</a>
+      <span class="subcta">Or write to <a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a> and name the part you want.</span>
+    </div>
+  </section>
+
   <section id="how-it-works">
     <p class="kicker">How every system works</p>
     <h2>Buy it, set it up yourself, go live</h2>
@@ -230,7 +287,7 @@
       <div><b>A free guide first</b><p>Every system has one. It shows each part, what it costs to run, and how setup works.</p></div>
       <div><b>It sets itself up</b><p>Pay the first half, paste one key, and your own copy is made on your own hosting.</p></div>
       <div><b>A guided setup</b><p>Short steps walk you through adding your keys, brand, prices and clients.</p></div>
-      <div><b>Built from parts</b><p>Turn on only what you need. We can add or take away parts for your business.</p></div>
+      <div><b>Built from parts</b><p>Turn on only what you need. We can add or take away parts for your business. <a href="#parts">See the parts</a>.</p></div>
     </div>
   </section>
 </main>
