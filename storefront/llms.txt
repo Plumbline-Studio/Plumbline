@@ -62,7 +62,7 @@ on the buyer's own Claude plan by default; pay-per-use only with the buyer's own
 resell it at or above list, split 50/50 of gross through Stripe. The EOS pack is sold only to
 buyers who hold their own license from EOS Worldwide.
 Page: https://plumblinestudio.dev/toolwright/
-Free 15-page technical sales guide (PDF), sent after a short email form: https://plumblinestudio.dev/toolwright/#guide
+Free 15-page technical sales guide (PDF), no email needed: https://plumblinestudio.dev/toolwright/toolwright-sales-guide.pdf
 One-page sales sheet (PDF): https://plumblinestudio.dev/toolwright/toolwright-sales-sheet.pdf
 Buyer walkthrough (PDF, 15 pages): https://plumblinestudio.dev/toolwright/toolwright-walkthrough.pdf
 
