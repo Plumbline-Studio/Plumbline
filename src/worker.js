@@ -6,10 +6,12 @@
 // Hits are logged to Supabase (plumbline-platform) through outreach_track_hit().
 // Tokens are random per message; no personal data is in the URL.
 //
-// Free guides sit behind a short email form:
+// Free guides can sit behind a short email form:
 //   POST /guides/<guide>   saves the request through guide_request() (Kyle gets a notice
 //                          email through the mailroom), then hands back the PDF
 //   GET  /guides/<guide>   and the old direct PDF address both send people to the form
+// A guide marked open: true skips the form: both addresses serve the PDF to anyone.
+// To put the form back, set open: false and restore the form on the guide's page.
 
 const GIF = Uint8Array.from(atob('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7'), c => c.charCodeAt(0));
 const FALLBACK_BOOKING = 'https://calendly.com/plumblinestudio/30min';
@@ -38,7 +40,8 @@ async function hit(env, request, token, kind) {
 
 // Free guides: slug -> the PDF in the static folder and the page that holds its form.
 const GUIDES = {
-  toolwright: { file: '/toolwright/toolwright-sales-guide.pdf', form: '/toolwright/#guide', name: 'Toolwright-sales-guide.pdf' },
+  // Open since Dec 6, 2026: Kyle asked for every Toolwright document to be readable with no email.
+  toolwright: { file: '/toolwright/toolwright-sales-guide.pdf', form: '/toolwright/#guide', name: 'Toolwright-sales-guide.pdf', open: true },
 };
 const GUIDE_FILES = Object.fromEntries(Object.entries(GUIDES).map(([k, g]) => [g.file, k]));
 const EMAIL_RE = /^[^@\s<>]+@[^@\s<>]+\.[a-z]{2,}$/i;
@@ -134,9 +137,10 @@ export default {
     // Free guides behind the email form
     if (parts[0] === 'guides' && parts.length === 2 && GUIDES[parts[1]]) {
       if (request.method === 'POST') return guideRequest(env, request, parts[1]);
-      return Response.redirect(url.origin + GUIDES[parts[1]].form, 302);
+      const g = GUIDES[parts[1]];
+      return Response.redirect(url.origin + (g.open ? g.file : g.form), 302);
     }
-    if (GUIDE_FILES[url.pathname]) {
+    if (GUIDE_FILES[url.pathname] && !GUIDES[GUIDE_FILES[url.pathname]].open) {
       return Response.redirect(url.origin + GUIDES[GUIDE_FILES[url.pathname]].form, 302);
     }
 
