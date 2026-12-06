@@ -53,7 +53,7 @@ Toolwright, the AI Builder OS, is the software an AI builder runs their business
 jobs (Talk, Plan, Build, Check, Done), a client portal where clients approve each step and pay,
 marketing and case studies, AI helpers that only draft and propose, and a Control Center. One
 Django container on the buyer's own Render account, with the buyer's own database, AI keys and
-Stripe account, white-labeled with the buyer's brand. Plumbline Studio runs on it every day.
+Stripe account, white-labeled with the buyer's brand. Plumbline Studio runs on it, and parts are still being finished.
 For AI builders, automation studios, fractional tech leads and agencies.
 Price: $8,500 once (half at purchase, half when the copy is live), including the first year of
 updates and help; after that, optional updates $1,500 a year. No monthly fee. First five buyers:
