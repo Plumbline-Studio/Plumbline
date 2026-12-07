@@ -63,6 +63,9 @@ function validate(a, file) {
   if (!/^[a-z0-9-]+$/.test(a.slug)) fail(file, 'file name must be a lowercase slug');
   if (a.code && !a.code.startsWith(EXAMPLES + '/')) fail(file, `code must link into ${EXAMPLES} (the public examples repo)`);
   if (a.og && !fs.existsSync(path.join(SITE, a.og))) fail(file, `og picture ${a.og} does not exist`);
+  if (a.pdf && !fs.existsSync(path.join(SITE, a.pdf))) fail(file, `pdf ${a.pdf} does not exist (make it first)`);
+  if (a.art && !fs.existsSync(path.join(SITE, 'img', 'context', `${a.art}-1200.webp`))) fail(file, `art ${a.art} has no /img/context/${a.art}-1200.webp`);
+  if (a.featured !== undefined && !['true', 'false'].includes(a.featured)) fail(file, 'featured must be true or false');
 }
 
 // ---------- a small markdown renderer ----------
@@ -226,8 +229,15 @@ function articlePage(a) {
     <p>The example for this article is small and runs on your own computer. No account needed.</p>
 ${a.run ? `    <pre class="code"><code>${esc(a.run)}</code></pre>\n` : ''}    <a class="cta" href="${a.code}" target="_blank" rel="noopener">See the code on GitHub</a>
   </aside>` : '';
-  return `${head({ title: `${a.title} · Plumbline Studio`, description: a.summary, canonical: url, noindex: a.visibility === 'unlisted', image: a.og, type: 'article', jsonld: { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'Article', headline: a.title, description: a.summary, url, datePublished: a.date, image: ORIGIN + (a.og || DEFAULT_OG),
+  // A founder essay (or any article with `pdf:`) offers a branded PDF to keep or share.
+  const pdfBox = a.pdf ? `  <aside class="runbox pdfbox" aria-label="Get the PDF">
+    <p class="eyebrow">Take it with you</p>
+    <p>A branded PDF of this ${a.kind ? esc(a.kind.toLowerCase()) : 'article'}, to keep, print or pass along.</p>
+    <a class="cta" href="${a.pdf}" download>Download the PDF</a>
+  </aside>` : '';
+  return `${head({ title: `${a.title} · Plumbline Studio`, description: a.meta || a.summary, canonical: url, noindex: a.visibility === 'unlisted', image: a.og, type: 'article', jsonld: { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'Article', headline: a.title, description: a.meta || a.summary, url, datePublished: a.date, image: ORIGIN + (a.og || DEFAULT_OG),
+      ...(a.kind ? { genre: a.kind, keywords: (a.tags || []).join(', ') } : {}),
       author: { '@type': 'Person', name: 'Kyle Knight', url: ORIGIN + '/#kyle' }, publisher: ORG },
     crumbs([['Home', ORIGIN + '/'], ['Resources', ORIGIN + '/resources/'], [a.title, url]]),
   ] } })}
@@ -235,16 +245,16 @@ ${a.run ? `    <pre class="code"><code>${esc(a.run)}</code></pre>\n` : ''}    <a
   <div class="plumb" aria-hidden="true"><div class="line"></div><div class="bob"></div></div>
   <a class="back" href="/resources/">← All resources</a>
   <header class="case-head">
-    <p class="eyebrow">Resources · ${fmtDate(a.date)}</p>
+    <p class="eyebrow">${a.kind ? esc(a.kind) : 'Resources'} · ${fmtDate(a.date)}</p>
     <h1>${esc(a.title)}</h1>
-    <p class="lede">${esc(a.summary)}</p>
+    <p class="lede">${esc(a.deck || a.summary)}</p>${a.byline ? `\n    <p class="byline">${esc(a.byline)}${a.pdf ? ` · <a href="${a.pdf}" download>PDF</a>` : ''}</p>` : ''}
     ${tags ? `<span class="pills">${tags}</span>` : ''}
   </header>
 ${ctxArt(a.art)}  ${shareBar(a, url)}
   <article class="body">
 ${html}
   </article>
-${run}
+${run}${pdfBox}
   ${shareBar(a, url)}
   <p class="source"><a href="/content/resources/${a.slug}.md">Get this article as Markdown</a>.</p>
 ${CTA}
@@ -269,7 +279,18 @@ function behindTheWork() {
   }).filter((c) => c.listing === 'behind' && c.visibility === 'public').sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug));
 }
 
-function indexPage(list) {
+// `featured: true` puts an article above the list as a foundational read (with its art, if any).
+const featuredCard = (a) => `  <a class="essay-card" href="/resources/${a.slug}/">
+${a.art ? `    <img src="/img/context/${esc(a.art)}-700.webp" srcset="/img/context/${esc(a.art)}-700.webp 700w, /img/context/${esc(a.art)}-1200.webp 1200w" sizes="(min-width: 820px) 420px, 100vw" width="1200" height="800" alt="" loading="lazy" decoding="async">\n` : ''}    <span class="essay-text">
+      <span class="kicker">${esc(a.kind || 'Start with this')}</span>
+      <h2>${esc(a.title)}</h2>
+      <p>${esc(a.summary)}</p>
+      <span class="essay-more">Read the essay →</span>
+    </span>
+  </a>`;
+function indexPage(all) {
+  const feat = all.filter((a) => a.featured === 'true');
+  const list = all.filter((a) => a.featured !== 'true');
   const cards = list.map((a) => `  <a class="card" href="/resources/${a.slug}/">
     <span class="cbody">
       <span class="client">${fmtDate(a.date)}</span>
@@ -296,7 +317,10 @@ ${COMING.map(([t, s]) => `      <li><b>${esc(t)}</b><span>${esc(s)}</span></li>`
     <h1>How we build it true</h1>
     <p class="lede">Short, plain articles on how we build software you can trust, and on the tools our partners use. When an article has code, it comes with a small example you can run yourself.</p>
   </header>
-${ctxArt('shelf')}${list.length ? `  <div class="grid">\n${cards}\n  </div>` : empty}
+${feat.length ? `  <section class="featured" aria-label="Why Plumbline exists">
+${feat.map(featuredCard).join('\n')}
+  </section>
+` : ctxArt('shelf')}${list.length ? `  <div class="grid">\n${cards}\n  </div>` : empty}
 ${behind.length ? `  <section class="index-head" id="behind-the-work" style="margin-top:var(--s7, 56px)">
     <h2>Behind the work</h2>
     <p>How my own studio runs. This is not client work. Some of it is still being built, and each page shows where it stands.</p>
