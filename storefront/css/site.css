@@ -226,3 +226,11 @@ section.featured { margin: var(--s5) 0 var(--s7); }
 .case-head .byline { margin-top: var(--s3); color: var(--muted); font-size: .95rem; letter-spacing: .01em; }
 .case-head .byline a { color: var(--accent); }
 .pdfbox { margin-top: var(--s6); }
+
+/* Photos of Kyle link to his founder essay (shared on every page). */
+a.to-essay { display: block; overflow: hidden; border-radius: var(--r-md); transition: transform .2s ease, box-shadow .2s ease; }
+a.to-essay img { display: block; width: 100%; height: auto; }
+a.to-essay.portrait img { border-radius: inherit; }
+a.to-essay:hover { transform: translateY(-2px); box-shadow: var(--glass-shadow); }
+a.to-essay:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { a.to-essay, a.to-essay:hover { transition: none; transform: none; } }
