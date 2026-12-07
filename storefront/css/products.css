@@ -61,3 +61,7 @@
 
 /* glass cards (same as the other pages): one layer only */
 .products-page :is(.offer, .build, .note) { background-image: var(--glass-sheen); -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-shadow); }
+
+/* outline button for "Tell me when it's ready" (same as the About page) */
+.products-page .cta.ghost { background: transparent; color: var(--accent-bright); border: 1px solid var(--accent); }
+.products-page .cta.ghost:hover { background: transparent; border-color: var(--accent-bright); }
