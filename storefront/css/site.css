@@ -89,8 +89,7 @@ html:not([data-theme="light"]) .mode button[aria-pressed="true"] { background: r
   .links a[href*="orchestrator."] { order: -1; }
   /* each line arrives just after the one above it */
   .top.open .links a[href*="orchestrator."] { transition-delay: .08s; }
-  .top.open .links a[href="/solutions/"] { transition-delay: .12s; }
-  .top.open .links a[href="/operating-systems/"] { transition-delay: .16s; }
+  .top.open .links a[href="/products/"] { transition-delay: .12s; }
   .top.open .links a[href="/about/"] { transition-delay: .20s; }
   .top.open .links a[href="/partners/"] { transition-delay: .24s; }
   .top.open .links a[href="/case-studies/"] { transition-delay: .28s; }

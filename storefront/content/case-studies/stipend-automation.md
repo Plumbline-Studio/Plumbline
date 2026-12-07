@@ -12,7 +12,7 @@ series: staff-platform-tools
 thumb: /case-studies/stipend-automation/img/form.jpg
 tags: [Django, ADP, Scheduled job]
 card: 7
-solutions_line: This is the [Guided Workflow](/solutions/#guided-workflow) on the Solutions page.
+solutions_line: This is the [Guided Workflow](/products/#guided-workflow) on the Products page.
 source: Facts from the client repo's git history and pull requests, checked November 15, 2026. "Unknown" means the repo doesn't show it. Screenshots use fake demo data, with the client's name and logo blurred.
 ---
 

@@ -16,7 +16,7 @@ thumb: /case-studies/renaissance-site-furnishings/img/products.jpg
 thumb_link: https://www.rclfsitefurnishings.com/
 tags: [Next.js, Sanity, PDF]
 card: 2
-solutions_line: This is the [Spec Catalog](/solutions/#catalog) on the Solutions page.
+solutions_line: This is the [Spec Catalog](/products/#catalog) on the Products page.
 source: Facts from the renaissance-site-furnishings repo (now owned by the company), the shared content schemas and the live site, checked November 15, 2026. "Unknown" means none of them shows it.
 ---
 

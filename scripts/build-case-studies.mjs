@@ -229,7 +229,7 @@ ${jsonld ? `<script type="application/ld+json">\n${JSON.stringify(jsonld, null, 
 <body>
 <header class="top wide">
   <a class="brand" href="/">Plumbline <b>Studio</b></a>
-  <a class="book" href="https://orchestrator.plumblinestudio.dev/?eos=on">What's stuck?</a><button class="navbtn" type="button" aria-label="Menu" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('open');this.setAttribute('aria-expanded',t.classList.contains('open'))"><i></i><i></i><i></i></button><nav class="links" aria-label="Site"><a href="/solutions/">Solutions</a><a href="/operating-systems/">Operating Systems</a><a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/" aria-current="page">Proof</a><a href="/resources/">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a><span class="mode" role="group" aria-label="Look"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="light" aria-pressed="false">Light</button></span></nav>
+  <a class="book" href="https://orchestrator.plumblinestudio.dev/?eos=on">What's stuck?</a><button class="navbtn" type="button" aria-label="Menu" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('open');this.setAttribute('aria-expanded',t.classList.contains('open'))"><i></i><i></i><i></i></button><nav class="links" aria-label="Site"><a href="/products/">Products</a><a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/" aria-current="page">Proof</a><a href="/resources/">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a><span class="mode" role="group" aria-label="Look"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="light" aria-pressed="false">Light</button></span></nav>
 </header>`;
 }
 
@@ -242,7 +242,7 @@ const FOOT = `<footer>
 const CTA = `<section class="ctaband">
   <h2>Got a workflow like this?</h2>
   <a class="cta" href="https://calendly.com/plumblinestudio/30min">Book the free 30-minute scoping call</a>
-  <p>Coach an EOS client who hits this wall? <a href="/solutions/#intro">Send me the two-minute intro note.</a></p>
+  <p>Coach an EOS client who hits this wall? <a href="/products/#intro">Send me the two-minute intro note.</a></p>
 </section>`;
 
 // A named client reads "Name, a kind of business"; an anonymized one reads just the kind.
@@ -432,7 +432,7 @@ function indexPage(pub) {
   <header class="proof-head">
     <p class="kicker">Proof</p>
     <h1>Proof: the tool, the wall it fixed, and who it was for</h1>
-    <p class="lede">Your clients keep hitting walls that are not about people. A tool is missing. Each story here is one wall, the tool I built for it, and the kind of client. I don't teach EOS, and I don't replace you. <a href="/solutions/">See every wall and tool on the Solutions page.</a></p>
+    <p class="lede">Your clients keep hitting walls that are not about people. A tool is missing. Each story here is one wall, the tool I built for it, and the kind of client. I don't teach EOS, and I don't replace you. <a href="/products/">See every wall and tool on the Products page.</a></p>
   </header>
 ${first ? leadCase(first) : ''}
 ${rest.length ? `  <section class="more-cases">
@@ -455,7 +455,7 @@ ${method.map((c) => card(c, 3)).join('\n')}
     <div class="action">
       <h2>Got a workflow like this?</h2>
       <div class="btns"><a class="cta btn" href="https://orchestrator.plumblinestudio.dev/?eos=on">Show me what's stuck</a><a class="cta ghost btn" href="https://calendly.com/plumblinestudio/30min">Book the free 30-minute scoping call</a></div>
-      <p>Coach an EOS client who hits this wall? <a href="/solutions/#intro">Send me the two-minute intro note.</a></p>
+      <p>Coach an EOS client who hits this wall? <a href="/products/#intro">Send me the two-minute intro note.</a></p>
     </div>
   </section>
 </main>

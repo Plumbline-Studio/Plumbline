@@ -15,7 +15,7 @@ series: renaissance
 thumb: /case-studies/renaissance-content-system/img/content-model.jpg
 tags: [Sanity, Content modeling, Migration]
 card: 9
-solutions_line: This is [One Record](/solutions/#one-record) on the Solutions page.
+solutions_line: This is [One Record](/products/#one-record) on the Products page.
 source: Facts from the content schemas, migration scripts and design notes in the renaissance-hospitality repo (now owned by the company), checked November 15, 2026. The diagram is drawn from the schema files. Screenshots of the Studio itself are to come; it sits behind the company's login.
 ---
 

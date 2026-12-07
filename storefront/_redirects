@@ -3,3 +3,9 @@
 /security-and-handover   /trust/    301
 /roanoke/                /owners/   301
 /roanoke                 /owners/   301
+# One Products page (2026-12-07). Solutions and Operating Systems were folded into it.
+/solutions/img/*          /products/img/:splat  301
+/solutions/*              /products/  301
+/solutions                /products/  301
+/operating-systems/*      /products/  301
+/operating-systems        /products/  301
