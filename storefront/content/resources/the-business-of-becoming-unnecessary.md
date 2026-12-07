@@ -3,6 +3,7 @@ title: The Business of Becoming Unnecessary
 deck: On building systems, creating value, and working to live.
 byline: By Kyle Knight | Founder, Plumbline Studio
 kind: Founder essay
+home: Philosophy
 summary: A business should reward its owner for creating durable value, not for remaining indispensable. On ownership, automation, and building toward freedom.
 meta: Why business owners should build durable assets, reduce dependency, and use automation to reclaim their lives rather than simply increase productivity.
 date: 2026-12-07

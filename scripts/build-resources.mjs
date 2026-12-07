@@ -165,7 +165,7 @@ const DEFAULT_OG = '/og/resources.png';
 
 // A founder essay saves to a phone's Home Screen as itself: its own manifest starts on the essay,
 // not on the site's home page, and carries the essay's own name.
-const homeName = (a) => a.kind.replace(/\b\w/g, (c) => c.toUpperCase());
+const homeName = (a) => a.home || a.kind.replace(/\b\w/g, (c) => c.toUpperCase());
 function essayManifest(a) {
   const base = JSON.parse(fs.readFileSync(path.join(SITE, 'site.webmanifest'), 'utf8'));
   return JSON.stringify({ ...base, id: `/resources/${a.slug}/`, name: a.title, short_name: homeName(a),
