@@ -7,6 +7,7 @@ Needs Pillow. Fonts (Playfair Display, Inter, JetBrains Mono, the site's own) ar
 from Google Fonts into ~/.cache/plumbline-fonts. Writes:
   storefront/og/resources.png              the list page's picture
   storefront/og/resources/<slug>.png       one per article in storefront/content/resources
+  storefront/og/resources/<slug>.jpg       instead, for an article with `kind:` and `art:` (a founder essay: photo + title)
 Then set `og: /og/resources/<slug>.png` in the article's front matter and run
 `node scripts/build-resources.mjs`. Same look as og/plumbline-studio-eos.png: plum ground,
 brass plumb line, the title in Playfair. Run by hand when an article is added; CI does not run it.
@@ -124,12 +125,58 @@ def card(path: Path, eyebrow: str, title: str, sub: str, f: dict[str, Path]) -> 
     print(f"wrote {path.relative_to(ROOT)}")
 
 
+def photo_card(path: Path, eyebrow: str, title: str, sub: str, byline: str, art: Path,
+               f: dict[str, Path]) -> None:
+    """An article with `art:` (a founder essay): its own photo on the right, title on plum."""
+    PW = 520  # photo width
+    img = Image.new("RGB", (W, H), PLUM_DEEP)
+    photo = Image.open(art).convert("RGB")
+    scale = H / photo.height
+    photo = photo.resize((int(photo.width * scale), H), Image.LANCZOS)
+    left = int(photo.width * 0.62) - PW // 2  # keep the plumb bob in view
+    left = max(0, min(left, photo.width - PW))
+    img.paste(photo.crop((left, 0, left + PW, H)), (W - PW, 0))
+    # soft edge where the plum meets the photo
+    fade = Image.new("L", (160, H))
+    fd = ImageDraw.Draw(fade)
+    for x in range(160):
+        fd.line([x, 0, x, H], fill=int(255 * (1 - x / 159) ** 1.6))
+    img.paste(Image.new("RGB", (160, H), PLUM_DEEP), (W - PW, 0), fade)
+    d = ImageDraw.Draw(img)
+    d.text((72, 56), "PLUMBLINE", font=ImageFont.truetype(str(f["body500"]), 22), fill=INK)
+    d.text((214, 56), "STUDIO", font=ImageFont.truetype(str(f["body500"]), 22), fill=BRASS)
+    d.line([80, 110, 80, 520], fill=BRASS, width=2)
+    d.polygon([(80, 522), (92, 534), (80, 546), (68, 534)], fill=BRASS)
+    d.text((112, 128), eyebrow.upper(), font=ImageFont.truetype(str(f["mono"]), 22), fill=BRASS)
+    tf = ImageFont.truetype(str(f["display"]), 64)
+    y = 172
+    for ln in wrap(d, title, tf, 560)[:3]:
+        d.text((112, y), ln, font=tf, fill=INK)
+        y += 76
+    sf = ImageFont.truetype(str(f["body"]), 27)
+    y += 18
+    for ln in wrap(d, sub, sf, 540)[:2]:
+        d.text((112, y), ln, font=sf, fill=MUTED)
+        y += 38
+    d.text((112, 524), byline, font=ImageFont.truetype(str(f["body500"]), 22), fill=INK)
+    d.text((112, 560), "plumblinestudio.dev", font=ImageFont.truetype(str(f["mono"]), 19), fill=MUTED)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(path, quality=86, optimize=True, progressive=True)
+    print(f"wrote {path.relative_to(ROOT)}")
+
+
 def main() -> None:
     f = fonts()
     card(SITE / "og" / "resources.png", "Resources", "How we build it true",
          "Short, plain articles on how we build, and the tools teams use.", f)
     for md in sorted((SITE / "content" / "resources").glob("*.md")):
         fm = front_matter(md.read_text())
+        if fm.get("art") and fm.get("kind"):
+            art = SITE / "img" / "context" / f"{fm['art']}-1200.webp"
+            byline = fm.get("byline", "").replace("By ", "").replace(" | ", " · ")
+            photo_card(SITE / "og" / "resources" / f"{md.stem}.jpg", fm.get("kind", "Resources"),
+                       fm.get("title", md.stem), fm.get("deck") or fm.get("summary", ""), byline, art, f)
+            continue
         card(SITE / "og" / "resources" / f"{md.stem}.png", "Resources", fm.get("title", md.stem),
              fm.get("summary", ""), f)
 

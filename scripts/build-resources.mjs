@@ -146,7 +146,7 @@ function shareBar(a, url) {
     ['Email', `mailto:?subject=${enc(a.title)}&body=${enc(`${a.summary}\n\n${t('email')}`)}`],
   ];
   return `<div class="share" aria-label="Share this article">
-    <span class="share-label">Share it</span>
+    <span class="share-label">${a.kind ? `Share this ${a.kind.toLowerCase().replace(/^founder /, "")}` : "Share it"}</span>
     ${links.map(([n, h]) => `<a class="share-btn" href="${esc(h)}"${n === 'Email' ? '' : ' target="_blank" rel="noopener"'}>${n}</a>`).join('\n    ')}
     <button type="button" class="share-btn" data-copy="${esc(t('link'))}">Copy link</button>
   </div>`;
