@@ -34,68 +34,25 @@
   .wrap{max-width:var(--col-text); margin:0 auto; padding-inline:24px;}
   .wide{max-width:var(--col-wide); margin:0 auto; padding-inline:24px;}
   p{max-width:var(--measure);}
-  header.hero{padding-bottom:var(--s6);}
+  header.hero{padding:0 24px var(--s5);}
   h1{font:500 clamp(2.2rem,7vw,3.4rem)/1.12 var(--f-display); margin:0 0 var(--s5); text-wrap:balance;}
-  .lede{font-size:1.13rem; color:var(--muted); margin:0 0 var(--s4); text-wrap:pretty;}
+  .lede{font-size:1.13rem; color:var(--muted); margin:0 0 var(--s6); text-wrap:pretty;}
+  .cta{display:inline-flex; align-items:center; min-height:48px; background:var(--accent); color:var(--on-accent); font-weight:600; text-decoration:none; padding:0 28px; border-radius:var(--r-sm);}
+  .cta:hover{background:var(--accent-bright);}
   section{padding-block:var(--s8) var(--s1);}
   h2{font:500 1.7rem/1.2 var(--f-display); margin:0 0 var(--s4); text-wrap:balance;}
   .muted{color:var(--muted);}
-  .cta{display:inline-flex; align-items:center; justify-content:center; min-height:48px; background:var(--accent); color:var(--on-accent); font-weight:600; text-decoration:none; padding:0 24px; border-radius:var(--r-sm);}
-  .cta:hover{background:var(--accent-bright);}
-  .cta.ghost{background:transparent; color:var(--accent-bright); border:1px solid var(--accent);}
-  .cta.ghost:hover{background:transparent; border-color:var(--accent-bright);}
-  /* the four products */
-  .offers{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr)); gap:var(--s4); margin-top:var(--s5);}
-  .offer{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); padding:var(--s5); min-width:0; display:flex; flex-direction:column; gap:var(--s3); scroll-margin-top:24px;}
-  .offer .top-row{display:flex; justify-content:space-between; align-items:center; gap:var(--s2); flex-wrap:wrap;}
-  .offer .kind{font:400 .72rem var(--f-mono); color:var(--accent); letter-spacing:.08em; text-transform:uppercase; margin:0;}
-  .badge{font:600 .74rem var(--f-body); border:1px solid var(--line); color:var(--muted); border-radius:var(--r-pill); padding:2px 10px; white-space:nowrap;}
-  .badge.open{border-color:var(--accent); color:var(--accent-bright);}
-  .offer h3{font:500 1.55rem/1.2 var(--f-display); margin:0;}
-  .offer .what{margin:0; font-size:1rem;}
-  .offer ul{list-style:none; margin:0; padding:0; font-size:.93rem; color:var(--muted);}
-  .offer li{padding:6px 0; border-top:1px solid var(--line);}
-  .offer li b{color:var(--ink); font-weight:600;}
-  .price{font:500 1.5rem/1.1 var(--f-display); color:var(--ink); margin:auto 0 0; padding-top:var(--s2);}
-  .price small{display:block; font:400 .86rem/1.5 var(--f-body); color:var(--muted); margin-top:4px;}
-  .offer .cta{width:100%;}
-  .offer.bundle{border-color:var(--accent); grid-column:1/-1;}
-  .bundle-grid{display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:var(--s5); align-items:start;}
-  .bundle-grid .side{display:flex; flex-direction:column; gap:var(--s3);}
-  .bundle .more{font-size:.9rem; color:var(--muted); margin:0;}
-  @media (max-width:760px){ .bundle-grid{grid-template-columns:1fr;} }
-  /* how every product works */
-  .facts{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr)); gap:var(--s4); margin-top:var(--s4);}
-  .facts div{border-top:1px solid var(--accent); padding-top:var(--s3);}
-  .facts b{display:block; font:500 1.12rem var(--f-display); margin-bottom:var(--s1);}
-  .facts p{margin:0; color:var(--muted); font-size:.93rem;}
-  /* built for you */
-  .builds{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr)); gap:var(--s3); margin-top:var(--s5);}
-  .build{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); padding:var(--s4); min-width:0; display:flex; flex-direction:column; gap:var(--s2); scroll-margin-top:24px;}
-  .build:target{border-color:var(--accent);}
-  .build img,.build .noimg{width:100%; aspect-ratio:16/9; object-fit:cover; object-position:top; border-radius:var(--r-sm); background:var(--cream); display:block;}
-  .build .noimg{display:flex; align-items:center; justify-content:center; background:var(--deep);}
-  .build .noimg i{width:14px; height:14px; background:var(--accent); transform:rotate(45deg);}
-  .build .kind{font:400 .7rem var(--f-mono); color:var(--accent); letter-spacing:.08em; text-transform:uppercase; margin:0;}
-  .build h3{font:500 1.25rem/1.25 var(--f-display); margin:0; display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:2px var(--s2);}
-  .build h3 span{font:600 .86rem var(--f-body); color:var(--accent-bright); white-space:nowrap;}
-  .build p{margin:0; font-size:.93rem;}
-  .build .links{display:flex; flex-wrap:wrap; gap:var(--s1) var(--s4); margin-top:auto; padding-top:var(--s2); border-top:1px solid var(--line); font-size:.9rem;}
-  .build .links a{font-weight:600; text-decoration:none;}
-  .build .links a:hover{text-decoration:underline;}
-  .note{background:var(--surface); border:1px dashed var(--line); border-radius:var(--r-md); padding:var(--s5) var(--s6); font-size:.98rem;}
-  .note p{margin:0 0 var(--s3);} .note p:last-child{margin:0;}
-  .note a{overflow-wrap:anywhere;}
   footer{margin-top:var(--s8); border-top:1px solid var(--line); padding:var(--s6) 24px var(--s7); text-align:center; color:var(--muted); font-size:.88rem;}
   footer p{margin:0 auto;}
   footer .bob{display:inline-block; width:8px; height:8px; background:var(--accent); transform:rotate(45deg); margin-bottom:var(--s3);}
-  footer .tagline{font:500 1.15rem var(--f-display); color:var(--accent); margin:0 auto var(--s2);}
+  footer .tag{font:500 1.15rem var(--f-display); color:var(--accent); margin:0 auto var(--s2);}
   footer .area{font-size:.82rem; margin-top:var(--s2);}
-  @media (max-width:520px){ .offer{padding:var(--s4);} .note{padding:var(--s4);} }
-/* glass cards: one layer only */
-:is(.offer, .build, .note) { background-image: var(--glass-sheen); border-radius: 22px; -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-shadow); }
+
 </style>
 <link rel="stylesheet" href="/css/finish.css">
+<link rel="stylesheet" href="/css/datum.css">
+<link rel="stylesheet" href="/css/products.css">
+<script src="/js/datum.js" defer></script>
 </head>
 <body>
 <header class="top wide">
@@ -103,7 +60,7 @@
   <a class="book" href="https://orchestrator.plumblinestudio.dev/?eos=on">What's stuck?</a><button class="navbtn" type="button" aria-label="Menu" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('open');this.setAttribute('aria-expanded',t.classList.contains('open'))"><i></i><i></i><i></i></button><nav class="links" aria-label="Site"><a href="/products/" aria-current="page">Products</a><a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/">Proof</a><a href="/resources/">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a><span class="mode" role="group" aria-label="Look"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="light" aria-pressed="false">Light</button></span></nav>
 </header>
 <div style="position:relative">
-<header class="hero wrap">
+<header class="hero wrap products-hero">
   <div class="plumb" aria-hidden="true"><div class="line"></div><div class="bob"></div></div>
   <p class="kicker">Products</p>
   <h1>Software that runs the business, so the owner doesn’t have to.</h1>
@@ -111,11 +68,12 @@
 </header>
 </div>
 
-<main>
-  <section class="wide" id="products" style="padding-top:0">
-    <h2>Our products</h2>
+<main class="wrap products-page">
+  <section id="products">
+    <p class="kicker">Our products</p>
+    <h2>Three products, and all three in one.</h2>
     <p class="muted">These are being built now. Tell me which one you want, and I’ll write when it’s ready.</p>
-    <div class="offers">
+    <div class="offers reach">
     <article class="offer" id="marketing-suite">
       <div class="top-row"><p class="kind">Marketing</p><span class="badge">Coming soon</span></div>
       <h3>Marketing Suite</h3>
@@ -145,8 +103,8 @@
       <div class="bundle-grid">
         <div>
           <h3>Toolwright</h3>
-          <p class="what" style="margin-top:var(--s2)">Marketing Suite, Service business OS and Security together, plus a way to set up an operating system for each of your clients.</p>
-          <ul style="margin-top:var(--s3)"><li><b>For.</b> Builders, agencies and consultants who run client work.</li><li><b>Includes.</b> Year one of updates. After that, $1,500 a year, only if you want them.</li><li><b>Status.</b> Parts are still being finished. The first five buyers help shape it.</li></ul>
+          <p class="what">Marketing Suite, Service business OS and Security together, plus a way to set up an operating system for each of your clients.</p>
+          <ul><li><b>For.</b> Builders, agencies and consultants who run client work.</li><li><b>Includes.</b> Year one of updates. After that, $1,500 a year, only if you want them.</li><li><b>Status.</b> Parts are still being finished. The first five buyers help shape it.</li></ul>
         </div>
         <div class="side">
           <p class="price">$8,500 once<small>The first 5 buyers pay $5,950. 5 seats included, $300 for each extra seat.</small></p>
@@ -158,10 +116,10 @@
     </div>
   </section>
 
-  <section class="wide" id="how-products-work">
+  <section id="how-products-work">
     <p class="kicker">How every product works</p>
     <h2>Buy it once. It’s yours.</h2>
-    <div class="facts">
+    <div class="facts reach">
       <div><b>One price</b><p>Pay once. No monthly fee to us.</p></div>
       <div><b>Your own copy</b><p>It runs under your name, with your logo and colors.</p></div>
       <div><b>Your own AI</b><p>The AI parts run on your own Claude plan.</p></div>
@@ -169,13 +127,13 @@
     </div>
   </section>
 
-  <section class="wide" id="builds">
+  <section id="builds">
     <span id="pricing"></span><span id="more"></span>
     <p class="kicker">Built for you</p>
     <h2>Need one tool, made for your business?</h2>
     <p class="muted">Each of these is a build I make to fit how your business works. The price is where most builds start. Updates after are $100 an hour, only when you need them.</p>
     <p class="muted" id="how">Not sure which one? “Start with this” is free. The Orchestrator maps it with you, one question at a time. Or see <a href="/how-a-build-runs/">how a build runs, start to finish</a>.</p>
-    <div class="builds">
+    <div class="builds reach">
       <article class="build" id="approvals">
         <img src="/products/img/approvals.jpg" alt="" loading="lazy">
         <p class="kind">Issues</p>
@@ -263,7 +221,6 @@
     </div>
   </section>
 
-  <div class="wrap">
   <section id="intro">
     <p class="kicker">The two-minute intro</p>
     <h2>Seen one of these walls this week? Send this.</h2>
@@ -275,17 +232,16 @@
       <p>Tell it what is stuck, and it maps it in your words. If a build would help, Kyle takes it from there.</p>
       <p>[Your name]</p>
     </div>
-    <p class="muted" style="margin-top:var(--s4)">Want to talk first? <a href="https://calendly.com/plumblinestudio/30min">Book 30 minutes</a> or read <a href="/partners/">how we work together</a>.</p>
+    <p class="muted after">Want to talk first? <a href="https://calendly.com/plumblinestudio/30min">Book 30 minutes</a> or read <a href="/partners/">how we work together</a>.</p>
   </section>
-  </div>
 </main>
 
 <footer>
   <span class="bob" aria-hidden="true"></span>
-  <p class="tagline">Build it true.</p>
-  <p>Plumbline Studio LLC · Roanoke, Virginia · kyle@plumblinestudio.dev</p>
-  <p class="area"><a href="/about/">Meet Kyle</a> · <a href="/trust/">Trust</a> · Own a business? <a href="/owners/">Start here</a>.</p>
-  <p class="credit">EOS® and the EOS terms on this page, like Rocks, Scorecard, IDS and Integrator, belong to EOS Worldwide, LLC. I use them only to say who I work with and where a tool fits. Plumbline Studio is not part of EOS Worldwide and does not teach EOS.</p>
+  <p class="tag">Build it true.</p>
+  <p>Plumbline Studio LLC · Roanoke, Virginia · <a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a></p>
+  <p class="area"><a href="/about/">Meet Kyle</a> · <a href="/trust/">Trust</a> · <a href="/trust/#privacy">Privacy</a> · Own a business? <a href="/owners/">Start here</a>. In the Roanoke area? <a href="/owners/#roanoke">We can meet in person</a>.</p>
+  <p class="credit">EOS®, and its role and tool names like Integrator, Visionary, EOS Implementer, Scorecard and Rocks, belong to EOS Worldwide. I use them only to say who I work with. Plumbline Studio is not part of EOS Worldwide.</p>
 </footer>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a95101c74d0f4101aeef196ecb64de1e"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
