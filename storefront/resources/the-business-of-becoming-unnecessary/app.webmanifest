@@ -1,0 +1,23 @@
+{
+  "name": "The Business of Becoming Unnecessary",
+  "short_name": "Philosophy",
+  "description": "On building systems, creating value, and working to live.",
+  "start_url": "/resources/the-business-of-becoming-unnecessary/",
+  "display": "browser",
+  "background_color": "#2c1f33",
+  "theme_color": "#2c1f33",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "id": "/resources/the-business-of-becoming-unnecessary/",
+  "scope": "/resources/the-business-of-becoming-unnecessary/"
+}
