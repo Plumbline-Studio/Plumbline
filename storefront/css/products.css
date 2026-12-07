@@ -1,0 +1,67 @@
+/* Products page layout (Datum art direction, Dec 2026).
+   Same pattern as the home and How we work pages: every section's left edge sits on the
+   datum line, and the card grids reach out to the right only. Cards are glass (one layer). */
+
+.products-page { --reach: clamp(0px, calc((100vw - var(--col-text)) / 2 - 40px), 260px); }
+.products-page section { padding-block: var(--s8) var(--s2); scroll-margin-top: 96px; }
+.products-page section:first-child { padding-top: var(--s5); }
+.products-page .reach { margin-right: calc(-1 * var(--reach)); }
+.products-page .after { margin-top: var(--s4); }
+
+/* ---------- the four products ---------- */
+.products-page .offers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: var(--s4); margin-top: var(--s5); }
+.products-page .offer { min-width: 0; display: flex; flex-direction: column; gap: var(--s3); padding: var(--s5); border: 1px solid var(--line); border-radius: 22px; background-color: var(--surface); scroll-margin-top: 96px; }
+.products-page .offer .top-row { display: flex; justify-content: space-between; align-items: center; gap: var(--s2); flex-wrap: wrap; }
+.products-page .offer .kind { font: 400 .72rem var(--f-mono); color: var(--accent); letter-spacing: .08em; text-transform: uppercase; margin: 0; }
+.products-page .badge { font: 600 .74rem var(--f-body); border: 1px solid var(--line); color: var(--muted); border-radius: var(--r-pill); padding: 2px 10px; white-space: nowrap; }
+.products-page .badge.open { border-color: var(--accent); color: var(--accent-bright); }
+.products-page .offer h3 { font: 500 1.55rem/1.2 var(--f-display); margin: 0; }
+.products-page .offer .what { margin: 0; }
+.products-page .offer ul { list-style: none; margin: 0; padding: 0; font-size: .93rem; color: var(--muted); }
+.products-page .offer li { padding: 6px 0; border-top: 1px solid var(--hair); }
+.products-page .offer li b { color: var(--ink); font-weight: 600; }
+.products-page .price { font: 500 1.5rem/1.1 var(--f-display); color: var(--ink); margin: auto 0 0; padding-top: var(--s2); }
+.products-page .price small { display: block; font: 400 .86rem/1.5 var(--f-body); color: var(--muted); margin-top: 4px; }
+.products-page .offer .cta { width: 100%; justify-content: center; }
+.products-page .offer.bundle { grid-column: 1 / -1; border-color: var(--accent); }
+.products-page .bundle-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: var(--s5); align-items: start; }
+.products-page .bundle-grid > div:first-child { display: flex; flex-direction: column; gap: var(--s3); }
+.products-page .bundle-grid .side { display: flex; flex-direction: column; gap: var(--s3); }
+.products-page .bundle .more { font-size: .9rem; color: var(--muted); margin: 0; }
+@media (max-width: 760px) { .products-page .bundle-grid { grid-template-columns: 1fr; } }
+
+/* ---------- how every product works ---------- */
+.products-page .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: var(--s4); margin-top: var(--s4); }
+.products-page .facts div { border-top: 1px solid var(--datum); padding-top: var(--s3); }
+.products-page .facts b { display: block; font: 500 1.12rem var(--f-display); margin-bottom: var(--s1); }
+.products-page .facts p { margin: 0; color: var(--muted); font-size: .93rem; }
+
+/* ---------- built for you ---------- */
+.products-page .builds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: var(--s3); margin-top: var(--s5); }
+.products-page .build { min-width: 0; display: flex; flex-direction: column; gap: var(--s2); padding: var(--s4); border: 1px solid var(--line); border-radius: 22px; background-color: var(--surface); scroll-margin-top: 96px; }
+.products-page .build:target { border-color: var(--accent); }
+.products-page .build img, .products-page .build .noimg { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border-radius: var(--r-sm); background: var(--cream); display: block; }
+.products-page .build .noimg { display: flex; align-items: center; justify-content: center; background: var(--deep); }
+.products-page .build .noimg i { width: 14px; height: 14px; background: var(--accent); transform: rotate(45deg); }
+.products-page .build .kind { font: 400 .7rem var(--f-mono); color: var(--accent); letter-spacing: .08em; text-transform: uppercase; margin: 0; }
+.products-page .build h3 { font: 500 1.25rem/1.25 var(--f-display); margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px var(--s2); }
+.products-page .build h3 span { font: 600 .86rem var(--f-body); color: var(--accent-bright); white-space: nowrap; }
+.products-page .build p { margin: 0; font-size: .93rem; }
+.products-page .build .links { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s4); margin-top: auto; padding-top: var(--s2); border-top: 1px solid var(--hair); font-size: .9rem; }
+.products-page .build .links a { font-weight: 600; text-decoration: none; }
+.products-page .build .links a:hover { text-decoration: underline; }
+
+/* ---------- the intro note ---------- */
+.products-page .note { padding: var(--s5) var(--s6); border: 1px dashed var(--line); border-radius: 22px; font-size: .98rem; }
+.products-page .note p { margin: 0 0 var(--s3); }
+.products-page .note p:last-child { margin: 0; }
+.products-page .note a { overflow-wrap: anywhere; }
+
+@media (max-width: 520px) { .products-page .offer, .products-page .note { padding: var(--s4); } }
+
+/* glass cards (same as the other pages): one layer only */
+.products-page :is(.offer, .build, .note) { background-image: var(--glass-sheen); -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-shadow); }
+
+/* outline button for "Tell me when it's ready" (same as the About page) */
+.products-page .cta.ghost { background: transparent; color: var(--accent-bright); border: 1px solid var(--accent); }
+.products-page .cta.ghost:hover { background: transparent; border-color: var(--accent-bright); }
