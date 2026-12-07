@@ -163,8 +163,19 @@ const ORG = { '@type': 'ProfessionalService', '@id': ORIGIN + '/#studio', name: 
 const crumbs = (items) => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url })) });
 const DEFAULT_OG = '/og/resources.png';
 
-function head({ title, description, canonical, noindex, image, type, jsonld }) {
+// A founder essay saves to a phone's Home Screen as itself: its own manifest starts on the essay,
+// not on the site's home page, and carries the essay's own name.
+const homeName = (a) => a.kind.replace(/\b\w/g, (c) => c.toUpperCase());
+function essayManifest(a) {
+  const base = JSON.parse(fs.readFileSync(path.join(SITE, 'site.webmanifest'), 'utf8'));
+  return JSON.stringify({ ...base, id: `/resources/${a.slug}/`, name: a.title, short_name: homeName(a),
+    description: a.deck || a.summary, start_url: `/resources/${a.slug}/`, scope: `/resources/${a.slug}/` }, null, 2) + '\n';
+}
+
+function head({ title, description, canonical, noindex, image, type, jsonld, home }) {
   const img = ORIGIN + (image || DEFAULT_OG);
+  const icons = home ? ICONS.replace('href="/site.webmanifest"', `href="${home.manifest}"`)
+    + `\n<meta name="apple-mobile-web-app-title" content="${esc(home.name)}">` : ICONS;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -186,7 +197,7 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="alternate
 <meta name="twitter:title" content="${esc(title)}">
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${img}">
-${ICONS}
+${icons}
 <script type="application/ld+json">
 ${JSON.stringify(jsonld, null, 1)}
 </script>
@@ -235,7 +246,7 @@ ${a.run ? `    <pre class="code"><code>${esc(a.run)}</code></pre>\n` : ''}    <a
     <p>A branded PDF of this ${a.kind ? esc(a.kind.toLowerCase()) : 'article'}, to keep, print or pass along.</p>
     <a class="cta" href="${a.pdf}" download>Download the PDF</a>
   </aside>` : '';
-  return `${head({ title: `${a.title} · Plumbline Studio`, description: a.meta || a.summary, canonical: url, noindex: a.visibility === 'unlisted', image: a.og, type: 'article', jsonld: { '@context': 'https://schema.org', '@graph': [
+  return `${head({ title: `${a.title} · Plumbline Studio`, description: a.meta || a.summary, canonical: url, noindex: a.visibility === 'unlisted', image: a.og, type: 'article', home: a.kind ? { manifest: `/resources/${a.slug}/app.webmanifest`, name: homeName(a) } : null, jsonld: { '@context': 'https://schema.org', '@graph': [
     { '@type': 'Article', headline: a.title, description: a.meta || a.summary, url, datePublished: a.date, image: ORIGIN + (a.og || DEFAULT_OG),
       ...(a.kind ? { genre: a.kind, keywords: (a.tags || []).join(', ') } : {}),
       author: { '@type': 'Person', name: 'Kyle Knight', url: ORIGIN + '/#kyle' }, publisher: ORG },
@@ -386,6 +397,7 @@ const outputs = new Map();
 outputs.set(path.join(OUT, 'index.html'), indexPage(pub));
 outputs.set(path.join(OUT, 'feed.xml'), feed(pub));
 for (const a of all) outputs.set(path.join(OUT, a.slug, 'index.html'), articlePage(a));
+for (const a of all.filter((x) => x.kind)) outputs.set(path.join(OUT, a.slug, 'app.webmanifest'), essayManifest(a));
 
 const sitemapFile = path.join(SITE, 'sitemap.xml');
 outputs.set(sitemapFile, replaceBlock(fs.readFileSync(sitemapFile, 'utf8'), 'resources',
