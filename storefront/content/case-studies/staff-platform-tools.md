@@ -11,7 +11,7 @@ order: -1
 thumb: /case-studies/vendor-enrollment/img/dashboard.jpg
 tags: [Django, Workflow, Security]
 card: 10
-solutions_line: This is a [Rock Build](/solutions/#one-rock) on the Solutions page.
+solutions_line: This is a [Rock Build](/products/#one-rock) on the Products page.
 eos_note: Rock is a term of EOS Worldwide. I am not an EOS Implementer.
 source: Facts from the client repo's git history and pull requests, checked November 15, 2026. "Unknown" means the repo doesn't show it. Screenshots use fake demo data, with the client's name and logo blurred.
 ---

@@ -13,7 +13,7 @@ thumb: /case-studies/fabricator-order-portal/img/waiting.jpg
 thumb_alt: The customer order page, with steps to confirm before the lead-time clock starts. Sample data.
 tags: [Customer portal, Google Sheets, AppSheet]
 card: 1
-solutions_line: This is the [Approvals Portal](/solutions/#approvals) on the Solutions page.
+solutions_line: This is the [Approvals Portal](/products/#approvals) on the Products page.
 also: 6
 also_title: One Truth: 39 of 39 jobs kept their date
 also_summary: Due dates follow one rule now. I rewired 171 cells on the live tracker. All 39 open jobs kept their date to the day.
@@ -40,7 +40,7 @@ Each customer gets a private link to their own order. They see where it stands, 
 
 ## Also on this job: One Truth
 
-Due dates follow one rule now. I rewired 171 cells on the live tracker. All 39 open jobs kept their date to the day. This is [One Truth](/solutions/#one-truth) on the Solutions page.
+Due dates follow one rule now. I rewired 171 cells on the live tracker. All 39 open jobs kept their date to the day. This is [One Truth](/products/#one-truth) on the Products page.
 
 ## What the client got
 

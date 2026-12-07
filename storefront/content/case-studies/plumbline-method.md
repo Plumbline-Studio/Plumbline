@@ -12,7 +12,7 @@ series: studio-operating-system
 tags: [Method, Quality gates, Claude Code]
 listing: method
 card: 12
-solutions_line: [See how a job goes, start to finish](/solutions/#how).
+solutions_line: [See how a job goes, start to finish](/how-a-build-runs/).
 source: Facts from the plumbline-template repo, the client repos that use it, and the studio's blueprint records, checked November 15, 2026. "Unknown" means none of them shows it.
 ---
 

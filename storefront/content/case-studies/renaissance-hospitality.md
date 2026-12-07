@@ -16,7 +16,7 @@ thumb: /case-studies/renaissance-hospitality/img/pendants.jpg
 thumb_link: https://www.rclfinc.com/
 tags: [Next.js, Sanity, Catalog]
 card: 5
-solutions_line: This is the [Seat Playbook](/solutions/#playbook) on the Solutions page.
+solutions_line: This is the [Seat Playbook](/products/#playbook) on the Products page.
 eos_note: Seat is a term of EOS Worldwide. I am not an EOS Implementer.
 source: Facts from the renaissance-hospitality repo (now owned by the company), its handoff notes and the live site, checked November 15, 2026. "Unknown" means none of them shows it.
 ---

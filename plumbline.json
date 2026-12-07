@@ -2,7 +2,7 @@
   "$schema": "plumbline:manifest/v1",
   "name": "plumbline-storefront",
   "brand": "plumbline",
-  "purpose": "Plumbline Studio site. Build partner for EOS Implementers. Named problem-and-tool pairs at /solutions/, led by a customer approvals portal for project-based companies. Kept in the repo only, not deployed.",
+  "purpose": "Plumbline Studio site. Build partner for EOS Implementers. Named problem-and-tool pairs at /products/, led by a customer approvals portal for project-based companies. Kept in the repo only, not deployed.",
   "deploy": "Cloudflare Workers static assets -> plumblinestudio.dev (assets directory: storefront/)",
   "born": "2026-08-29"
 }

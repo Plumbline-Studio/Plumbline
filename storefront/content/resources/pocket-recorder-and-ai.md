@@ -43,7 +43,7 @@ This is what I would build for a client. It is not a product you buy off a shelf
 - **Weekly numbers.** Numbers come from where the work happens, so no one types them in by hand.
 - **90-day priorities.** Each week you can see what was said about each one, without digging through notes.
 
-This is the tool I call [Meeting to Done](/solutions/#meeting-notes): meeting notes that become to-dos. See it on my list.
+This is the tool I call [Meeting to Done](/products/#meeting-notes): meeting notes that become to-dos. See it on my list.
 
 ## What it costs, and what to watch
 

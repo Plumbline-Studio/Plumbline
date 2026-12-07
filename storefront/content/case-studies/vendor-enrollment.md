@@ -12,7 +12,7 @@ series: staff-platform-tools
 thumb: /case-studies/vendor-enrollment/img/dashboard.jpg
 tags: [Django, Security, AWS KMS]
 card: 8
-solutions_line: This is [Safe Doc Drop](/solutions/#secure-intake) on the Solutions page.
+solutions_line: This is [Safe Doc Drop](/products/#secure-intake) on the Products page.
 source: Facts from the client repo's git history and pull requests, checked November 15, 2026. "Unknown" means the repo doesn't show it. Screenshots use fake demo data, with the client's name, logo and contact details blurred.
 ---
 

@@ -45,7 +45,7 @@ This is what I would build for a client. It is not a product you buy off a shelf
 - **Ask who owns it.** Before anything is built, name the person who will keep it up.
 - **Hand it off on purpose.** Show them, then watch them do it once.
 
-Want the full list of tools I build? [See them here](/solutions/).
+Want the full list of tools I build? [See them here](/products/).
 
 Want this for one of your clients? Book a 30-minute call. I'll show you how I hand a system off so it stays handed off.
 

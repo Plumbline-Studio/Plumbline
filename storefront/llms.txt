@@ -1,25 +1,25 @@
 # Plumbline Studio (Roanoke, Virginia)
 
-> Plumbline Studio is a one-person, US-based build partner for EOS Implementers, run by Kyle Knight in Roanoke, Virginia. EOS Implementers and Visionaries introduce their Integrators; the Integrator starts with the free Plumbline Orchestrator, which asks a few questions, maps what is stuck and names up to three moves with first steps; Plumbline then builds the app, portal, internal tool or AI tool the moves call for, tests it, and hands it back. Kyle does not teach EOS or replace an Implementer's coaching, and is not an EOS Implementer. AI consultants, ad agencies and IT firms (MSPs) also bring builds: the partner keeps the client and the plan, with three ways to work: white-label (the partner's name only), co-branded (both names), or alongside the partner's team (billed hourly against an up-front estimate). Every job starts with a one-page scope that states the price, and is paid half to start and half at handover. Updates after handover are $100 an hour, only when needed. Plumbline also still builds for business owners directly: https://plumblinestudio.dev/owners/ The tool it builds most is a customer approvals portal for project-based companies. Full list of problems and tools: https://plumblinestudio.dev/solutions/
+> Plumbline Studio is a one-person, US-based build partner for EOS Implementers, run by Kyle Knight in Roanoke, Virginia. EOS Implementers and Visionaries introduce their Integrators; the Integrator starts with the free Plumbline Orchestrator, which asks a few questions, maps what is stuck and names up to three moves with first steps; Plumbline then builds the app, portal, internal tool or AI tool the moves call for, tests it, and hands it back. Kyle does not teach EOS or replace an Implementer's coaching, and is not an EOS Implementer. AI consultants, ad agencies and IT firms (MSPs) also bring builds: the partner keeps the client and the plan, with three ways to work: white-label (the partner's name only), co-branded (both names), or alongside the partner's team (billed hourly against an up-front estimate). Every job starts with a one-page scope that states the price, and is paid half to start and half at handover. Updates after handover are $100 an hour, only when needed. Plumbline also still builds for business owners directly: https://plumblinestudio.dev/owners/ The tool it builds most is a customer approvals portal for project-based companies. Full list of problems and tools: https://plumblinestudio.dev/products/
 
-## Solutions (problem and tool)
+## Custom builds (problem and tool)
 
 Each line is a wall EOS clients keep hitting and the tool Plumbline builds for it. Approvals first, because it is asked for most.
 
-- Approvals Portal. Problem: jobs stall waiting on the customer's yes; project managers and customers are not on the same page. A private page where customers see the specs, ask questions and say yes. For project-based companies: custom lighting and furniture, fabrication, trades, cabinet shops, remodelers, sign companies, agencies. Six steps: pick, show, answer, lock, change, remind. Shipped for a commercial fabricator (unnamed). Usual price: $6,000 to $12,000 to build. https://plumblinestudio.dev/solutions/#approvals
-- Spec Catalog. Problem: Customers ask for things you don't make, so every job starts from scratch. Every product you make, with its options and a spec sheet to print. Usual price: $7,500 to $15,000 to build. https://plumblinestudio.dev/solutions/#catalog
-- Smart Intake. Problem: The wrong leads eat the week, and the right ones wait. A front door that sends good fits through and turns the rest away kindly. Usual price: $3,000 to $6,000 to build. https://plumblinestudio.dev/solutions/#intake
-- Seat to Post. Problem: Filling an open seat drags on. An approved seat becomes a job post, in one queue. Usual price: $3,500 to $6,000 to build. https://plumblinestudio.dev/solutions/#hiring
-- Seat Playbook. Problem: Know-how walks out the door when people leave. Each seat's steps in plain words, kept next to the work. Usual price: $4,000 to $8,000 to build. https://plumblinestudio.dev/solutions/#playbook
-- Auto Scorecard. Problem: The weekly numbers are typed in by hand, and no one trusts them. The weekly numbers fill themselves before the meeting. Usual price: $4,000 to $8,000 to build. https://plumblinestudio.dev/solutions/#scorecard
-- One Truth. Problem: Two systems give two answers for the same number. One rule for each number, checked every day. Usual price: $3,500 to $6,000 to build. https://plumblinestudio.dev/solutions/#one-truth
-- Meeting to Done. Problem: To-dos from the weekly meeting fall through the cracks. Meeting to-dos land in your tools, each with an owner. Usual price: $2,500 to $4,000 to build. https://plumblinestudio.dev/solutions/#meeting-notes
-- Guided Workflow. Problem: The process is written down, but no one follows it. Your written process, run by the tool, with reminders. Usual price: $5,000 to $9,000 to build. https://plumblinestudio.dev/solutions/#guided-workflow
-- Safe Doc Drop. Problem: Sensitive papers travel by email. A one-time link for sensitive papers, so they never sit in email. Usual price: $4,500 to $8,000 to build. https://plumblinestudio.dev/solutions/#secure-intake
-- One Record. Problem: The same thing is typed into two or three places. Type it once, and it changes everywhere. Usual price: $5,000 to $10,000 to build. https://plumblinestudio.dev/solutions/#one-record
-- Rock Build. Problem: A 90-day priority is stuck because the tool it needs doesn't exist. One small build, sized to finish a 90-day Rock. Usual price: $5,000 to $12,000 to build. https://plumblinestudio.dev/solutions/#one-rock
+- Approvals Portal. Problem: jobs stall waiting on the customer's yes; project managers and customers are not on the same page. A private page where customers see the specs, ask questions and say yes. For project-based companies: custom lighting and furniture, fabrication, trades, cabinet shops, remodelers, sign companies, agencies. Six steps: pick, show, answer, lock, change, remind. Shipped for a commercial fabricator (unnamed). Usual price: $6,000 to $12,000 to build. https://plumblinestudio.dev/products/#approvals
+- Spec Catalog. Problem: Customers ask for things you don't make, so every job starts from scratch. Every product you make, with its options and a spec sheet to print. Usual price: $7,500 to $15,000 to build. https://plumblinestudio.dev/products/#catalog
+- Smart Intake. Problem: The wrong leads eat the week, and the right ones wait. A front door that sends good fits through and turns the rest away kindly. Usual price: $3,000 to $6,000 to build. https://plumblinestudio.dev/products/#intake
+- Seat to Post. Problem: Filling an open seat drags on. An approved seat becomes a job post, in one queue. Usual price: $3,500 to $6,000 to build. https://plumblinestudio.dev/products/#hiring
+- Seat Playbook. Problem: Know-how walks out the door when people leave. Each seat's steps in plain words, kept next to the work. Usual price: $4,000 to $8,000 to build. https://plumblinestudio.dev/products/#playbook
+- Auto Scorecard. Problem: The weekly numbers are typed in by hand, and no one trusts them. The weekly numbers fill themselves before the meeting. Usual price: $4,000 to $8,000 to build. https://plumblinestudio.dev/products/#scorecard
+- One Truth. Problem: Two systems give two answers for the same number. One rule for each number, checked every day. Usual price: $3,500 to $6,000 to build. https://plumblinestudio.dev/products/#one-truth
+- Meeting to Done. Problem: To-dos from the weekly meeting fall through the cracks. Meeting to-dos land in your tools, each with an owner. Usual price: $2,500 to $4,000 to build. https://plumblinestudio.dev/products/#meeting-notes
+- Guided Workflow. Problem: The process is written down, but no one follows it. Your written process, run by the tool, with reminders. Usual price: $5,000 to $9,000 to build. https://plumblinestudio.dev/products/#guided-workflow
+- Safe Doc Drop. Problem: Sensitive papers travel by email. A one-time link for sensitive papers, so they never sit in email. Usual price: $4,500 to $8,000 to build. https://plumblinestudio.dev/products/#secure-intake
+- One Record. Problem: The same thing is typed into two or three places. Type it once, and it changes everywhere. Usual price: $5,000 to $10,000 to build. https://plumblinestudio.dev/products/#one-record
+- Rock Build. Problem: A 90-day priority is stuck because the tool it needs doesn't exist. One small build, sized to finish a 90-day Rock. Usual price: $5,000 to $12,000 to build. https://plumblinestudio.dev/products/#one-rock
 
-Full list: https://plumblinestudio.dev/solutions/
+Full list: https://plumblinestudio.dev/products/
 
 Not to be confused with: Plumbline (the New Zealand and Australian bathware brand), plumblinestudio.com (a ceramics studio), or Plumbline Consulting (a Microsoft Dynamics firm in Ohio). This studio's site is plumblinestudio.dev.
 
@@ -44,9 +44,13 @@ catalog with spec sheets and staff handbook for a 75,000 sq ft custom lighting a
 furniture maker, for about $100 a month where vendors had quoted $90K a year. Certified Scrum Product Owner and
 ScrumMaster.
 
-## Operating systems
-Whole business systems you buy once and run on your own hosting: https://plumblinestudio.dev/operating-systems/ . Toolwright is ready now; a Tree Service OS and a Tradesmith OS are coming.
-Parts you can add on their own: https://plumblinestudio.dev/operating-systems/#parts . Toolwright is built from parts, and 17 of them can be added to a business on their own or put inside a custom build: CRM, Agreements, Client Portal, Project Board, Partners, Intake, Field Jobs, Site Estimates, Office Inbox, Upkeep, Yard Loads, Shop Stock, True Cost, Campaigns, Funnels, Brand Studio and Logo Lab. Each is set up for you; no prices are listed. Ask for a walkthrough.
+## Products
+All products are on one page: https://plumblinestudio.dev/products/ . Three products are being built now (coming soon), each a one-time price with no monthly fee:
+- Marketing Suite. Plan, make and post content for every platform, and see what works. $2,400 once, 3 seats. Coming soon.
+- Service business OS. Clients, jobs, the written yes, invoices and a client portal, in one place. $3,500 once, 3 seats. Coming soon.
+- Security. Checks your code on GitHub for risks and suggests fixes you approve. $3,000 once, up to 5 code projects. Coming soon.
+- Toolwright. All three together, plus a way to set up an operating system for each client. $8,500 once ($5,950 for the first 5 buyers), 5 seats, $300 per extra seat; year one of updates included, then $1,500 a year optional.
+The same page lists the 12 custom builds below.
 
 ## Toolwright (a Plumbline Studio operating system)
 
@@ -158,7 +162,7 @@ Details: https://plumblinestudio.dev/trust/
 
 Owners can still hire Plumbline directly, in three steps priced up front: a diagnostic
 ($500 to $2,000, credited toward the build), a fixed-scope build ($2,500 to $15,000), and
-updates at $100 an hour when needed (no monthly fee). Each product's usual price is listed in the Solutions section above and at https://plumblinestudio.dev/solutions/#pricing . Diagnostics can happen in person around
+updates at $100 an hour when needed (no monthly fee). Each product's usual price is listed in the Custom builds section above and at https://plumblinestudio.dev/products/#pricing . Diagnostics can happen in person around
 Roanoke. Details: https://plumblinestudio.dev/owners/
 
 ## How a build runs

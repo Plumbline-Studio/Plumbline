@@ -12,7 +12,7 @@ series: staff-platform-tools
 thumb: /case-studies/hr-position-finalization/img/hr-queue.jpg
 tags: [Django, Workflow, Roles]
 card: 4
-solutions_line: This is [Seat to Post](/solutions/#hiring) on the Solutions page.
+solutions_line: This is [Seat to Post](/products/#hiring) on the Products page.
 eos_note: Seat and the Accountability Chart are terms of EOS Worldwide. I am not an EOS Implementer.
 source: Facts from the client repo's git history and pull requests, checked November 15, 2026. "Unknown" means the repo doesn't show it. Screenshots use fake demo data, with the client's name and logo blurred; pay shows "[sample]" on purpose.
 ---

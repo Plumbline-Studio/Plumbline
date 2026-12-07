@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Products · Plumbline Studio</title>
+<meta name="description" content="Software for service businesses, from Plumbline Studio. Marketing Suite, Service business OS and Security are coming soon. Toolwright is all three in one. Or have one tool built for your business.">
+<link rel="canonical" href="https://plumblinestudio.dev/products/">
+<meta property="og:title" content="Products · Plumbline Studio">
+<meta property="og:description" content="Software for service businesses, from Plumbline Studio. Marketing Suite, Service business OS and Security are coming soon. Toolwright is all three in one. Or have one tool built for your business.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://plumblinestudio.dev/products/">
+<meta property="og:image" content="https://plumblinestudio.dev/og/plumbline-studio-eos.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://plumblinestudio.dev/og/plumbline-studio-eos.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#2c1f33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/tokens.css">
+<script src="/js/theme.js"></script>
+<link rel="stylesheet" href="/css/site.css">
+<style>
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{transition:none!important;} }
+  body{margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 var(--f-body); -webkit-font-smoothing:antialiased;}
+  a{color:var(--accent-bright);}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+  .wrap{max-width:var(--col-text); margin:0 auto; padding-inline:24px;}
+  .wide{max-width:var(--col-wide); margin:0 auto; padding-inline:24px;}
+  p{max-width:var(--measure);}
+  header.hero{padding-bottom:var(--s6);}
+  h1{font:500 clamp(2.2rem,7vw,3.4rem)/1.12 var(--f-display); margin:0 0 var(--s5); text-wrap:balance;}
+  .lede{font-size:1.13rem; color:var(--muted); margin:0 0 var(--s4); text-wrap:pretty;}
+  section{padding-block:var(--s8) var(--s1);}
+  h2{font:500 1.7rem/1.2 var(--f-display); margin:0 0 var(--s4); text-wrap:balance;}
+  .muted{color:var(--muted);}
+  .cta{display:inline-flex; align-items:center; justify-content:center; min-height:48px; background:var(--accent); color:var(--on-accent); font-weight:600; text-decoration:none; padding:0 24px; border-radius:var(--r-sm);}
+  .cta:hover{background:var(--accent-bright);}
+  .cta.ghost{background:transparent; color:var(--accent-bright); border:1px solid var(--accent);}
+  .cta.ghost:hover{background:transparent; border-color:var(--accent-bright);}
+  /* the four products */
+  .offers{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr)); gap:var(--s4); margin-top:var(--s5);}
+  .offer{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); padding:var(--s5); min-width:0; display:flex; flex-direction:column; gap:var(--s3); scroll-margin-top:24px;}
+  .offer .top-row{display:flex; justify-content:space-between; align-items:center; gap:var(--s2); flex-wrap:wrap;}
+  .offer .kind{font:400 .72rem var(--f-mono); color:var(--accent); letter-spacing:.08em; text-transform:uppercase; margin:0;}
+  .badge{font:600 .74rem var(--f-body); border:1px solid var(--line); color:var(--muted); border-radius:var(--r-pill); padding:2px 10px; white-space:nowrap;}
+  .badge.open{border-color:var(--accent); color:var(--accent-bright);}
+  .offer h3{font:500 1.55rem/1.2 var(--f-display); margin:0;}
+  .offer .what{margin:0; font-size:1rem;}
+  .offer ul{list-style:none; margin:0; padding:0; font-size:.93rem; color:var(--muted);}
+  .offer li{padding:6px 0; border-top:1px solid var(--line);}
+  .offer li b{color:var(--ink); font-weight:600;}
+  .price{font:500 1.5rem/1.1 var(--f-display); color:var(--ink); margin:auto 0 0; padding-top:var(--s2);}
+  .price small{display:block; font:400 .86rem/1.5 var(--f-body); color:var(--muted); margin-top:4px;}
+  .offer .cta{width:100%;}
+  .offer.bundle{border-color:var(--accent); grid-column:1/-1;}
+  .bundle-grid{display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:var(--s5); align-items:start;}
+  .bundle-grid .side{display:flex; flex-direction:column; gap:var(--s3);}
+  .bundle .more{font-size:.9rem; color:var(--muted); margin:0;}
+  @media (max-width:760px){ .bundle-grid{grid-template-columns:1fr;} }
+  /* how every product works */
+  .facts{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr)); gap:var(--s4); margin-top:var(--s4);}
+  .facts div{border-top:1px solid var(--accent); padding-top:var(--s3);}
+  .facts b{display:block; font:500 1.12rem var(--f-display); margin-bottom:var(--s1);}
+  .facts p{margin:0; color:var(--muted); font-size:.93rem;}
+  /* built for you */
+  .builds{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr)); gap:var(--s3); margin-top:var(--s5);}
+  .build{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); padding:var(--s4); min-width:0; display:flex; flex-direction:column; gap:var(--s2); scroll-margin-top:24px;}
+  .build:target{border-color:var(--accent);}
+  .build img,.build .noimg{width:100%; aspect-ratio:16/9; object-fit:cover; object-position:top; border-radius:var(--r-sm); background:var(--cream); display:block;}
+  .build .noimg{display:flex; align-items:center; justify-content:center; background:var(--deep);}
+  .build .noimg i{width:14px; height:14px; background:var(--accent); transform:rotate(45deg);}
+  .build .kind{font:400 .7rem var(--f-mono); color:var(--accent); letter-spacing:.08em; text-transform:uppercase; margin:0;}
+  .build h3{font:500 1.25rem/1.25 var(--f-display); margin:0; display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:2px var(--s2);}
+  .build h3 span{font:600 .86rem var(--f-body); color:var(--accent-bright); white-space:nowrap;}
+  .build p{margin:0; font-size:.93rem;}
+  .build .links{display:flex; flex-wrap:wrap; gap:var(--s1) var(--s4); margin-top:auto; padding-top:var(--s2); border-top:1px solid var(--line); font-size:.9rem;}
+  .build .links a{font-weight:600; text-decoration:none;}
+  .build .links a:hover{text-decoration:underline;}
+  .note{background:var(--surface); border:1px dashed var(--line); border-radius:var(--r-md); padding:var(--s5) var(--s6); font-size:.98rem;}
+  .note p{margin:0 0 var(--s3);} .note p:last-child{margin:0;}
+  .note a{overflow-wrap:anywhere;}
+  footer{margin-top:var(--s8); border-top:1px solid var(--line); padding:var(--s6) 24px var(--s7); text-align:center; color:var(--muted); font-size:.88rem;}
+  footer p{margin:0 auto;}
+  footer .bob{display:inline-block; width:8px; height:8px; background:var(--accent); transform:rotate(45deg); margin-bottom:var(--s3);}
+  footer .tagline{font:500 1.15rem var(--f-display); color:var(--accent); margin:0 auto var(--s2);}
+  footer .area{font-size:.82rem; margin-top:var(--s2);}
+  @media (max-width:520px){ .offer{padding:var(--s4);} .note{padding:var(--s4);} }
+/* glass cards: one layer only */
+:is(.offer, .build, .note) { background-image: var(--glass-sheen); border-radius: 22px; -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-shadow); }
+</style>
+<link rel="stylesheet" href="/css/finish.css">
+</head>
+<body>
+<header class="top wide">
+  <a class="brand" href="/">Plumbline <b>Studio</b></a>
+  <a class="book" href="https://orchestrator.plumblinestudio.dev/?eos=on">What's stuck?</a><button class="navbtn" type="button" aria-label="Menu" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('open');this.setAttribute('aria-expanded',t.classList.contains('open'))"><i></i><i></i><i></i></button><nav class="links" aria-label="Site"><a href="/products/" aria-current="page">Products</a><a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/">Proof</a><a href="/resources/">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a><span class="mode" role="group" aria-label="Look"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="light" aria-pressed="false">Light</button></span></nav>
+</header>
+<div style="position:relative">
+<header class="hero wrap">
+  <div class="plumb" aria-hidden="true"><div class="line"></div><div class="bob"></div></div>
+  <p class="kicker">Products</p>
+  <h1>Software that runs the business, so the owner doesn’t have to.</h1>
+  <p class="lede">Three products, each one doing the job of a few big-name apps. Buy one, or get all three in Toolwright. Need something made just for you? I build that too.</p>
+</header>
+</div>
+
+<main>
+  <section class="wide" id="products" style="padding-top:0">
+    <h2>Our products</h2>
+    <p class="muted">These are being built now. Tell me which one you want, and I’ll write when it’s ready.</p>
+    <div class="offers">
+    <article class="offer" id="marketing-suite">
+      <div class="top-row"><p class="kind">Marketing</p><span class="badge">Coming soon</span></div>
+      <h3>Marketing Suite</h3>
+      <p class="what">Plan, make and post content for every platform, and see what works.</p>
+      <ul><li><b>Does.</b> Posts, short videos, slide decks, market research and your brand kit, in one place.</li><li><b>For.</b> Owners and marketers who post for one business or many.</li></ul>
+      <p class="price">$2,400 once<small>3 seats included. No monthly fee.</small></p>
+      <a class="cta ghost" href="mailto:kyle@plumblinestudio.dev?subject=Marketing%20Suite%3A%20tell%20me%20when%20it%27s%20ready">Tell me when it’s ready</a>
+    </article>
+    <article class="offer" id="service-os">
+      <div class="top-row"><p class="kind">Run the business</p><span class="badge">Coming soon</span></div>
+      <h3>Service business OS</h3>
+      <p class="what">Clients, jobs, the written yes, invoices and a client portal, in one place.</p>
+      <ul><li><b>Does.</b> Your CRM, job board, partners, money view and a portal where customers approve and pay.</li><li><b>For.</b> Service businesses that run jobs for customers.</li></ul>
+      <p class="price">$3,500 once<small>3 seats included. No monthly fee.</small></p>
+      <a class="cta ghost" href="mailto:kyle@plumblinestudio.dev?subject=Service%20business%20OS%3A%20tell%20me%20when%20it%27s%20ready">Tell me when it’s ready</a>
+    </article>
+    <article class="offer" id="security">
+      <div class="top-row"><p class="kind">Security</p><span class="badge">Coming soon</span></div>
+      <h3>Security</h3>
+      <p class="what">Checks your code for risks and suggests fixes for you to approve.</p>
+      <ul><li><b>Does.</b> Reads your code on GitHub, finds weak spots, and sends each fix as a change you review. Nothing changes without your yes.</li><li><b>For.</b> Teams that build their own software.</li></ul>
+      <p class="price">$3,000 once<small>Up to 5 code projects. No monthly fee.</small></p>
+      <a class="cta ghost" href="mailto:kyle@plumblinestudio.dev?subject=Security%3A%20tell%20me%20when%20it%27s%20ready">Tell me when it’s ready</a>
+    </article>
+    <article class="offer bundle" id="toolwright">
+      <div class="top-row"><p class="kind">All three, in one</p><span class="badge open">First 5 buyers</span></div>
+      <div class="bundle-grid">
+        <div>
+          <h3>Toolwright</h3>
+          <p class="what" style="margin-top:var(--s2)">Marketing Suite, Service business OS and Security together, plus a way to set up an operating system for each of your clients.</p>
+          <ul style="margin-top:var(--s3)"><li><b>For.</b> Builders, agencies and consultants who run client work.</li><li><b>Includes.</b> Year one of updates. After that, $1,500 a year, only if you want them.</li><li><b>Status.</b> Parts are still being finished. The first five buyers help shape it.</li></ul>
+        </div>
+        <div class="side">
+          <p class="price">$8,500 once<small>The first 5 buyers pay $5,950. 5 seats included, $300 for each extra seat.</small></p>
+          <a class="cta" href="https://calendly.com/plumblinestudio/30min">Book a call</a>
+          <p class="more"><a href="/toolwright/">Read about Toolwright</a></p>
+        </div>
+      </div>
+    </article>
+    </div>
+  </section>
+
+  <section class="wide" id="how-products-work">
+    <p class="kicker">How every product works</p>
+    <h2>Buy it once. It’s yours.</h2>
+    <div class="facts">
+      <div><b>One price</b><p>Pay once. No monthly fee to us.</p></div>
+      <div><b>Your own copy</b><p>It runs under your name, with your logo and colors.</p></div>
+      <div><b>Your own AI</b><p>The AI parts run on your own Claude plan.</p></div>
+      <div><b>Seats included</b><p>Each product comes with seats for your team.</p></div>
+    </div>
+  </section>
+
+  <section class="wide" id="builds">
+    <span id="pricing"></span><span id="more"></span>
+    <p class="kicker">Built for you</p>
+    <h2>Need one tool, made for your business?</h2>
+    <p class="muted">Each of these is a build I make to fit how your business works. The price is where most builds start. Updates after are $100 an hour, only when you need them.</p>
+    <p class="muted" id="how">Not sure which one? “Start with this” is free. The Orchestrator maps it with you, one question at a time. Or see <a href="/how-a-build-runs/">how a build runs, start to finish</a>.</p>
+    <div class="builds">
+      <article class="build" id="approvals">
+        <img src="/products/img/approvals.jpg" alt="" loading="lazy">
+        <p class="kind">Issues</p>
+        <h3>Approvals Portal<span>From $6,000</span></h3>
+        <p>A private page where customers see the specs, ask questions and say yes.</p>
+        <div class="links"><a href="https://orchestrator.plumblinestudio.dev/?eos=on&amp;product=approvals">Start with this</a><a href="/case-studies/fabricator-order-portal/">See a real build</a></div>
+      </article>
+      <article class="build" id="catalog">
+        <img src="/products/img/catalog.jpg" alt="" loading="lazy">
+        <p class="kind">Vision</p>
+        <h3>Spec Catalog<span>From $7,500</span></h3>
+        <p>Every product you make, with its options and a spec sheet to print.</p>
+        <div class="links"><a href="https://orchestrator.plumblinestudio.dev/?eos=on&amp;product=catalog">Start with this</a><a href="/case-studies/renaissance-site-furnishings/">See a real build</a></div>
+      </article>
+      <article class="build" id="intake">
+        <img src="/products/img/intake.jpg" alt="" loading="lazy">
+        <p class="kind">Vision</p>
+        <h3>Smart Intake<span>From $3,000</span></h3>
+        <p>A front door that sends good fits through and turns the rest away kindly.</p>
+        <div class="links"><a href="https://orchestrator.plumblinestudio.dev/?eos=on&amp;product=intake">Start with this</a><a href="/case-studies/maker-storefront/">See a real build</a></div>
+      </article>
+      <article class="build" id="hiring">
+        <img src="/products/img/seatjob.jpg" alt="" loading="lazy">
+        <p class="kind">People</p>
+        <h3>Seat to Post<span>From $3,500</span></h3>
+        <p>An approved seat becomes a job post, in one queue.</p>
+        <div class="links"><a href="https://orchestrator.plumblinestudio.dev/?eos=on&amp;product=hiring">Start with this</a><a href="/case-studies/hr-position-finalization/">See a real build</a></div>
+      </article>
+      <article class="build" id="playbook">
+        <img src="/products/img/playbook.jpg" alt="" loading="lazy">
+        <p class="kind">People</p>
+        <h3>Seat Playbook<span>From $4,000</span></h3>
+        <p>Each seat&#x27;s steps in plain words, kept next to the work.</p>
+        <div class="links"><a href="https://orchestrator.plumblinestudio.dev/?eos=on&amp;product=playbook">Start with this</a><a href="/case-studies/renaissance-hospitality/">See a real build</a></div>
+      </article>
+      <article class="build" id="scorecard">
+        <span class="noimg" aria-hidden="true"><i></i></span>
+        <p class="kind">Data</p>
+        <h3>Auto Scorecard<span>From $4,000</span></h3>
+        <p>The weekly numbers fill themselves before the meeting.</p>
+        <div class="links"><a href="https://orchestrator.plumblinestudio.dev/?eos=on&amp;product=scorecard">Start with this</a></div>
+      </article>
+      <article class="build" id="one-truth">
+        <img src="/products/img/truth.jpg" alt="" loading="lazy">
+        <p class="kind">Data</p>
+        <h3>One Truth<span>From $3,500</span></h3>
+        <p>One rule for each number, checked every day.</p>
+        <div class="links"><a href="https://orchestrator.plumblinestudio.dev/?eos=on&amp;product=one-truth">Start with this</a><a href="/case-studies/fabricator-order-portal/">See a real build</a></div>
+      </article>
+      <article class="build" id="meeting-notes">
+        <span class="noimg" aria-hidden="true"><i></i></span>
+        <p class="kind">Issues</p>
+        <h3>Meeting to Done<span>From $2,500</span></h3>
+        <p>Meeting to-dos land in your tools, each with an owner.</p>
+        <div class="links"><a href="https://orchestrator.plumblinestudio.dev/?eos=on&amp;product=meeting-notes">Start with this</a></div>
+      </article>
+      <article class="build" id="guided-workflow">
+        <img src="/products/img/workflow.jpg" alt="" loading="lazy">
+        <p class="kind">Process</p>
+        <h3>Guided Workflow<span>From $5,000</span></h3>
+        <p>Your written process, run by the tool, with reminders.</p>
+        <div class="links"><a href="https://orchestrator.plumblinestudio.dev/?eos=on&amp;product=guided-workflow">Start with this</a><a href="/case-studies/stipend-automation/">See a real build</a></div>
+      </article>
+      <article class="build" id="secure-intake">
+        <img src="/products/img/docintake.jpg" alt="" loading="lazy">
+        <p class="kind">Process</p>
+        <h3>Safe Doc Drop<span>From $4,500</span></h3>
+        <p>A one-time link for sensitive papers, so they never sit in email.</p>
+        <div class="links"><a href="https://orchestrator.plumblinestudio.dev/?eos=on&amp;product=secure-intake">Start with this</a><a href="/case-studies/vendor-enrollment/">See a real build</a></div>
+      </article>
+      <article class="build" id="one-record">
+        <img src="/products/img/onerecord.jpg" alt="" loading="lazy">
+        <p class="kind">Process</p>
+        <h3>One Record<span>From $5,000</span></h3>
+        <p>Type it once, and it changes everywhere.</p>
+        <div class="links"><a href="https://orchestrator.plumblinestudio.dev/?eos=on&amp;product=one-record">Start with this</a><a href="/case-studies/renaissance-content-system/">See a real build</a></div>
+      </article>
+      <article class="build" id="one-rock">
+        <img src="/products/img/rock.jpg" alt="" loading="lazy">
+        <p class="kind">Traction</p>
+        <h3>Rock Build<span>From $5,000</span></h3>
+        <p>One small build, sized to finish a 90-day Rock.</p>
+        <div class="links"><a href="https://orchestrator.plumblinestudio.dev/?eos=on&amp;product=one-rock">Start with this</a><a href="/case-studies/staff-platform-tools/">See a real build</a></div>
+      </article>
+    </div>
+  </section>
+
+  <div class="wrap">
+  <section id="intro">
+    <p class="kicker">The two-minute intro</p>
+    <h2>Seen one of these walls this week? Send this.</h2>
+    <p class="muted">Copy it as is. Put in the names. Send it to your client’s Integrator.</p>
+    <div class="note">
+      <p>Hi [name],</p>
+      <p>I’d like you to meet Kyle Knight at Plumbline Studio. He builds the tools a company’s plan needs, like a place where customers approve their jobs. He doesn’t coach. I still do that.</p>
+      <p>Start here. It’s free: <a href="https://orchestrator.plumblinestudio.dev/?eos=on">https://orchestrator.plumblinestudio.dev/?eos=on</a></p>
+      <p>Tell it what is stuck, and it maps it in your words. If a build would help, Kyle takes it from there.</p>
+      <p>[Your name]</p>
+    </div>
+    <p class="muted" style="margin-top:var(--s4)">Want to talk first? <a href="https://calendly.com/plumblinestudio/30min">Book 30 minutes</a> or read <a href="/partners/">how we work together</a>.</p>
+  </section>
+  </div>
+</main>
+
+<footer>
+  <span class="bob" aria-hidden="true"></span>
+  <p class="tagline">Build it true.</p>
+  <p>Plumbline Studio LLC · Roanoke, Virginia · kyle@plumblinestudio.dev</p>
+  <p class="area"><a href="/about/">Meet Kyle</a> · <a href="/trust/">Trust</a> · Own a business? <a href="/owners/">Start here</a>.</p>
+  <p class="credit">EOS® and the EOS terms on this page, like Rocks, Scorecard, IDS and Integrator, belong to EOS Worldwide, LLC. I use them only to say who I work with and where a tool fits. Plumbline Studio is not part of EOS Worldwide and does not teach EOS.</p>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a95101c74d0f4101aeef196ecb64de1e"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
