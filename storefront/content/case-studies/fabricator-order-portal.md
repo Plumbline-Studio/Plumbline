@@ -2,6 +2,12 @@
 title: Approvals Portal: the lead-time clock waits for the customer's yes
 summary: Jobs sat waiting on the customer, and due dates slipped. Now each customer gets a private link. They check their order and say yes. The lead time starts that day.
 client: A commercial fabricator
+client_name: J2 Systems
+signoff_by: Mark Hollingshead, Owner and Head of Sales and Marketing
+signoff_date: 2026-12-10
+quote: In the past our customers were often in the dark about their project status, timeline and next steps after placing an order. We reached out to Plumbline to help us provide our customers a new level of transparency. Kyle helped us map out our process and built an interface where customers can confirm details, track progress, and avoid costly delays and errors. Through the process, Kyle was thorough, detail-oriented, responsive, and brought new perspectives to the table that helped us shape the final product.
+quote_short: Kyle helped us map out our process and built an interface where customers can confirm details, track progress, and avoid costly delays and errors.
+quote_by: Mark Hollingshead, Owner and Head of Sales and Marketing, J2 Systems
 visibility: public
 date: 2026-09-09
 role: Builder (sole developer)
@@ -19,7 +25,7 @@ also_title: One Truth: 39 of 39 jobs kept their date
 also_summary: Due dates follow one rule now. I rewired 171 cells on the live tracker. All 39 open jobs kept their date to the day.
 also_thumb: /case-studies/fabricator-order-portal/img/design-tracker.jpg
 also_thumb_alt: The tracker gains new columns and keeps every old one. Sample data.
-source: Facts from the project repo, its pull requests, the Linear project and the blueprint, checked November 16, 2026. "Unknown" means none of them shows it. Screenshots show the real portal page with a fake order, with the client's name, logo and contact details blurred.
+source: Facts from the project repo, its pull requests, the Linear project and the blueprint, checked November 16, 2026. "Unknown" means none of them shows it. Screenshots show the real portal page with a fake order. J2 Systems agreed to be named on December 10, 2026; their phone and email stay blurred.
 ---
 
 ::: plain
@@ -122,7 +128,7 @@ Ruled out before the build:
 
 ## How it was designed
 
-Through the build, the whole plan lived on one shared Figma board the client could read: what the customer sees, what changes on their tracker, and what was left out on purpose. The working map underneath it is where the rules were worked out first. Client details are blurred.
+Through the build, the whole plan lived on one shared Figma board the client could read: what the customer sees, what changes on their tracker, and what was left out on purpose. The working map underneath it is where the rules were worked out first. Customer details and contact details are blurred.
 
 ![The customer's path, start to finish](/case-studies/fabricator-order-portal/img/design-flow.jpg "The customer's path, colour-coded by who acts at each step, and how files come back to the shop.")
 
@@ -134,7 +140,7 @@ Through the build, the whole plan lived on one shared Figma board the client cou
 
 ## The paperwork
 
-These are the documents the client received, as sent, with the client's name, people, places, contact details and prices taken out.
+These are the documents J2 received, as sent, with people, places, contact details and prices taken out.
 
 ::: docs
 - Scope Addendum II | 2026-09-scope-addendum-ii.pdf | What was in scope, how it was paid, and the date the work was judged against. | Sept 2026 · 3 pages

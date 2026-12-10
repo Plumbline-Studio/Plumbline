@@ -58,6 +58,9 @@ function validate(cs, file) {
   if (cs.client_name && !(cs.signoff_by && cs.signoff_date)) {
     fail(file, 'client_name needs signoff_by and signoff_date (no client is named without recorded sign-off)');
   }
+  if ((cs.quote || cs.quote_short) && !(cs.client_name && cs.quote_by)) {
+    fail(file, 'a quote needs quote_by and a named, signed-off client (client_name)');
+  }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(cs.date)) fail(file, 'date must be YYYY-MM-DD');
   if (!/^[a-z0-9-]+$/.test(cs.slug)) fail(file, 'file name must be a lowercase slug');
   if (cs.listing && !LISTINGS.includes(cs.listing)) fail(file, `listing must be ${LISTINGS.join(', ')}`);
@@ -245,6 +248,10 @@ const CTA = `<section class="ctaband">
   <p>Coach an EOS client who hits this wall? <a href="/products/#intro">Send me the two-minute intro note.</a></p>
 </section>`;
 
+// The client's own words, shown only once they are named and signed off. `quote` is the full
+// testimonial on the case page; `quote_short` is the pull quote on the Proof page.
+const quoteBlock = (text, by, cls = 'testimonial') => text ? `<figure class="${cls}"><blockquote><p>${esc(text)}</p></blockquote><figcaption>${esc(by)}</figcaption></figure>` : '';
+
 // A named client reads "Name, a kind of business"; an anonymized one reads just the kind.
 const clientLabel = (cs) => cs.client_name ? `${cs.client_name}, ${cs.client.charAt(0).toLowerCase()}${cs.client.slice(1)}` : cs.client;
 // Where a page is listed. "proof" pages get a card on the Proof index (in `card` order), "method" pages sit in
@@ -321,7 +328,7 @@ ${lead.show ? '' : ctxArt(cs.art)}${hasPlain && hasTech ? `  <div class="switch"
     <button type="button" data-show="technical" aria-pressed="false">Technical</button>
   </div>` : ''}
 ${glance(cs)}
-${lead.show ? '  ' + shot(lead.src, '', lead.cap, lead.live, 'lead-shot') : ''}
+${cs.quote ? '  ' + quoteBlock(cs.quote, cs.quote_by) + '\n' : ''}${lead.show ? '  ' + shot(lead.src, '', lead.cap, lead.live, 'lead-shot') : ''}
   <dl class="meta">${meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
   ${toc.length > 1 ? `<nav class="toc" aria-label="On this page"><span>On this page</span>${toc.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join('')}</nav>` : ''}
   <article class="body" id="the-story" data-current="plain">
@@ -358,7 +365,7 @@ const LEAD = {
   'fabricator-order-portal': {
     before: ['approvals-before', 'The customer order page before the customer says yes. The lead time reads "Not started" and two items wait to be confirmed. Sample data.', 'Before the yes: the clock has not started.'],
     after: ['approvals-after', 'The same order page after the customer said yes. The lead time shows 44 days left and the order is in progress. Sample data.', 'After the yes: the clock is running.'],
-    note: 'Sample data, client logo blurred.',
+    note: 'Sample data. J2 Systems agreed to be named.',
   },
 };
 
@@ -407,7 +414,7 @@ ${fig(lead.after, false)}
 ${art}
     <div class="lead-sum">
       ${summaryLines(c.summary, '      ')}
-    </div>
+    </div>${c.quote ? '\n    ' + quoteBlock(c.quote, c.quote_by, 'testimonial pull') : ''}
     <p class="links-row"><a href="${href}">Read the case study</a>${c.whole ? `<a href="/case-studies/${c.whole.slug}/">Read the whole story</a>` : ''}</p>
   </section>`;
 }
@@ -416,7 +423,7 @@ function cardsFor(pub) {
   const out = [];
   for (const cs of pub) {
     const whole = cs.parent && listingOf(cs.parent) !== 'behind' ? cs.parent : null;
-    if (cs.card !== undefined) out.push({ n: Number(cs.card), key: cs.slug, slug: cs.slug, title: cs.title, client: clientLabel(cs), summary: cs.summary, thumb: cs.thumb, thumb_alt: cs.thumb_alt, whole });
+    if (cs.card !== undefined) out.push({ n: Number(cs.card), key: cs.slug, slug: cs.slug, title: cs.title, client: clientLabel(cs), summary: cs.summary, thumb: cs.thumb, thumb_alt: cs.thumb_alt, quote: cs.quote_short || cs.quote, quote_by: cs.quote_by, whole });
     if (cs.also !== undefined) out.push({ n: Number(cs.also), key: `${cs.slug}#also`, slug: cs.slug, title: cs.also_title, client: clientLabel(cs), summary: cs.also_summary || cs.summary, thumb: cs.also_thumb || cs.thumb, thumb_alt: cs.also_thumb_alt || '', whole });
   }
   return out.sort((a, b) => a.n - b.n || a.slug.localeCompare(b.slug));
