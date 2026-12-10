@@ -155,3 +155,12 @@ h2[id], #the-story { scroll-margin-top: var(--s5); }
 /* one layer only: a card inside a card is not glass again */
 :is(.card, .meta, .ba > div, .ctaband, .doc, .part, ol.conds li) :is(.card, .meta, .ba > div, .ctaband, .doc, .part, ol.conds li) { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
 /* end glass */
+
+/* The client's own words (shown only after sign-off). */
+.testimonial { margin: var(--s5, 24px) 0; padding: var(--s5, 24px) var(--s5, 24px) var(--s4, 16px); border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 var(--r-md, 20px) var(--r-md, 20px) 0; display: grid; gap: var(--s3, 12px); }
+.testimonial blockquote { margin: 0; }
+.testimonial blockquote p { font: 500 1.15rem/1.55 var(--f-display); color: var(--ink); max-width: var(--measure, 40em); }
+.testimonial blockquote p::before { content: "\201C"; }
+.testimonial blockquote p::after { content: "\201D"; }
+.testimonial figcaption { font-size: .9rem; color: var(--muted); }
+.testimonial figcaption::before { content: "— "; }

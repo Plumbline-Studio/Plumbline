@@ -57,6 +57,9 @@ Flat `key: value` lines between `---` fences. Lists are `[a, b]`.
 | `source` | no | Where the facts come from and when they were checked. Shown at the foot of the page. |
 | `client_name` | no | The client's real name. **Only with `signoff_by` and `signoff_date`**; the build refuses it otherwise. |
 | `signoff_by`, `signoff_date` | with `client_name` | Who at the client agreed to be named, and when. |
+| `quote` | no | The client's own words, shown on the case page under the title. **Only on a named, signed-off case** (`client_name`); the build refuses it otherwise. Light fixes (typos) only with the client's OK. |
+| `quote_short` | no | A shorter pull quote from the same words, shown on the Proof page. Same rule as `quote`. |
+| `quote_by` | with `quote` | Who said it: name, role, company. |
 
 ## Visibility
 

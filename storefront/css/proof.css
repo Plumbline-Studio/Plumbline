@@ -83,3 +83,7 @@
 .btns { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
 .cta.ghost { background: transparent; color: var(--accent-bright); border: 1px solid var(--accent); }
 .cta.ghost:hover { background: transparent; border-color: var(--accent-bright); }
+
+/* Pull quote under the lead case, once the client is named. */
+.proof-page .testimonial.pull { margin-top: var(--s5); }
+.proof-page .testimonial.pull blockquote p { font-size: 1.1rem; }
