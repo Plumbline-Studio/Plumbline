@@ -9,3 +9,7 @@
 /solutions                /products/  301
 /operating-systems/*      /products/  301
 /operating-systems        /products/  301
+# Plainer wording (2026-12-24). Two addresses changed; the old ones still work.
+/answers/stop-filling-the-scorecard-by-hand/*  /answers/stop-typing-weekly-numbers/  301
+/answers/stop-filling-the-scorecard-by-hand    /answers/stop-typing-weekly-numbers/  301
+/og/plumbline-studio-eos.png                   /og/plumbline-studio.png              301

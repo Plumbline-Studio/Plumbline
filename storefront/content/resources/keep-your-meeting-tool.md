@@ -1,27 +1,26 @@
 ---
 title: Keep your meeting tool. Fix what it can't do.
-summary: The software teams use for the weekly meeting and the 90-day plan, and when a small build is worth it.
+summary: The software teams use for the weekly meeting and the quarterly plan, and when a small build is worth it.
 date: 2026-12-01
 art: gauge
 visibility: public
-tags: [EOS, Software, Weekly numbers]
+tags: [Software, Weekly numbers]
 og: /og/resources/keep-your-meeting-tool.png
 ---
 
-Most teams that run on EOS® use one piece of software for the work of each week. It holds the weekly numbers, the 90-day priorities, the issues list, the to-dos and who owns what. Often the team's Implementer teaches one tool, and the team learns it that way.
+Most leadership teams with a set rhythm use one piece of software for the work of each week. It holds the weekly numbers, the quarterly priorities, the open problems, the tasks and who owns what. Often a coach or consultant brings one tool, and the team learns it that way.
 
-This guide is for EOS Implementers and Integrators. It covers the tools teams use today, what they do well, where they fall short, and when a small custom build is worth it beside them.
+This guide is for operations leaders and the advisors who work with them. It covers the tools teams use today, what they do well, where they fall short, and when a small custom build is worth it beside them.
 
 ## The short answer
 
-Keep the tool your Implementer teaches. It costs little, and it works. A custom build is worth it only for the jobs the tool can't do on its own.
+Keep the tool your team already uses. It costs little, and it works. A custom build is worth it only for the jobs the tool can't do on its own.
 
 ## The tools teams use today
 
-Prices as of December 1, 2026, from each company's own site. Prices are per person, per month, unless it says otherwise.
+Prices as of December 1, 2026, from each company's own site. Prices are per person, per month, unless it says otherwise. This is a sample of the tools I run into, not a complete list.
 
 - **Ninety.** A free plan, then $12, $14 or $16 per person. Ten percent off if you pay for a year.
-- **EOS One.** Made by EOS Worldwide. $10 per person.
 - **Strety.** About $13 per person on average. It works with Microsoft Teams, To Do and Planner.
 - **Success.co.** A free plan for the planning pages. The paid plan's price depends on team size, and its page did not show a number.
 - **Bloom Growth.** Sold together with a coach. The price is set for each company, so none is listed.
@@ -29,13 +28,13 @@ Prices as of December 1, 2026, from each company's own site. Prices are per pers
 - **Rhythm Systems.** Planning and goal software for growing companies. We could not find a price on its site.
 - **Templates in Google Sheets, Asana, ClickUp or Notion.** Free or close to it. You build the meeting flow yourself, and there is little history.
 
-On Ninety, EOS One or Strety, a leadership team of six pays about $720 to $1,150 a year. That is cheap. A custom build will not beat it on price, and it should not try.
+On Ninety or Strety, a leadership team of six pays about $860 to $1,150 a year. That is cheap. A custom build will not beat it on price, and it should not try.
 
 ## What these tools do well
 
 - The same meeting every week, with the same agenda and a timer.
-- One clean place for the numbers, the priorities, the issues and the to-dos.
-- Your Implementer already knows the tool, so the team learns it fast.
+- One clean place for the numbers, the priorities, the open problems and the tasks.
+- Your coach or consultant often knows the tool already, so the team learns it fast.
 - Many have phone apps, sign-in with Google or Microsoft, and more AI help each year.
 
 ## Where they fall short
@@ -55,7 +54,7 @@ A small build beside the tool makes sense when one of these is true.
 
 The team still meets in the tool they know. The build does the part the tool can't, and the meeting stays the same.
 
-See the [Auto Scorecard](/products/#scorecard) that fills itself and other tools on my list.
+See [Monday Numbers](/products/#weekly-numbers), which fill themselves in, and the other tools on my list.
 
 ## When the off-the-shelf tool is the better call
 
@@ -73,6 +72,6 @@ If the answer is "a lot, and it already lives in another system," a build may he
 
 ## Not sure which side you are on?
 
-Tell the [Orchestrator](https://orchestrator.plumblinestudio.dev/?eos=on) what is stuck. It is free. It maps the problem in your words and names up to three next moves. If a build would help, I take it from there.
+Tell the [Orchestrator](https://orchestrator.plumblinestudio.dev/) what is stuck. It is free. It maps the problem in your words and names up to three next moves. If a build would help, I take it from there.
 
-EOS® and its tool names belong to EOS Worldwide. Plumbline Studio is not part of EOS Worldwide. I use these names only to say who I work with. Other product names belong to the companies that make them.
+Product names belong to the companies that make them. Plumbline Studio is not part of any of them.

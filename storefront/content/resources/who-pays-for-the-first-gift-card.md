@@ -3,7 +3,7 @@ title: Who pays for the first gift card?
 summary: Find the one question your whole plan stands on, before you build anything.
 date: 2026-12-04
 visibility: public
-tags: [How I work, EOS]
+tags: [How I work]
 og: /og/resources/who-pays-for-the-first-gift-card.png
 ---
 
@@ -50,12 +50,10 @@ If you can't answer the first one, stop there. Every other answer depends on it.
 
 Partway through, the plan had a paid AI feature. I asked what it was for. It was there to track goals. You don't need AI to count whether someone hit a goal. A simple rule can do that, and it costs almost nothing. So my advice was to leave AI out until there is a job only AI can do.
 
-## If you run on EOS
+## The same rule in your weekly meeting
 
-This is the "Identify" part of IDS. Find the real issue before you discuss it or solve it. The real issue is often a money question hiding under a product question.
+Before a team debates a fix, it should agree on what is actually broken. Often that is a money question hiding under a product question.
 
 That's what "Build it true" means to me. Make sure a thing is what it says it is, before you build it bigger.
 
 **Got a plan with a lot of moving parts? Bring me the one question you can't answer yet.**
-
-EOS® and its tool names, like IDS, belong to EOS Worldwide. I use them only to say who I work with. Plumbline Studio is not part of EOS Worldwide.

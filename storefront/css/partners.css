@@ -33,7 +33,7 @@
 .partners-page .role.key b { color: var(--accent-bright); }
 .partners-page .door { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; text-decoration: none; }
 .partners-page .door:hover { text-decoration: underline; text-underline-offset: 4px; }
-/* the hand-off: the Integrator and Plumbline joined on one gold line */
+/* the hand-off: the operations lead and Plumbline joined on one gold line */
 .partners-page .bridge { display: flex; align-items: center; gap: var(--s3); margin-top: var(--s5); font: 400 .74rem var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent-bright); }
 .partners-page .bridge i { position: relative; flex: 1; height: 1px; background: var(--datum); }
 .partners-page .bridge i::before, .partners-page .bridge i::after { content: ""; position: absolute; top: -4px; width: 8px; height: 8px; background: var(--datum-d); transform: rotate(45deg); }
@@ -141,12 +141,12 @@
 }
 
 /* ---------- context image: junction beside the promises ---------- */
-.partners-page #implementers { display: grid; grid-template-columns: minmax(0, 1fr) 320px; column-gap: var(--s6); align-items: start; }
-.partners-page #implementers > * { grid-column: 1; }
-.partners-page #implementers .vow-art { grid-column: 2; grid-row: 1 / span 4; align-self: center; margin: 0; }
-.partners-page #implementers .vow-art img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 55% 50%; border-radius: var(--r-md); border: 1px solid var(--hair); }
+.partners-page #advisors { display: grid; grid-template-columns: minmax(0, 1fr) 320px; column-gap: var(--s6); align-items: start; }
+.partners-page #advisors > * { grid-column: 1; }
+.partners-page #advisors .vow-art { grid-column: 2; grid-row: 1 / span 4; align-self: center; margin: 0; }
+.partners-page #advisors .vow-art img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 55% 50%; border-radius: var(--r-md); border: 1px solid var(--hair); }
 @media (max-width: 900px) {
-  .partners-page #implementers { display: block; }
-  .partners-page #implementers .vow-art { margin: var(--s5) 0 var(--s3); }
-  .partners-page #implementers .vow-art img { aspect-ratio: 16 / 9; }
+  .partners-page #advisors { display: block; }
+  .partners-page #advisors .vow-art { margin: var(--s5) 0 var(--s3); }
+  .partners-page #advisors .vow-art img { aspect-ratio: 16 / 9; }
 }

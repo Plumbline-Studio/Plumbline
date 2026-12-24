@@ -1,6 +1,6 @@
 ---
-title: Seat to Post: an approved seat becomes a job post in one queue
-summary: A new seat was approved, then sat for weeks. Now HR has one queue. They confirm the details, the app drafts the job description, and one click sends it on.
+title: Role to Post: an approved role becomes a job post in one queue
+summary: A new role was approved, then sat for weeks. Now HR has one queue. They confirm the details, the app drafts the job description, and one click sends it on.
 client: A nonprofit's HR team
 visibility: public
 date: 2026-10-28
@@ -12,8 +12,7 @@ series: staff-platform-tools
 thumb: /case-studies/hr-position-finalization/img/hr-queue.jpg
 tags: [Django, Workflow, Roles]
 card: 4
-solutions_line: This is [Seat to Post](/products/#hiring) on the Products page.
-eos_note: Seat and the Accountability Chart are terms of EOS Worldwide. I am not an EOS Implementer.
+solutions_line: This is [Role to Post](/products/#hiring) on the Products page.
 source: Facts from the client repo's git history and pull requests, checked November 15, 2026. "Unknown" means the repo doesn't show it. Screenshots use fake demo data, with the client's name and logo blurred; pay shows "[sample]" on purpose.
 ---
 

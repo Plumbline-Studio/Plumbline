@@ -214,9 +214,9 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ''}<meta property="og:t
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="article">
 <meta property="og:url" content="${canonical}">
-<meta property="og:image" content="${image || ORIGIN + '/og/plumbline-studio-eos.png'}">
+<meta property="og:image" content="${image || ORIGIN + '/og/plumbline-studio.png'}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="${image || ORIGIN + '/og/plumbline-studio-eos.png'}">
+<meta name="twitter:image" content="${image || ORIGIN + '/og/plumbline-studio.png'}">
 ${ICONS}
 ${jsonld ? `<script type="application/ld+json">\n${JSON.stringify(jsonld, null, 1)}\n</script>\n` : ''}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -232,7 +232,7 @@ ${jsonld ? `<script type="application/ld+json">\n${JSON.stringify(jsonld, null, 
 <body>
 <header class="top wide">
   <a class="brand" href="/">Plumbline <b>Studio</b></a>
-  <a class="book" href="https://orchestrator.plumblinestudio.dev/?eos=on">What's stuck?</a><button class="navbtn" type="button" aria-label="Menu" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('open');this.setAttribute('aria-expanded',t.classList.contains('open'))"><i></i><i></i><i></i></button><nav class="links" aria-label="Site"><a href="/products/">Products</a><a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/" aria-current="page">Proof</a><a href="/resources/">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a><span class="mode" role="group" aria-label="Look"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="light" aria-pressed="false">Light</button></span></nav>
+  <a class="book" href="https://orchestrator.plumblinestudio.dev/">What's stuck?</a><button class="navbtn" type="button" aria-label="Menu" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('open');this.setAttribute('aria-expanded',t.classList.contains('open'))"><i></i><i></i><i></i></button><nav class="links" aria-label="Site"><a href="/products/">Products</a><a href="https://orchestrator.plumblinestudio.dev/">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/" aria-current="page">Proof</a><a href="/resources/">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a><span class="mode" role="group" aria-label="Look"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="light" aria-pressed="false">Light</button></span></nav>
 </header>`;
 }
 
@@ -245,7 +245,7 @@ const FOOT = `<footer>
 const CTA = `<section class="ctaband">
   <h2>Got a workflow like this?</h2>
   <a class="cta" href="https://calendly.com/plumblinestudio/30min">Book the free 30-minute scoping call</a>
-  <p>Coach an EOS client who hits this wall? <a href="/products/#intro">Send me the two-minute intro note.</a></p>
+  <p>Advise a business that hits this wall? <a href="/products/#intro">Get the two-minute intro note.</a></p>
 </section>`;
 
 // The client's own words, shown only once they are named and signed off. `quote` is the full
@@ -260,7 +260,6 @@ const clientLabel = (cs) => cs.client_name ? `${cs.client_name}, ${cs.client.cha
 const LISTINGS = ['proof', 'method', 'behind'];
 const listingOf = (cs) => cs.listing || 'proof';
 const ownStudio = (cs) => cs.client === 'My own studio';
-const EOS_NOTE = 'EOS, Rocks, seats and the Scorecard are terms of EOS Worldwide. I am not an EOS Implementer.';
 
 // A series is an umbrella case study plus the case studies whose `series:` names it. The umbrella
 // tells how the parts fit; each part stays a whole case study and links back to its siblings.
@@ -335,7 +334,7 @@ ${cs.quote ? '  ' + quoteBlock(cs.quote, cs.quote_by) + '\n' : ''}${lead.show ? 
 ${html}
   </article>
 ${seriesBlock(cs) ? seriesBlock(cs) + '\n' : ''}  <p class="source">${esc(cs.source || '')} <a href="/content/case-studies/${cs.slug}.md">Get this case study as Markdown</a>.</p>
-${cs.eos_note ? `  <p class="source">${esc(cs.eos_note)}</p>\n` : ''}${CTA}
+${CTA}
 </main>
 ${FOOT}
 <script src="/case-studies/switch.js" defer></script>
@@ -352,13 +351,13 @@ ${FOOT}
 const ART = {
   'renaissance-site-furnishings': ['spec-catalog', 'The Site Furnishings catalog page. Each product group, like benches, bike racks and tables, shows a photo and its number of models.'],
   'maker-storefront': ['smart-intake', null],
-  'hr-position-finalization': ['seat-to-post', 'The HR position queue. Approved seats wait for HR to finalize them, and the ones already sent are listed below. Sample data.'],
-  'renaissance-hospitality': ['seat-playbook', 'The hospitality site\'s pendants page, with three hanging light fixtures.'],
+  'hr-position-finalization': ['role-to-post', 'The HR position queue. Approved roles wait for HR to finalize them, and the ones already sent are listed below. Sample data.'],
+  'renaissance-hospitality': ['role-playbook', 'The hospitality site\'s pendants page, with three hanging light fixtures.'],
   'fabricator-order-portal#also': ['one-truth', null],
   'stipend-automation': ['guided-workflow', 'The reimbursement form an employee fills in, with a place to upload each bill. Sample data.'],
   'vendor-enrollment': ['safe-doc-drop', 'One vendor\'s enrollment page for the finance team: the vendor\'s details, their papers to view, and the steps to enter them. Sample data.'],
   'renaissance-content-system': ['one-record', 'A diagram of one content system that feeds two websites, the hospitality site and the site furnishings site.'],
-  'staff-platform-tools': ['rock-build', 'The vendor enrollment dashboard, with counts of vendors at each step and a list of vendors and their status. Sample data.'],
+  'staff-platform-tools': ['priority-build', 'The vendor enrollment dashboard, with counts of vendors at each step and a list of vendors and their status. Sample data.'],
 };
 // The lead case shows the same order page before and after the customer's yes.
 const LEAD = {
@@ -439,7 +438,7 @@ function indexPage(pub) {
   <header class="proof-head">
     <p class="kicker">Proof</p>
     <h1>Proof: the tool, the wall it fixed, and who it was for</h1>
-    <p class="lede">Your clients keep hitting walls that are not about people. A tool is missing. Each story here is one wall, the tool I built for it, and the kind of client. I don't teach EOS, and I don't replace you. <a href="/products/">See every wall and tool on the Products page.</a></p>
+    <p class="lede">Some walls are not about people. A tool is missing. Each story here is one wall, the tool I built for it, and the kind of client it was for. <a href="/products/">See every wall and tool on the Products page.</a></p>
   </header>
 ${first ? leadCase(first) : ''}
 ${rest.length ? `  <section class="more-cases">
@@ -456,13 +455,12 @@ ${method.length ? `  <section class="method">
 ${method.map((c) => card(c, 3)).join('\n')}
     </ol>
   </section>` : ''}
-  <p class="source">${EOS_NOTE}</p>
   <section class="end">
     <p class="kicker">Next step</p>
     <div class="action">
       <h2>Got a workflow like this?</h2>
-      <div class="btns"><a class="cta btn" href="https://orchestrator.plumblinestudio.dev/?eos=on">Show me what's stuck</a><a class="cta ghost btn" href="https://calendly.com/plumblinestudio/30min">Book the free 30-minute scoping call</a></div>
-      <p>Coach an EOS client who hits this wall? <a href="/products/#intro">Send me the two-minute intro note.</a></p>
+      <div class="btns"><a class="cta btn" href="https://orchestrator.plumblinestudio.dev/">Show me what's stuck</a><a class="cta ghost btn" href="https://calendly.com/plumblinestudio/30min">Book the free 30-minute scoping call</a></div>
+      <p>Advise a business that hits this wall? <a href="/products/#intro">Get the two-minute intro note.</a></p>
     </div>
   </section>
 </main>
