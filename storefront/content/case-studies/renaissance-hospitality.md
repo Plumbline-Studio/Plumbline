@@ -1,5 +1,5 @@
 ---
-title: Seat Playbook: staff run their own website, no developer needed
+title: Role Playbook: staff run their own website, no developer needed
 summary: Every change to the old site needed a developer. Now staff add and change 2,400 products and 210 projects themselves. A 13-page handbook shows them how. It was built so they would not need me.
 client: A custom lighting and furniture maker
 client_name: Renaissance Contract Lighting & Furnishings
@@ -16,8 +16,7 @@ thumb: /case-studies/renaissance-hospitality/img/pendants.jpg
 thumb_link: https://www.rclfinc.com/
 tags: [Next.js, Sanity, Catalog]
 card: 5
-solutions_line: This is the [Seat Playbook](/products/#playbook) on the Products page.
-eos_note: Seat is a term of EOS Worldwide. I am not an EOS Implementer.
+solutions_line: This is the [Role Playbook](/products/#playbook) on the Products page.
 source: Facts from the renaissance-hospitality repo (now owned by the company), its handoff notes and the live site, checked November 15, 2026. "Unknown" means none of them shows it.
 ---
 

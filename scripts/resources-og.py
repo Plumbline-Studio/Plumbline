@@ -9,7 +9,7 @@ from Google Fonts into ~/.cache/plumbline-fonts. Writes:
   storefront/og/resources/<slug>.png       one per article in storefront/content/resources
   storefront/og/resources/<slug>.jpg       instead, for an article with `kind:` and `art:` (a founder essay: photo + title)
 Then set `og: /og/resources/<slug>.png` in the article's front matter and run
-`node scripts/build-resources.mjs`. Same look as og/plumbline-studio-eos.png: plum ground,
+`node scripts/build-resources.mjs`. Same look as og/plumbline-studio.png: plum ground,
 brass plumb line, the title in Playfair. Run by hand when an article is added; CI does not run it.
 """
 

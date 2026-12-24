@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""The home page's share picture (1200x630): storefront/og/plumbline-studio-eos.png.
+"""The home page's share picture (1200x630): storefront/og/plumbline-studio.png.
 
-    python3 scripts/og-eos.py
+    python3 scripts/og-home.py
 
 Needs Pillow. Fonts (Playfair Display, Inter, JetBrains Mono, the site's own) are fetched once
 from Google Fonts into ~/.cache/plumbline-fonts, the same cache scripts/resources-og.py uses.
@@ -21,7 +21,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "storefront"
-OUT = SITE / "og" / "plumbline-studio-eos.png"
+OUT = SITE / "og" / "plumbline-studio.png"
 PHOTO = SITE / "kyle.jpg"
 CACHE = Path.home() / ".cache" / "plumbline-fonts"
 CSS = (
@@ -30,8 +30,8 @@ CSS = (
 )
 
 # The words. The last part of line two is drawn in the muted colour.
-LINE_ONE = "Kyle Knight is a build partner for"
-LINE_TWO = ("EOS Implementers.", " Roanoke, Virginia.")
+LINE_ONE = "Kyle Knight is a build partner for leadership"
+LINE_TWO = ("teams and their advisors.", " Roanoke, Virginia.")
 
 PLUM, INK, MUTED, BRASS, LINE, PAPER = "#2c1f33", "#f2ece2", "#9ba5b4", "#c8a878", "#54435d", "#f4e3da"
 CARD, CARD_EDGE, CARD_INK = "#fff6ef", "#e0cbbf", "#7d6334"
@@ -60,7 +60,7 @@ def fonts() -> dict[str, Path]:
                 found[name].write_bytes(urllib.request.urlopen(url.group(1)).read())
     missing = [k for k, p in found.items() if not p.exists()]
     if missing:
-        sys.exit(f"og-eos: could not fetch fonts: {', '.join(missing)}")
+        sys.exit(f"og-home: could not fetch fonts: {', '.join(missing)}")
     return found
 
 

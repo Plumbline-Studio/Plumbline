@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Orchestrator Guide · Plumbline Studio</title>
-<meta name="description" content="How the free Plumbline Orchestrator works, start to finish: who does what, how it fits with EOS, what happens to your words, a full sample run, and what a build looks like if you need one.">
+<meta name="description" content="How the free Plumbline Orchestrator works, start to finish: who does what, how it fits with the way you already run, what happens to your words, a full sample run, and what a build looks like if you need one.">
 <link rel="canonical" href="https://plumblinestudio.dev/orchestrator-guide/">
 <meta property="og:title" content="Orchestrator Guide · Plumbline Studio">
 <meta property="og:description" content="How the free Plumbline Orchestrator works, start to finish, with a full sample run.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://plumblinestudio.dev/orchestrator-guide/">
-<meta property="og:image" content="https://plumblinestudio.dev/og/plumbline-studio-eos.png">
+<meta property="og:image" content="https://plumblinestudio.dev/og/plumbline-studio.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://plumblinestudio.dev/og/plumbline-studio-eos.png">
+<meta name="twitter:image" content="https://plumblinestudio.dev/og/plumbline-studio.png">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -44,8 +44,6 @@
   .cta:hover{background:var(--accent-bright);}
   .subcta{display:block; margin-top:var(--s3); font-size:.9rem; color:var(--muted);}
   .updated{font:400 .74rem var(--f-mono); letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-top:var(--s5);}
-
-  .credit-bar{border:1px solid var(--line); border-left:3px solid var(--accent); background:var(--surface); border-radius:var(--r-sm); padding:var(--s3) var(--s4); font-size:.86rem; color:var(--muted); max-width:none;}
 
   nav.toc{border-block:1px solid var(--line); padding-block:var(--s4); margin-top:var(--s6);}
   nav.toc .kicker{margin-bottom:var(--s3);}
@@ -90,9 +88,6 @@
   figure.shot figcaption{color:var(--muted);}
   .band-paper figure.shot a{border-color:var(--paper-line);}
   .band-paper figure.shot figcaption{color:var(--paper-muted);}
-  .snaps{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--s3); margin-top:var(--s5);}
-  .snaps a{display:block; border:1px solid var(--line); border-radius:var(--r-sm); overflow:hidden;}
-  .snaps img{display:block; width:100%; height:auto;}
 
   .sides{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--s5); margin-top:var(--s5);}
   .sides > div{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); padding:var(--s5);}
@@ -139,9 +134,8 @@
 
 /* glass cards (new look, Dec 5) */
 :is(.sides > div, .note, blockquote) { background-image: var(--glass-sheen); border-radius: 22px; -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-shadow); }
-:is(.credit-bar) { background-image: var(--glass-sheen); border-radius: 14px; -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-shadow-sm); }
 /* one layer only: a card inside a card is not glass again */
-:is(.sides > div, .note, blockquote, .credit-bar) :is(.sides > div, .note, blockquote, .credit-bar) { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+:is(.sides > div, .note, blockquote) :is(.sides > div, .note, blockquote) { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
 /* end glass */
 </style>
 <link rel="stylesheet" href="/css/finish.css">
@@ -152,30 +146,28 @@
 
 <header class="top wide">
   <a class="brand" href="/">Plumbline <b>Studio</b></a>
-  <a class="book" href="https://orchestrator.plumblinestudio.dev/?eos=on">What's stuck?</a><button class="navbtn" type="button" aria-label="Menu" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('open');this.setAttribute('aria-expanded',t.classList.contains('open'))"><i></i><i></i><i></i></button><nav class="links" aria-label="Site"><a href="/products/">Products</a><a href="https://orchestrator.plumblinestudio.dev/?eos=on">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/">Proof</a><a href="/resources/">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a><span class="mode" role="group" aria-label="Look"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="light" aria-pressed="false">Light</button></span></nav>
+  <a class="book" href="https://orchestrator.plumblinestudio.dev/">What's stuck?</a><button class="navbtn" type="button" aria-label="Menu" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('open');this.setAttribute('aria-expanded',t.classList.contains('open'))"><i></i><i></i><i></i></button><nav class="links" aria-label="Site"><a href="/products/">Products</a><a href="https://orchestrator.plumblinestudio.dev/">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/">Proof</a><a href="/resources/">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a><span class="mode" role="group" aria-label="Look"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="light" aria-pressed="false">Light</button></span></nav>
 </header>
 <div style="position:relative">
 <header class="hero wrap">
   <div class="plumb" aria-hidden="true"><div class="line"></div><div class="bob"></div></div>
   <p class="kicker">Orchestrator Guide</p>
   <h1>How the Orchestrator works, start to finish.</h1>
-  <p class="lede">The Orchestrator is a free tool for EOS Integrators. You tell it what is stuck. It asks a few questions, maps the work, and gives you up to three next moves. This guide shows how it works, and what happens after.</p>
-  <a class="cta" href="https://orchestrator.plumblinestudio.dev/?eos=on">Try the Orchestrator, always free</a>
+  <p class="lede">The Orchestrator is a free tool for the person who has to make the plan run. You tell it what is stuck. It asks a few questions, maps the work, and gives you up to three next moves. This guide shows how it works, and what happens after.</p>
+  <a class="cta" href="https://orchestrator.plumblinestudio.dev/">Try the Orchestrator, always free</a>
   <span class="subcta">It takes a few minutes. Or <a href="#walk">see a full sample run first</a>.</span>
-  <p class="updated">Updated November 24, 2026</p>
+  <p class="updated">Updated December 24, 2026</p>
 </header>
 </div>
 
 <div class="wrap">
-  <p class="credit-bar">EOS® and its tool names belong to EOS Worldwide. Plumbline Studio is not part of EOS Worldwide. I use these names only to say who I work with.</p>
-
   <nav class="toc" aria-label="In this guide">
     <p class="kicker">In this guide</p>
     <ol>
       <li><a href="#short"><span>01</span>The short version</a></li>
       <li><a href="#gap"><span>02</span>The gap it fills</a></li>
       <li><a href="#roles"><span>03</span>Who does what</a></li>
-      <li><a href="#eos"><span>04</span>How it fits with EOS</a></li>
+      <li><a href="#fit"><span>04</span>How it fits</a></li>
       <li><a href="#data"><span>05</span>Your words and your data</a></li>
       <li><a href="#walk"><span>06</span>A walk through</a></li>
       <li><a href="#build"><span>07</span>If you need a build</a></li>
@@ -186,15 +178,15 @@
   <section id="short">
     <p class="kicker">01 / The short version</p>
     <h2>A free first step, and a builder when you need one</h2>
-    <div class="callout"><p>Visionaries and EOS Implementers send Integrators to the Orchestrator. If something still needs building, Plumbline builds it. The Implementer keeps the coaching. The Integrator owns the plan and the tool.</p></div>
+    <div class="callout"><p>Owners and advisors send their operations lead to the Orchestrator. If something still needs building, Plumbline builds it. The advisor keeps the coaching. The company owns the plan and the tool.</p></div>
     <dl class="glance">
-      <div><dt>Who it helps</dt><dd>The Integrator. They make the plan run every day between sessions.</dd></div>
+      <div><dt>Who it helps</dt><dd>Whoever runs operations: the COO, the general manager, the operations lead. They make the plan work on the days nobody is in a planning session.</dd></div>
       <div><dt>What it costs</dt><dd>Nothing. The Orchestrator is free.</dd></div>
       <div><dt>What you get</dt><dd>A few short questions, a map of what is stuck, and up to three next moves. You can keep a PDF snapshot.</dd></div>
       <div><dt>How long</dt><dd>A few minutes.</dd></div>
       <div><dt>Research report</dt><dd>Coming soon: a sourced report on your problem for $49, taken off any build. <a href="/research-report/">See a sample</a>.</dd></div>
       <div><dt>If you need more</dt><dd>Only if something needs building. A 30 minute talk, then one page with the plan and the price.</dd></div>
-      <div><dt>What it is not</dt><dd>It is not an EOS tool. I don't teach EOS, and I don't replace your Implementer's coaching.</dd></div>
+      <div><dt>What it is not</dt><dd>It is not a management method. I don't teach one, and I don't replace your coach or consultant.</dd></div>
       <div><dt>You can skip it</dt><dd>It is optional. If you already know what you need, <a href="https://calendly.com/plumblinestudio/30min" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/plumblinestudio/30min'});return false;}">book a call</a> instead.</dd></div>
     </dl>
   </section>
@@ -202,8 +194,8 @@
   <section id="gap">
     <p class="kicker">02 / The gap it fills</p>
     <h2>The plan is set in the room. It has to run every other day.</h2>
-    <p>An Implementer meets with the leadership team a few days a year. The rest of the year, the Integrator runs the plan. A lot of that still lives in spreadsheets, numbers typed by hand, and steps that only one person knows.</p>
-    <p>When that happens, the weekly meeting fills up with arguments about the data. The team spends its time on the numbers instead of on the Issues. That is the gap the Orchestrator and Plumbline are for.</p>
+    <p>Leadership teams set direction a few days a year, often with a coach or consultant in the room. The rest of the year, someone inside the company has to run it. Much of that still lives in spreadsheets, numbers typed by hand, and steps that only one person knows.</p>
+    <p>When that happens, the weekly meeting fills up with arguments about the data. The team debates whether the numbers are right instead of deciding what to do about them. That is the gap the Orchestrator and Plumbline are for.</p>
   </section>
 </div>
 
@@ -211,59 +203,50 @@
   <div class="wrap">
     <section id="roles">
       <p class="kicker">03 / Who does what</p>
-      <h2>Each seat keeps its own job</h2>
+      <h2>Everyone keeps their own job</h2>
       <figure class="chart">
-        <a href="img/who-does-what.png" aria-label="Open the chart full size"><img src="img/who-does-what.png" width="1722" height="999" alt="A chart of who does what. The Visionary sets the direction and backs the growth. The EOS Implementer teaches the system and coaches the leadership team. Both point to the Integrator, who runs the plan day to day. The Orchestrator makes the need clear, which leads to Plumbline Studio. Plumbline designs, builds and checks the tools the plan needs. The tool goes back to the Integrator."></a>
-        <figcaption>Plumbline supports the operating system. It does not compete with it.</figcaption>
+        <a href="img/who-does-what.png" aria-label="Open the chart full size"><img src="img/who-does-what.png" width="1722" height="999" alt="A chart of who does what. The owner or CEO sets the direction and backs the growth. The coach or consultant teaches the method and coaches the leadership team. Both point to the operations lead, who runs the plan day to day. The Orchestrator makes the need clear, which leads to Plumbline Studio. Plumbline designs, builds and checks the tools the plan needs. The tool goes back to the operations lead."></a>
+        <figcaption>Plumbline supports the way you already run the company. It does not compete with it.</figcaption>
         <p class="tapnote">Tap the chart to see it full size.</p>
       </figure>
       <ul class="plain">
-        <li><b>Visionary:</b> sets the direction and backs the growth.</li>
-        <li><b>EOS Implementer:</b> teaches the system and coaches the leadership team.</li>
-        <li><b>Integrator:</b> runs the plan day to day.</li>
+        <li><b>Owner or CEO:</b> sets the direction and backs the growth.</li>
+        <li><b>Coach or consultant:</b> teaches the method and coaches the leadership team.</li>
+        <li><b>Operations lead:</b> runs the plan day to day.</li>
         <li><b>Orchestrator:</b> makes the need clear.</li>
-        <li><b>Plumbline Studio:</b> designs, builds and checks the tools the plan needs. Then the tool goes back to the Integrator.</li>
+        <li><b>Plumbline Studio:</b> designs, builds and checks the tools the plan needs. Then the tool goes back to the operations lead.</li>
       </ul>
 
-      <h3>The same path, in four steps</h3>
-      <p>This is the front of plumblinestudio.dev. It shows the whole path, then a loop back to the Integrator.</p>
-      <figure class="shot">
-        <a href="img/flow.jpg" aria-label="Open the picture full size"><img src="img/flow.jpg" width="1000" height="406" alt="One intro. One Orchestrator. One build. Four boxes: the intro from a Visionary or an EOS Implementer, the Integrator, the Orchestrator, and Plumbline. Then it goes back to the Integrator." loading="lazy"></a>
-        <figcaption>plumblinestudio.dev, November 24, 2026. The walk through below follows these steps with one sample.</figcaption>
-      </figure>
     </section>
   </div>
 </div>
 
 <div class="wrap">
-  <section id="eos">
-    <p class="kicker">04 / How it fits with EOS</p>
-    <h2>It stays on its side of the line</h2>
+  <section id="fit">
+    <p class="kicker">04 / How it fits</p>
+    <h2>It works with the way you already run</h2>
     <div class="sides">
       <div>
         <p class="kicker">What Plumbline does</p>
         <ul class="plain">
           <li>Builds tools that feed the systems a company already uses.</li>
           <li>Gives plain business advice when it helps the build, like in the sample below.</li>
-          <li>Works with the Integrator on the build.</li>
+          <li>Works with your operations lead on the build.</li>
           <li>Shows the plan and the price on one page first.</li>
-          <li>Credits EOS Worldwide on every EOS page.</li>
         </ul>
       </div>
       <div>
         <p class="kicker">What Plumbline does not do</p>
         <ul class="plain">
-          <li>Teach EOS, or replace the Implementer's coaching.</li>
-          <li>Get between a client and their Implementer. The Implementer keeps the coaching.</li>
+          <li>Teach a management method, or replace the person who does.</li>
+          <li>Get between a client and their advisor. The advisor keeps the coaching.</li>
           <li>Push another way of running the company.</li>
           <li>Pay or take referral fees.</li>
-          <li>Claim to be part of EOS, or call anything an EOS tool.</li>
         </ul>
       </div>
     </div>
     <ul class="plain" style="margin-top:var(--s5)">
-      <li><b>EOS words are on when you start.</b> The Orchestrator says Issue, Scorecard and Level 10 Meeting. If you would rather have plain words, one tap turns them off, and your choice is kept.</li>
-      <li><b>The credit shows every time</b> EOS words are on: "EOS and its tool names belong to EOS Worldwide. Plumbline is not part of EOS Worldwide."</li>
+      <li><b>It speaks your language.</b> Describe the work in whatever words your company uses. You can also choose how detailed the answers are: plain or technical.</li>
       <li><b>Nobody is contacted for you.</b> The tool does not send email or book calls on its own.</li>
     </ul>
   </section>
@@ -284,17 +267,17 @@
   <section id="walk">
     <p class="kicker">06 / A walk through</p>
     <h2>One sample, from the intro to the hand over</h2>
-    <p>Here is one made up Integrator going through the whole path. The pictures are the live tool.</p>
-    <div class="note"><p>This is a sample. The HVAC company is made up, and so are its answers. The questions, the moves, the map and the snapshot are what the live Orchestrator gave back on November 24, 2026.</p></div>
+    <p>Here is one made up operations lead going through the whole path. The pictures are the live tool.</p>
+    <div class="note"><p>This is a sample. The HVAC company is made up, and so are its answers. The questions, the moves and the map are what the live Orchestrator gave back on December 24, 2026.</p></div>
 
     <ol class="path" aria-label="The nine steps">
-      <li><div><b>The intro</b><span class="who">A Visionary or an EOS Implementer</span><p>Forwards a short note with the Orchestrator link.</p></div></li>
-      <li><div><b>What is stuck</b><span class="who">The Integrator</span><p>Types what is in the way, in their own words.</p></div></li>
+      <li><div><b>The intro</b><span class="who">An owner or an advisor</span><p>Forwards a short note with the Orchestrator link.</p></div></li>
+      <li><div><b>What is stuck</b><span class="who">The operations lead</span><p>Types what is in the way, in their own words.</p></div></li>
       <li><div><b>A few questions</b><span class="who">The Orchestrator</span><p>Asks short questions, one at a time.</p></div></li>
-      <li><div><b>Did I get it right?</b><span class="who">The Integrator</span><p>Reads it back and taps "That's right", or fixes it.</p></div></li>
+      <li><div><b>Did I get it right?</b><span class="who">The operations lead</span><p>Reads it back and taps "That's right", or fixes it.</p></div></li>
       <li><div><b>Up to three moves</b><span class="who">The Orchestrator</span><p>Each move has a first step for this week.</p></div></li>
       <li><div><b>The map and snapshot</b><span class="who">The Orchestrator</span><p>A map of how the work runs today, and a PDF to keep.</p></div></li>
-      <li><div><b>Done, or a build</b><span class="who">The Integrator</span><p>If the moves are enough, they are done. If not, they talk with me.</p></div></li>
+      <li><div><b>Done, or a build</b><span class="who">The operations lead</span><p>If the moves are enough, they are done. If not, they talk with me.</p></div></li>
       <li><div><b>Bring, scope, build, hand over</b><span class="who">Plumbline</span><p>One page first. Half paid to start. A note every week. The tool is theirs.</p></div></li>
       <li><div><b>Thank you</b><span class="who">Kyle</span><p>I thank the person who made the intro.</p></div></li>
     </ol>
@@ -302,18 +285,18 @@
     <div class="step">
       <p class="kicker">Step 1</p>
       <h3>The intro</h3>
-      <p>A Visionary sees their Integrator lose every Monday to the Scorecard. They forward a short note with the link. Nobody books a call yet.</p>
+      <p>An owner watches their operations lead lose every Monday to the weekly numbers. They forward a short note with the link. Nobody books a call yet.</p>
     </div>
 
     <div class="step">
       <p class="kicker">Step 2</p>
       <h3>What is stuck</h3>
-      <p>The Integrator opens the link. EOS words are on, so the tool speaks in EOS terms. They type what is in the way:</p>
-      <blockquote><p>"Our weekly Scorecard takes me about three hours every Monday. I pull jobs, sales and calls into one spreadsheet by hand. By the L10 meeting half the leadership team doesn't trust the numbers."</p></blockquote>
+      <p>The operations lead opens the link and types what is in the way:</p>
+      <blockquote><p>"Our weekly numbers take me about three hours every Monday. I pull jobs from our field service app, sales from QuickBooks and calls from the phone system into one spreadsheet by hand. By the time the leadership team meets, half of them don't trust the numbers, so we argue about the data instead of deciding anything."</p></blockquote>
       <p>A website and files are optional. Then they press Begin.</p>
       <figure class="shot narrow">
-        <a href="img/walk-start.jpg"><img src="img/walk-start.jpg" width="700" height="710" alt="The Orchestrator start page with EOS words on and the sample problem typed in." loading="lazy"></a>
-        <figcaption>The start page with EOS words on.</figcaption>
+        <a href="img/walk-start.jpg"><img src="img/walk-start.jpg" width="690" height="828" alt="The Orchestrator start page with the sample problem typed in." loading="lazy"></a>
+        <figcaption>The start page, with the sample typed in.</figcaption>
       </figure>
     </div>
 
@@ -321,9 +304,9 @@
       <p class="kicker">Step 3</p>
       <h3>A few questions</h3>
       <p>The Orchestrator says back what it heard. Then it asks one short question, and says why it is asking.</p>
-      <p>In this sample it asked two: which number people don't trust, and who else touches the Scorecard. The made up answers were: booked revenue and close rate, because the field app counts a job when it is scheduled and QuickBooks counts it when it is invoiced. Three managers each send their own number on Monday by text or email.</p>
+      <p>In this sample it asked two: which number people don't trust, and what the meeting is meant to decide. The made up answers were booked revenue and close rate, because the field app counts a job when it is scheduled and QuickBooks counts it when it is invoiced, and three managers each send in their own version. The meeting is meant to decide whether to hire another crew and where to put sales effort next week.</p>
       <figure class="shot">
-        <a href="img/walk-q1.jpg"><img src="img/walk-q1.jpg" width="900" height="440" alt="The first question from the Orchestrator, with the reason it is asking." loading="lazy"></a>
+        <a href="img/walk-q1.jpg"><img src="img/walk-q1.jpg" width="598" height="317" alt="The first question from the Orchestrator, with the reason it is asking." loading="lazy"></a>
         <figcaption>Question 1, with the reason for asking.</figcaption>
       </figure>
     </div>
@@ -331,15 +314,15 @@
     <div class="step">
       <p class="kicker">Step 4</p>
       <h3>Did I get it right?</h3>
-      <p>Before it suggests anything, it reads the whole picture back as a short list. The Integrator taps "That's right", or types what is off.</p>
+      <p>Before it suggests anything, it reads the whole picture back as a short list. The operations lead taps "That's right", or types what is off.</p>
       <p>Nothing is suggested until the person agrees. That is the rule.</p>
       <figure class="shot">
-        <a href="img/walk-readback.jpg"><img src="img/walk-readback.jpg" width="900" height="530" alt="The read back as a short list, with a That's right button." loading="lazy"></a>
-        <figcaption>The read back, with the "That's right" button.</figcaption>
+        <a href="img/walk-readback.jpg"><img src="img/walk-readback.jpg" width="598" height="367" alt="The read back as a short list." loading="lazy"></a>
+        <figcaption>The read back. The "That's right" button sits just under it.</figcaption>
       </figure>
       <p style="margin-top:var(--s5)">Then it works for a minute or two. Each step shows on screen as it starts.</p>
       <figure class="shot">
-        <a href="img/walk-working.jpg"><img src="img/walk-working.jpg" width="900" height="370" alt="The Orchestrator at work, showing each step as it starts." loading="lazy"></a>
+        <a href="img/walk-working.jpg"><img src="img/walk-working.jpg" width="598" height="184" alt="The Orchestrator at work, showing each step as it starts." loading="lazy"></a>
         <figcaption>Each step shows as it starts.</figcaption>
       </figure>
     </div>
@@ -347,10 +330,10 @@
     <div class="step">
       <p class="kicker">Step 5</p>
       <h3>Up to three next moves</h3>
-      <p>It names the real problem first. Here it said the three hours is the smaller problem. The real Issue is that nobody has agreed what each number means.</p>
-      <p>Then it gave three moves, each with a first step for this week. With EOS words on, each move is framed as an Issue, a Core Process or a Seat.</p>
+      <p>It names the real problem first. Here it said the fight isn't about arithmetic. Nobody has written down what the two numbers mean, and two systems date the same job on two different days.</p>
+      <p>Then it gave three moves: write the two definitions down, pick one counting date, and stop the side numbers. Each comes with the reason and a first step for this week.</p>
       <figure class="shot">
-        <a href="img/walk-moves.jpg"><img src="img/walk-moves.jpg" width="900" height="460" alt="Three next moves, each with a first step for this week." loading="lazy"></a>
+        <a href="img/walk-moves.jpg"><img src="img/walk-moves.jpg" width="598" height="515" alt="Three next moves, each with a first step for this week." loading="lazy"></a>
         <figcaption>The three moves, each with a first step.</figcaption>
       </figure>
     </div>
@@ -358,25 +341,19 @@
     <div class="step">
       <p class="kicker">Step 6</p>
       <h3>The map and the snapshot</h3>
-      <p>The map page holds the moves and a short line on what Plumbline could build. The snapshot is a PDF to keep.</p>
-      <p>It has what was heard, how the work moves today with the stuck steps marked "Issue here", the moves, where a person would help, and a cheaper option first.</p>
-      <figure class="shot">
-        <a href="img/walk-map.jpg"><img src="img/walk-map.jpg" width="900" height="540" alt="The map page, with a button to download the snapshot PDF." loading="lazy"></a>
+      <p>The map page holds the moves, who does what for each one, and a short line on what Plumbline could build. The snapshot is a PDF to keep or send to the team.</p>
+      <p>It has what was heard, how the work moves today with the stuck steps marked, and for each move who does what, when, and what to know.</p>
+      <figure class="shot narrow">
+        <a href="img/walk-map.jpg"><img src="img/walk-map.jpg" width="522" height="792" alt="The map page, with four moves and a button to download the snapshot PDF." loading="lazy"></a>
         <figcaption>The map page, with the button to download the snapshot.</figcaption>
       </figure>
-      <div class="snaps">
-        <a href="img/walk-snap-1.jpg"><img src="img/walk-snap-1.jpg" width="1000" height="1294" alt="Snapshot page 1." loading="lazy"></a>
-        <a href="img/walk-snap-2.jpg"><img src="img/walk-snap-2.jpg" width="1000" height="1294" alt="Snapshot page 2." loading="lazy"></a>
-        <a href="img/walk-snap-3.jpg"><img src="img/walk-snap-3.jpg" width="1000" height="1294" alt="Snapshot page 3." loading="lazy"></a>
-      </div>
-      <p class="muted" style="font-size:.85rem; font-style:italic; margin-top:var(--s2)">The three pages of the sample snapshot. Tap a page to see it full size. Notice the cheaper option: if they already work with an EOS Implementer, the snapshot tells them to take it there first.</p>
     </div>
 
     <div class="step">
       <p class="kicker">Step 7</p>
       <h3>Done, or a build</h3>
-      <p>If the three moves are enough, the Integrator is done. There is no call and no follow up.</p>
-      <p>If something still needs building, they talk with me. In this sample, the build would be a Scorecard sheet that pulls jobs, sales and calls straight from the field app, QuickBooks and the phone system each week. It would also collect each manager's sign off before Monday noon.</p>
+      <p>If the three moves are enough, the operations lead is done. There is no call and no follow up.</p>
+      <p>If something still needs building, they talk with me. In this sample, the build would be one weekly sheet that fills itself from the field app and QuickBooks, using the date rule the team agreed, so the numbers are ready before Monday's meeting.</p>
     </div>
 
     <div class="step">
@@ -384,10 +361,10 @@
       <h3>Bring it, scope it, build it, hand it over</h3>
       <p>These are the four build steps, filled in for this sample.</p>
       <div class="rows" style="border-color:var(--line)">
-        <div style="border-color:var(--line)"><span class="lab" style="color:var(--accent)">Bring it</span><p class="muted">One stuck thing. Bring your Orchestrator snapshot, or just tell me.</p><p class="muted" style="font-size:.92rem"><b style="color:var(--ink)">In the sample:</b> the Integrator brings the snapshot. If an Implementer made the intro, they keep the coaching.</p></div>
-        <div style="border-color:var(--line)"><span class="lab" style="color:var(--accent)">Scope it</span><p class="muted">We talk for 30 minutes. Then you get one page: what I build, what "done" means, the price and the start week.</p><p class="muted" style="font-size:.92rem"><b style="color:var(--ink)">In the sample:</b> one page for the Scorecard sheet. "Done" means three Mondays in a row with no hand copying and every owner signed off. Plus the price and the start week.</p></div>
+        <div style="border-color:var(--line)"><span class="lab" style="color:var(--accent)">Bring it</span><p class="muted">One stuck thing. Bring your Orchestrator snapshot, or just tell me.</p><p class="muted" style="font-size:.92rem"><b style="color:var(--ink)">In the sample:</b> the operations lead brings the snapshot. If an advisor made the intro, they keep the coaching.</p></div>
+        <div style="border-color:var(--line)"><span class="lab" style="color:var(--accent)">Scope it</span><p class="muted">We talk for 30 minutes. Then you get one page: what I build, what "done" means, the price and the start week.</p><p class="muted" style="font-size:.92rem"><b style="color:var(--ink)">In the sample:</b> one page for the weekly sheet. "Done" means three Mondays in a row with no hand copying and no side numbers. Plus the price and the start week.</p></div>
         <div style="border-color:var(--line)"><span class="lab" style="color:var(--accent)">Build it</span><p class="muted">Half is paid to start. I build and test. You get a short note in writing every week.</p><p class="muted" style="font-size:.92rem"><b style="color:var(--ink)">In the sample:</b> half paid to start. Each week a short note says what changed, so it can go to the weekly meeting.</p></div>
-        <div style="border-color:var(--line)"><span class="lab" style="color:var(--accent)">Hand it over</span><p class="muted">You get the tool, plain notes and a short walkthrough. You can show it as your own.</p><p class="muted" style="font-size:.92rem"><b style="color:var(--ink)">In the sample:</b> the Integrator gets the sheet, plain notes and a short walkthrough. They run it from there.</p></div>
+        <div style="border-color:var(--line)"><span class="lab" style="color:var(--accent)">Hand it over</span><p class="muted">You get the tool, plain notes and a short walkthrough. You can show it as your own.</p><p class="muted" style="font-size:.92rem"><b style="color:var(--ink)">In the sample:</b> the operations lead gets the sheet, plain notes and a short walkthrough. They run it from there.</p></div>
       </div>
     </div>
 
@@ -404,7 +381,7 @@
     <section id="build">
       <p class="kicker">07 / If you need a build</p>
       <h2>What you can expect</h2>
-      <p>Every build runs the same way, so you can always see where it stands. This matters even more when an Implementer made the intro, because their name is on the line too.</p>
+      <p>Every build runs the same way, so you can always see where it stands. This matters even more when an advisor made the intro, because their name is on the line too.</p>
       <div class="rows">
         <div><span class="lab">Clear before it starts</span><p>One page: what gets built, what "done" means, the price and the start week. New ideas that come up later are priced on their own, so the price does not drift.</p></div>
         <div><span class="lab">Easy to follow</span><p>A short note in writing every week. A working demo early, when it helps.</p></div>
@@ -422,14 +399,14 @@
     <p class="kicker">08 / Who is behind it</p>
     <h2>Kyle Knight, Plumbline Studio LLC</h2>
     <p>I have spent 16 years fixing how companies run. Now I build the tools that keep the fix in place, like a place where customers say yes to a job, or weekly numbers that fill in on their own. I build them, test them, and hand them back. The tool belongs to the client. <a href="/products/">See the full list →</a></p>
-    <p>Every build starts small. The line on my site is: "You teach the system. I build what it's missing."</p>
+    <p>Every build starts small. The line on my site is: "You set the plan. I build what it's missing."</p>
     <p><a href="/about/">More about me →</a></p>
   </section>
 
   <section class="contact" id="try">
     <h2>Try it yourself</h2>
     <p class="muted">It takes a few minutes. Nobody is contacted for you.</p>
-    <p><a class="cta" href="https://orchestrator.plumblinestudio.dev/?eos=on">Try the Orchestrator</a></p>
+    <p><a class="cta" href="https://orchestrator.plumblinestudio.dev/">Try the Orchestrator</a></p>
     <span class="subcta"><a href="https://calendly.com/plumblinestudio/30min" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/plumblinestudio/30min'});return false;}">Book a 30 minute call</a> · <a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a> · <a href="/">Back to the home page</a></span>
   </section>
 </div>
@@ -439,7 +416,6 @@
   <p class="tag">Build it true.</p>
   <p>Plumbline Studio LLC · Roanoke, Virginia · <a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a></p>
   <p class="area"><a href="/about/">Meet Kyle</a> · <a href="/trust/">Trust</a> · <a href="/trust/#privacy">Privacy</a> · Own a business? <a href="/owners/">Start here</a>. In the Roanoke area? <a href="/owners/#roanoke">We can meet in person</a>.</p>
-  <p class="credit">EOS®, and its role and tool names like Integrator, Visionary, EOS Implementer, Scorecard and Rocks, belong to EOS Worldwide. I use them only to say who I work with. Plumbline Studio is not part of EOS Worldwide.</p>
 </footer>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a95101c74d0f4101aeef196ecb64de1e"}'></script><!-- End Cloudflare Web Analytics -->

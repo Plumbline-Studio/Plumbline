@@ -3,7 +3,7 @@ title: I built it so they wouldn't need me.
 summary: A good system leaves a business more able to run itself, not more tied to the person who built it. Here is how that looked at Renaissance.
 date: 2026-12-01
 visibility: public
-tags: [How I work, Handoff, EOS]
+tags: [How I work, Handoff]
 og: /og/resources/built-so-they-wouldnt-need-me.png
 ---
 
@@ -31,11 +31,11 @@ Renaissance Contract Lighting & Furnishings makes custom lighting and furniture 
 
 Tools are only half of it. At first, some people would rather send the change to me than learn the editor. That is normal. It is easier to ask than to learn. So the guide, a little patience, and a clear owner for each job matter as much as the code.
 
-## What this could look like on an EOS team
+## What this could look like for your team
 
 This is what I would build for a client. It is not a product you buy off a shelf.
 
-- **The right person in each seat.** The person who owns the work can change it, without waiting on an outside builder.
+- **The person who owns it can change it.** They don't have to wait on an outside builder.
 - **A written process.** A short guide with pictures, so the job survives when people change.
 - **Work that runs itself.** Things that don't need a person, like copying posts, just happen.
 - **A number to watch.** Count the small changes that still go back to the builder. It should drop to zero.
@@ -49,4 +49,4 @@ Want the full list of tools I build? [See them here](/products/).
 
 Want this for one of your clients? Book a 30-minute call. I'll show you how I hand a system off so it stays handed off.
 
-EOS® and its tool names belong to EOS Worldwide. Plumbline Studio is not part of EOS Worldwide and uses these names only to say who we work with. Instagram belongs to Meta.
+Instagram belongs to Meta.

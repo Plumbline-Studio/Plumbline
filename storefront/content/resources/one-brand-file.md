@@ -4,7 +4,7 @@ summary: How my reports and website all look the same without a designer, and wh
 date: 2026-12-01
 art: swatch
 visibility: public
-tags: [How I work, Brand, EOS]
+tags: [How I work, Brand]
 og: /og/resources/one-brand-file.png
 ---
 
@@ -34,7 +34,7 @@ These are written in the file, so no one has to remember them.
 - **Printed pages are light, not dark.** A dark page wastes ink and prints badly.
 - **Clients get their own file.** Their colors, fonts and logo change. How things work stays the same.
 
-## What this could look like on an EOS team
+## What this could look like for your team
 
 This is what I would build for a client. It is not a product you buy off a shelf.
 
@@ -51,5 +51,3 @@ This is what I would build for a client. It is not a product you buy off a shelf
 - **Start small.** Colors, fonts and logo first. Add more as you need it.
 
 Want this for your company? Book a 30-minute call. I'll show you my brand file and everything that reads it. You can also see [every tool I build](/products/).
-
-EOS® and its tool names belong to EOS Worldwide. Plumbline Studio is not part of EOS Worldwide and uses these names only to say who we work with.

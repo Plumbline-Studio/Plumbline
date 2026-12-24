@@ -6,7 +6,7 @@
   what went wrong, what we changed, and what the numbers said after. Each links to a small example
   anyone can run, in the public repo
   [Plumbline-Studio/clean-code-examples](https://github.com/Plumbline-Studio/clean-code-examples).
-- **Plain guides** for partners and clients, like the software EOS teams use and where a build fits
+- **Plain guides** for partners and clients, like the software leadership teams use and where a build fits
   beside it. These have no code, so they leave out `code` and `run`, and the page shows no
   "Try it yourself" box. Prices in a guide are checked that day on each company's own site, and
   the article says the date.

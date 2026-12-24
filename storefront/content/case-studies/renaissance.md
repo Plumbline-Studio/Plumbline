@@ -30,7 +30,7 @@ I did this work as a Renaissance employee, not as a Plumbline client engagement.
 ## The three parts in this series
 
 - **Spec Catalog (site furnishings):** 262 outdoor models in 13 categories, each with a spec sheet built on request.
-- **Seat Playbook: staff run the site themselves (hospitality):** the main brand's catalog and portfolio, about 2,400 product pages.
+- **Role Playbook: staff run the site themselves (hospitality):** the main brand's catalog and portfolio, about 2,400 product pages.
 - **One Record, many places (the admin backend):** one Studio that feeds both sites, with the tools staff use to bring products and photos in.
 
 :::
