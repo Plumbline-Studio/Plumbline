@@ -46,7 +46,7 @@ Measure results in the business, not feature count: fewer routine interruptions 
 ## Fit with existing Plumbline commitments
 This thesis explains *why* the work matters; it does not silently replace the present offer of **one bounded operations problem per engagement**, outcome-defined scope, or current pricing/timing. Do not rewrite live storefront copy, promise end-to-end transformation, or change scopes without Kyle's explicit decision.
 
-It complements **Build it true** and **The Lens**: durable tools build margin, protect agency, and leave people and organizations more capable and less dependent. For Plumbline's established owner-operators, the dependency to remove is often the constant need for the owner's attention. For Toolwright and other distinct products, preserve their independent audiences and missions; don't force every idea into this exact commercial lens.
+It complements **Build it true** and **The Lens**: durable tools build margin, protect agency, and leave people and organizations more capable and less dependent. For Plumbline's established owner-operators, the dependency to remove is often the constant need for the owner's attention. For other distinct products, preserve their independent audiences and missions; don't force every idea into this exact commercial lens.
 
 ## Cross-project examples (illustrative; do not imply client-approved claims)
 - Renaissance: approvals, production handoffs, status communication, and decision context become repeatable rather than person-dependent.

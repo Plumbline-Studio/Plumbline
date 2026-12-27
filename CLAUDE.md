@@ -4,7 +4,6 @@
 
 **Plumbline Studio** is the parent company and the "build it true" philosophy, and the
 services arm for established businesses. Its products are separate doors under it:
-- **Toolwright** — startups & individuals; the entry point; seminars on building with AI (toolwright.dev)
 - **Old World Trade** — artisans
 - **Breakpoint** — churches
 - *(TBD)* — healthcare / chronic-illness
