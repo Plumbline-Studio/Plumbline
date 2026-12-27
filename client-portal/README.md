@@ -9,6 +9,7 @@ writes through Supabase (plumbline-platform) with the publishable key and RLS-ch
   `.wrap` wears the client's own brand, loaded from their workup data.
 - `board.html`: an operating map (client-branded under the studio bar)
 - `vercel.json`: clean URLs and the `/p/:code` rewrites
+  - `/room/*` and `/_next/*` pass on to the client rooms, which live in the `plumbline-dashboard` repository
 
 Until 2026-11-15 this source lived only in the Vercel deployment. The first commit here is
 the live deployment as served; later commits change it.
