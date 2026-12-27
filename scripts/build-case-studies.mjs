@@ -432,7 +432,7 @@ function indexPage(pub) {
   const proof = cardsFor(pub.filter((cs) => listingOf(cs) === 'proof'));
   const method = cardsFor(pub.filter((cs) => listingOf(cs) === 'method'));
   const [first, ...rest] = proof;
-  return `${head({ title: 'Proof · Plumbline Studio', description: 'Each card is one wall a client hit, the tool I built for it, and the kind of client it was for.', canonical: `${ORIGIN}/case-studies/`, jsonld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: 'Proof', url: `${ORIGIN}/case-studies/`, publisher: ORG }, crumbs([['Home', ORIGIN + '/'], ['Case studies', `${ORIGIN}/case-studies/`]])] } }).replace('<link rel="stylesheet" href="/css/datum.css">\n', '<link rel="stylesheet" href="/css/datum.css">\n<link rel="stylesheet" href="/css/proof.css">\n')}
+  return `${head({ title: 'Case studies: business tools built and handed over · Plumbline Studio', description: 'Each card is one wall a client hit, the tool I built for it, and the kind of client it was for.', canonical: `${ORIGIN}/case-studies/`, jsonld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: 'Proof', url: `${ORIGIN}/case-studies/`, publisher: ORG }, crumbs([['Home', ORIGIN + '/'], ['Case studies', `${ORIGIN}/case-studies/`]])] } }).replace('<link rel="stylesheet" href="/css/datum.css">\n', '<link rel="stylesheet" href="/css/datum.css">\n<link rel="stylesheet" href="/css/proof.css">\n')}
 <main class="wrap proof-page">
   <div class="plumb" aria-hidden="true"><div class="line"></div><div class="bob"></div></div>
   <header class="proof-head">
