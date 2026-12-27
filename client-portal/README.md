@@ -1,20 +1,14 @@
-# Client portal (clients.plumblinestudio.dev)
+# The clients' address (clients.plumblinestudio.dev)
 
-The static client portal, deployed to the Vercel project `plumbline-clients`. It reads and
-writes through Supabase (plumbline-platform) with the publishable key and RLS-checked RPCs
-(see `portal.js`); no client data lives in these files.
+This folder holds an address, not a site. It is deployed to the Vercel project `plumbline-clients`, and
+`vercel.json` passes visitors on to the client rooms, which live in the `plumbline-dashboard` repository
+(`app/room`). Every client signs in at `/` and lands in their own room.
 
-- `index.html`: sign in (magic link) and "your projects"
-- `p.html`: a project page. The studio bar at the top is Plumbline's; everything under
-  `.wrap` wears the client's own brand, loaded from their workup data.
-- `board.html`: an operating map (client-branded under the studio bar)
-- `vercel.json`: clean URLs and the `/p/:code` rewrites
-  - `/room/*` and `/_next/*` pass on to the client rooms, which live in the `plumbline-dashboard` repository
-
-Until 2026-11-15 this source lived only in the Vercel deployment. The first commit here is
-the live deployment as served; later commits change it.
+Links to the old portal pages (`/p/...` and `/board`) lead to the same client's room. The old pages are in this
+folder's history, up to commit `bb11089`. What clients wrote there was copied into the rooms, and the originals
+are still in Supabase.
 
 ## Deploying
 
-From this folder: `vercel deploy --prod` (project `plumbline-clients`, team `plumblinestudio`).
-Kyle deploys; agents open PRs.
+From the repository root's `client-portal` folder, on `main`, to the Vercel project `plumbline-clients`, team
+`plumblinestudio`, once Kyle has said yes. The favicon keeps the folder from being empty.
