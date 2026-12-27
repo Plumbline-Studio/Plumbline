@@ -49,26 +49,7 @@ All products are on one page: https://plumblinestudio.dev/products/ . Three prod
 - Marketing Suite. Plan, make and post content for every platform, and see what works. $2,400 once, 3 seats. Coming soon.
 - Service business OS. Clients, jobs, the written yes, invoices and a client portal, in one place. $3,500 once, 3 seats. Coming soon.
 - Security. Checks your code on GitHub for risks and suggests fixes you approve. $3,000 once, up to 5 code projects. Coming soon.
-- Toolwright. All three together, plus a way to set up an operating system for each client. $8,500 once ($5,950 for the first 5 buyers), 5 seats, $300 per extra seat; year one of updates included, then $1,500 a year optional.
 The same page lists the 12 custom builds below.
-
-## Toolwright (a Plumbline Studio operating system)
-
-Toolwright, the AI Builder OS, is the software an AI builder runs their business on: clients,
-jobs (Talk, Plan, Build, Check, Done), a client portal where clients approve each step and pay,
-marketing and case studies, AI helpers that only draft and propose, and a Control Center. One
-Django container on the buyer's own Render account, with the buyer's own database, AI keys and
-Stripe account, white-labeled with the buyer's brand. Plumbline Studio runs on it, and parts are still being finished.
-For AI builders, automation studios, fractional tech leads and agencies.
-Price: $8,500 once (half at purchase, half when the copy is live), including the first year of
-updates and help; after that, optional updates $1,500 a year. No monthly fee. First five buyers:
-$5,950 once, then $1,000 a year optional. Hosting about $44 a month paid to Render. AI work runs
-on the buyer's own Claude plan by default; pay-per-use only with the buyer's own key and a cap. Agencies may
-resell it at or above list, split 50/50 of gross through Stripe.
-Page: https://plumblinestudio.dev/toolwright/
-Free 15-page technical sales guide (PDF), no email needed: https://plumblinestudio.dev/toolwright/toolwright-sales-guide.pdf
-One-page sales sheet (PDF): https://plumblinestudio.dev/toolwright/toolwright-sales-sheet.pdf
-Buyer walkthrough (PDF, 15 pages): https://plumblinestudio.dev/toolwright/toolwright-walkthrough.pdf
 
 ## For leadership teams, and the coaches and consultants who advise them (the main offer)
 
