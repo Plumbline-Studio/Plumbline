@@ -1,6 +1,6 @@
 # Plumbline
 
-**Live storefront: [plumblinestudio.dev](https://plumblinestudio.dev)** · Plumbline Studio is a build partner for leadership teams and the coaches and consultants who advise them. You set the plan. I build what it's missing. Start with the free [Orchestrator](https://orchestrator.plumblinestudio.dev/). Each build has a one page scope with its price, paid before work starts. *Build it true.*
+**Live storefront: [plumblinestudio.dev](https://plumblinestudio.dev)** · Plumbline Studio is a build partner for leadership teams and the coaches and consultants who advise them. You set the plan. I build what it's missing. Start with the free [Orchestrator](https://orchestrator.plumblinestudio.dev/). Each build has a one page scope with its price. Standard fixed-price builds are paid half to start and half at handover. *Build it true.*
 
 
 Source for the storefront lives in [`storefront/`](storefront/) (static files, no build step; deployed via a Git-connected Cloudflare Worker — every push to `main` redeploys). Agent-readable surface: [`storefront/llms.txt`](storefront/llms.txt), JSON-LD in `storefront/index.html`, `robots.txt` + `sitemap.xml`.
