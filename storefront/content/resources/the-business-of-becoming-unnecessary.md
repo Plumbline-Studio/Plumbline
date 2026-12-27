@@ -10,6 +10,7 @@ date: 2026-12-07
 visibility: public
 featured: true
 tags: [Philosophy, Founder essay]
+companion: the-length-of-a-table
 art: workshop-bench
 og: /og/resources/the-business-of-becoming-unnecessary.jpg
 pdf: /resources/the-business-of-becoming-unnecessary/the-business-of-becoming-unnecessary.pdf

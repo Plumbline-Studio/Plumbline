@@ -131,6 +131,8 @@ def photo_card(path: Path, eyebrow: str, title: str, sub: str, byline: str, art:
     PW = 520  # photo width
     img = Image.new("RGB", (W, H), PLUM_DEEP)
     photo = Image.open(art).convert("RGB")
+    if photo.width / photo.height >= 1.9:  # a panorama reads only end to end, so it keeps its full width
+        return wide_card(path, title, byline, photo, f)
     scale = H / photo.height
     photo = photo.resize((int(photo.width * scale), H), Image.LANCZOS)
     left = int(photo.width * 0.62) - PW // 2  # keep the plumb bob in view
@@ -160,6 +162,28 @@ def photo_card(path: Path, eyebrow: str, title: str, sub: str, byline: str, art:
         y += 38
     d.text((112, 524), byline, font=ImageFont.truetype(str(f["body500"]), 22), fill=INK)
     d.text((112, 560), "plumblinestudio.dev", font=ImageFont.truetype(str(f["mono"]), 19), fill=MUTED)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(path, quality=86, optimize=True, progressive=True)
+    print(f"wrote {path.relative_to(ROOT)}")
+
+
+def wide_card(path: Path, title: str, byline: str, photo: Image.Image, f: dict[str, Path]) -> None:
+    """A founder essay with a panoramic picture: the picture across the top, the title on plum below."""
+    PH = 440  # picture height
+    img = Image.new("RGB", (W, H), PLUM_DEEP)
+    photo = photo.resize((W, int(photo.height * W / photo.width)), Image.LANCZOS)
+    top = int((photo.height - PH) * 0.45)
+    img.paste(photo.crop((0, top, W, top + PH)), (0, 0))
+    d = ImageDraw.Draw(img)
+    d.line([0, PH, W, PH], fill=BRASS, width=2)
+    d.polygon([(72, PH + 62), (84, PH + 74), (72, PH + 86), (60, PH + 74)], fill=BRASS)
+    size = 64
+    while d.textlength(title, font=ImageFont.truetype(str(f["display"]), size)) > 1000:
+        size -= 2
+    d.text((112, PH + 74), title, font=ImageFont.truetype(str(f["display"]), size), fill=INK, anchor="lm")
+    foot = PH + 146
+    d.text((112, foot), byline, font=ImageFont.truetype(str(f["body500"]), 22), fill=INK, anchor="lm")
+    d.text((W - 60, foot), "plumblinestudio.dev", font=ImageFont.truetype(str(f["mono"]), 19), fill=MUTED, anchor="rm")
     path.parent.mkdir(parents=True, exist_ok=True)
     img.save(path, quality=86, optimize=True, progressive=True)
     print(f"wrote {path.relative_to(ROOT)}")

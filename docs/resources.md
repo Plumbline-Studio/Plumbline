@@ -20,6 +20,9 @@ Kyle picked the Resources page as their home on 2026-11-24.
    `storefront/og/resources/<slug>.png`. Add `og:` to the front matter.
    Optional: `art: <name>` puts a calm decorative photo under the title, from
    `storefront/img/context/<name>-1200.webp` and `-700.webp` (empty alt; never shown as proof).
+   For an illustration that carries meaning of its own, `art_alt:` gives it a description.
+   Optional: `companion: <slug>` puts a card for another article at the foot of the page. Set it on
+   both to link a pair.
 3. Run `node scripts/build-resources.mjs` and commit everything it writes.
 4. Open a pull request. Cloudflare posts a preview link. Nothing goes live until it merges.
 
@@ -46,7 +49,8 @@ og: /og/resources/every-fix-becomes-a-check.png
   numbers. While there are none, the list shows a "coming soon" note with the next topics.
 
 Body: `##` and `###` headings, paragraphs, `- ` and `1. ` lists, images on their own line
-(`![alt](src "caption")`), and fenced code blocks with a language.
+(`![alt](src "caption")`), `**bold**`, `*italics*`, `---` on its own line for a section break, and
+fenced code blocks with a language.
 
 ## Sharing
 

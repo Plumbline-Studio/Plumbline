@@ -13,6 +13,8 @@ ol.next span { color: var(--muted); font-size: .92rem; }
 
 /* article */
 .article .body ol { margin: 0; padding-left: 1.4em; display: grid; gap: 8px; max-width: 40em; }
+/* a section break inside an essay (`---` in the Markdown) */
+.article .body .rule.break { margin: var(--s5) 0; }
 pre.code { margin: 0; background: var(--deep); border: 1px solid var(--line); border-radius: var(--r-sm); padding: var(--s4); overflow-x: auto; font: 400 .86rem/1.55 var(--f-mono); color: var(--ink); max-width: 100%; }
 pre.code code { background: none; padding: 0; font: inherit; }
 .runbox { background: var(--surface); border: 1px solid var(--accent); border-radius: var(--r-md); padding: var(--s5); display: grid; gap: var(--s3); }
