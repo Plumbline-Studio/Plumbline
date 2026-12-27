@@ -199,6 +199,7 @@ footer p { margin-left: auto; margin-right: auto; }
 .ctx-art { margin: var(--s4) 0 var(--s5); max-width: 760px; }
 .ctx-art img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r-md); border: 1px solid var(--hair, var(--line)); }
 .ctx-art.gauge img { object-position: 58% 50%; }
+.ctx-art.long-table img { aspect-ratio: 2 / 1; } /* the whole table, end to end */
 
 /* Founder essay card: one shared piece used on Home, About and Resources.
    Glass card with the cover photo; the whole card is the link. */
@@ -216,6 +217,12 @@ footer p { margin-left: auto; margin-right: auto; }
 .essay-card .essay-more { color: var(--accent); font-weight: 500; }
 .essay-card:hover .essay-more { color: var(--accent-bright); }
 section.featured { margin: var(--s5) 0 var(--s7); }
+.essay-card img.long-table { object-position: 82% 50%; } /* the plumb bob and the dinner */
+/* Two essays side by side: picture on top, words below, equal heights. */
+section.featured.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: var(--s5); }
+section.featured.pair .essay-card { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+section.featured.pair .essay-card img { min-height: 0; aspect-ratio: 16 / 9; }
+section.featured.pair .essay-card .essay-text { align-content: start; padding: var(--s5); }
 @media (max-width: 760px) {
   .essay-card { grid-template-columns: 1fr; }
   .essay-card img { min-height: 0; aspect-ratio: 16 / 9; }

@@ -74,15 +74,18 @@ function inline(s) {
   return esc(s)
     .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>')
     .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t, u) => `<a href="${u}">${t}</a>`);
 }
 // Context art: a calm decorative photo (a Datum study) under the title. Decorative only (empty alt), never proof.
-// Front matter `art: <name>` uses /img/context/<name>-1200.webp and -700.webp.
-const ctxArt = (name) => name ? `  <figure class="ctx-art ${esc(name)}"><img src="/img/context/${esc(name)}-1200.webp" srcset="/img/context/${esc(name)}-700.webp 700w, /img/context/${esc(name)}-1200.webp 1200w" sizes="(min-width: 820px) 760px, 100vw" width="1200" height="800" alt="" loading="lazy" decoding="async"></figure>\n` : '';
+// Front matter `art: <name>` uses /img/context/<name>-1200.webp and -700.webp. `art_alt:` describes a
+// picture that carries meaning of its own (an essay's illustration).
+const ctxArt = (name, alt = '') => name ? `  <figure class="ctx-art ${esc(name)}"><img src="/img/context/${esc(name)}-1200.webp" srcset="/img/context/${esc(name)}-700.webp 700w, /img/context/${esc(name)}-1200.webp 1200w" sizes="(min-width: 820px) 760px, 100vw" width="1200" height="800" alt="${esc(alt)}" loading="lazy" decoding="async"></figure>\n` : '';
 const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 // Blocks: ## / ### headings, paragraphs, "- " and "1. " lists, images on their own line
-// (![alt](src "caption")), and ``` code fences (with an optional language).
+// (![alt](src "caption")), `---` on its own line for a section break, and ``` code fences
+// (with an optional language).
 function render(md, slug) {
   const lines = md.replace(/\r/g, '').split('\n');
   const out = [];
@@ -105,6 +108,7 @@ function render(md, slug) {
     let m;
     if ((m = /^```\s*([a-z0-9+-]*)\s*$/i.exec(t))) { flush(); code = { lang: m[1], lines: [] }; continue; }
     if (!t) { flush(); continue; }
+    if (t === '---') { flush(); out.push('<hr class="rule break">'); continue; }
     if ((m = /^(#{2,3})\s+(.*)$/.exec(t))) {
       flush();
       const level = m[1].length;
@@ -261,13 +265,13 @@ ${a.run ? `    <pre class="code"><code>${esc(a.run)}</code></pre>\n` : ''}    <a
     <p class="lede">${esc(a.deck || a.summary)}</p>${a.byline ? `\n    <p class="byline">${esc(a.byline)}${a.pdf ? ` · <a href="${a.pdf}" download>PDF</a>` : ''}</p>` : ''}
     ${tags ? `<span class="pills">${tags}</span>` : ''}
   </header>
-${ctxArt(a.art)}  ${shareBar(a, url)}
+${ctxArt(a.art, a.art_alt)}  ${shareBar(a, url)}
   <article class="body">
 ${html}
   </article>
 ${run}${pdfBox}
   ${shareBar(a, url)}
-  <p class="source"><a href="/content/resources/${a.slug}.md">Get this article as Markdown</a>.</p>
+${a.companion ? `  <section class="companion" aria-label="The companion essay">\n${essayCard(bySlug.get(a.companion), 'The companion essay')}\n  </section>\n` : ''}  <p class="source"><a href="/content/resources/${a.slug}.md">Get this article as Markdown</a>.</p>
 ${CTA}
 </main>
 ${FOOT}
@@ -291,16 +295,18 @@ function behindTheWork() {
 }
 
 // `featured: true` puts an article above the list as a foundational read (with its art, if any).
-const featuredCard = (a) => `  <a class="essay-card" href="/resources/${a.slug}/">
-${a.art ? `    <img src="/img/context/${esc(a.art)}-700.webp" srcset="/img/context/${esc(a.art)}-700.webp 700w, /img/context/${esc(a.art)}-1200.webp 1200w" sizes="(min-width: 820px) 420px, 100vw" width="1200" height="800" alt="" loading="lazy" decoding="async">\n` : ''}    <span class="essay-text">
-      <span class="kicker">${esc(a.kind || 'Start with this')}</span>
+// `companion: <slug>` puts the same card at the foot of an article, for the essay that goes with it.
+const essayCard = (a, kicker) => `  <a class="essay-card" href="/resources/${a.slug}/">
+${a.art ? `    <img class="${esc(a.art)}" src="/img/context/${esc(a.art)}-700.webp" srcset="/img/context/${esc(a.art)}-700.webp 700w, /img/context/${esc(a.art)}-1200.webp 1200w" sizes="(min-width: 820px) 420px, 100vw" width="1200" height="800" alt="" loading="lazy" decoding="async">\n` : ''}    <span class="essay-text">
+      <span class="kicker">${esc(kicker || a.kind || 'Start with this')}</span>
       <h2>${esc(a.title)}</h2>
       <p>${esc(a.summary)}</p>
       <span class="essay-more">Read the essay →</span>
     </span>
   </a>`;
 function indexPage(all) {
-  const feat = all.filter((a) => a.featured === 'true');
+  // Essays read in the order they were written; two of them sit side by side as a pair.
+  const feat = all.filter((a) => a.featured === 'true').sort((x, y) => x.date.localeCompare(y.date));
   const list = all.filter((a) => a.featured !== 'true');
   const cards = list.map((a) => `  <a class="card" href="/resources/${a.slug}/">
     <span class="cbody">
@@ -328,8 +334,8 @@ ${COMING.map(([t, s]) => `      <li><b>${esc(t)}</b><span>${esc(s)}</span></li>`
     <h1>How we build it true</h1>
     <p class="lede">Short, plain articles on how we build software you can trust, and on the tools our partners use. When an article has code, it comes with a small example you can run yourself.</p>
   </header>
-${feat.length ? `  <section class="featured" aria-label="Why Plumbline exists">
-${feat.map(featuredCard).join('\n')}
+${feat.length ? `  <section class="featured${feat.length > 1 ? ' pair' : ''}" aria-label="Why Plumbline exists">
+${feat.map((a) => essayCard(a)).join('\n')}
   </section>
 ` : ctxArt('shelf')}${list.length ? `  <div class="grid">\n${cards}\n  </div>` : empty}
 ${behind.length ? `  <section class="index-head" id="behind-the-work" style="margin-top:var(--s7, 56px)">
@@ -390,6 +396,8 @@ const all = files.map((f) => {
   validate(a, file);
   return a;
 });
+const bySlug = new Map(all.map((a) => [a.slug, a]));
+for (const a of all) if (a.companion && !bySlug.has(a.companion)) fail(path.join(CONTENT, `${a.slug}.md`), `companion "${a.companion}" is not an article`);
 const newest = (x, y) => y.date.localeCompare(x.date) || x.slug.localeCompare(y.slug);
 const pub = all.filter((a) => a.visibility === 'public').sort(newest);
 
