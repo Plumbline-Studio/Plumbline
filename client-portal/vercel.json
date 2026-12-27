@@ -4,7 +4,9 @@
   "rewrites": [
     { "source": "/p/cortex", "destination": "/board" },
     { "source": "/p/:code/board", "destination": "/board" },
-    { "source": "/p/:code", "destination": "/p" }
+    { "source": "/p/:code", "destination": "/p" },
+    { "source": "/room/:path*", "destination": "https://dashboard.toolwright.dev/room/:path*" },
+    { "source": "/_next/:path*", "destination": "https://dashboard.toolwright.dev/_next/:path*" }
   ],
   "headers": [{ "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }]
 }
