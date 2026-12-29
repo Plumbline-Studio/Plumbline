@@ -16,8 +16,8 @@ Kyle picked the Resources page as their home on 2026-11-24.
 ## Writing one
 
 1. Write `storefront/content/resources/<slug>.md`. The file name is the slug (lowercase, dashes).
-2. Optional: `python3 scripts/resources-og.py` makes its share picture at
-   `storefront/og/resources/<slug>.png`. Add `og:` to the front matter.
+2. Optional: `python3 scripts/share-pictures.py` makes its share picture at
+   `storefront/og/resources/<slug>.jpg`. Add `og:` to the front matter.
    Optional: `art: <name>` puts a calm decorative photo under the title, from
    `storefront/img/context/<name>-1200.webp` and `-700.webp` (empty alt; never shown as proof).
    For an illustration that carries meaning of its own, `art_alt:` gives it a description.
@@ -35,7 +35,7 @@ visibility: public
 tags: [Testing, Process]
 code: https://github.com/Plumbline-Studio/clean-code-examples/tree/main/01-every-fix-becomes-a-check
 run: cd 01-every-fix-becomes-a-check && python3 -m unittest
-og: /og/resources/every-fix-becomes-a-check.png
+og: /og/resources/every-fix-becomes-a-check.jpg
 ---
 ```
 

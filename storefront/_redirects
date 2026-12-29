@@ -12,9 +12,17 @@
 # Plainer wording (2026-12-24). Two addresses changed; the old ones still work.
 /answers/stop-filling-the-scorecard-by-hand/*  /answers/stop-typing-weekly-numbers/  301
 /answers/stop-filling-the-scorecard-by-hand    /answers/stop-typing-weekly-numbers/  301
-/og/plumbline-studio-eos.png                   /og/plumbline-studio.png              301
+/og/plumbline-studio-eos.png                   /og/plumbline-studio.jpg              301
 # One product fewer (2026-12-27).
 /toolwright/*         /products/  301
 /toolwright           /products/  301
 /guides/toolwright    /products/  301
 /guides/toolwright/   /products/  301
+# Share pictures in the new look (2026-12-28).
+/og/plumbline-studio.png     /og/plumbline-studio.jpg         301
+/og/resources.png            /og/resources.jpg                301
+/og/resources/who-pays-for-the-first-gift-card.png  /og/resources/who-pays-for-the-first-gift-card.jpg  301
+/og/resources/pocket-recorder-and-ai.png  /og/resources/pocket-recorder-and-ai.jpg  301
+/og/resources/one-brand-file.png  /og/resources/one-brand-file.jpg  301
+/og/resources/keep-your-meeting-tool.png  /og/resources/keep-your-meeting-tool.jpg  301
+/og/resources/built-so-they-wouldnt-need-me.png  /og/resources/built-so-they-wouldnt-need-me.jpg  301

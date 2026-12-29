@@ -4,7 +4,7 @@ summary: Find the one question your whole plan stands on, before you build anyth
 date: 2026-12-04
 visibility: public
 tags: [How I work]
-og: /og/resources/who-pays-for-the-first-gift-card.png
+og: /og/resources/who-pays-for-the-first-gift-card.jpg
 ---
 
 A founder showed me an app idea. It gives people small gift cards when they reach their goals. Get to the gym. Finish the class. Apply for the job.
