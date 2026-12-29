@@ -111,7 +111,7 @@ nav.links .signin { margin-left: 10px; padding-left: 22px; border-left: 1px soli
 .sphere::before { content: ""; position: absolute; left: calc(var(--sx) - 2.58 * var(--sr)); top: calc(var(--sy) - 1.7 * var(--sr)); width: calc(5.157 * var(--sr)); height: calc(3.41 * var(--sr)); background: url(/img/look/sphere.webp) 0 0 / 100% 100%; -webkit-mask: linear-gradient(90deg, #0000, #000 24%, #000 76%, #0000); mask: linear-gradient(90deg, #0000, #000 24%, #000 76%, #0000); }
 .sphere.drawn { mix-blend-mode: normal; }
 .sphere.drawn::before { display: none; }
-.sphere canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sphere canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 .sphere i { position: absolute; left: var(--sx); width: 1px; background: linear-gradient(#e7c58c00, #e7c58cb3); }
 .sphere .fall { top: 0; height: calc(var(--sy) - var(--sr)); }
 .sphere .rest { top: calc(var(--sy) + var(--sr)); height: 58px; background: linear-gradient(#e7c58cb3, #e7c58c); }
@@ -603,13 +603,16 @@ pre { overflow-x: auto; margin-block: 0 1.4em; padding: 18px 20px; border: 1px s
   .foot .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 48px; }
 }
 @media (max-width: 899px) {
+  /* A phone would have to blur what is under the bar again on every step of a scroll. At nine tenths solid, plain plum looks the same. */
+  html:not([data-theme="light"]) .top { background: var(--ground); -webkit-backdrop-filter: none; backdrop-filter: none; }
   .masthead.home { min-height: 0; display: block; }
   .home .hero { padding-block: 40px 0; }
   .home .hero > * { max-width: 34rem; }
   .start { padding-top: 392px; }
   .sphere .fall { top: calc(var(--sy) - var(--sr) - 52px); height: 52px; }
   .sphere .rest { height: 44px; }
-  .sphere { background: none; }
+  /* The canvas is a strip round the sphere here (js/sphere.js); these two soft lights are the wide glow beyond it. */
+  .sphere.drawn { --glow: #733ca521 0%, #733ca51e 20%, #733ca515 40%, #733ca506 60%, #733ca503 80%, #733ca500 100%; background: radial-gradient(min(52.3vw, 360px) 162px at var(--sx) calc(var(--sy) - 190px), var(--glow)), radial-gradient(min(52.3vw, 360px) 162px at var(--sx) calc(var(--sy) + 190px), var(--glow)); }
   .prompt { flex-wrap: wrap; padding: 18px 12px 12px; }
   .prompt label { flex-basis: 100%; padding-left: 8px; }
   .prompt input { flex-basis: 100%; padding-inline: 8px; }

@@ -216,17 +216,22 @@ if (!canvas) return;
 const root = document.documentElement, calmer = matchMedia("(prefers-reduced-motion: reduce)");
 const LOOK = { halo: [.2, .1, .29], night: [.075, .04, .105] }, EVERY = 1000 / 30;
 const mood = { ...CALM }, wants = { ...CALM };
-let drawing = drawSphere(canvas, LOOK, false), seen = true, asked = 0, last = 0, clock = 0, turned = 0;
+let drawing = drawSphere(canvas, LOOK, false), seen = true, asked = 0, last = 0, clock = 0, turned = 0, moving = 0;
 const still = () => root.hasAttribute("data-quiet") || calmer.matches;
 const once = () => drawing && drawing.frame(clock, mood, turned);
 // The globe sits right of the words on a computer, and under them on a phone. The plumb line hangs through its middle.
 const under = document.querySelector(".start .prompt");
 const place = (w, h) => w < 900 ? { x: w * .5, y: (under ? under.getBoundingClientRect().top - box.getBoundingClientRect().top : h) - 196, r: Math.min(112, w * .29) } : { x: w - Math.max(300, (w - 1240) / 2 + 236), y: h * .47, r: Math.min(150, h * .27) };
+// On a phone the canvas is only the strip the sphere lives in, not the whole first screen: a third of the pixels to paint.
+const STRIP = 480;
 const fit = () => {
-  const dot = Math.min(devicePixelRatio || 1, 2), w = canvas.clientWidth, h = canvas.clientHeight;
-  if (!w || !h) return;
-  canvas.width = Math.round(w * dot); canvas.height = Math.round(h * dot);
-  const at = place(w, h); if (drawing) drawing.place(at, w < 900 ? .8 : 1.15);
+  const dot = Math.min(devicePixelRatio || 1, 2), w = box.clientWidth, all = box.clientHeight;
+  if (!w || !all) return;
+  const phone = w < 900, at = place(w, all), h = phone ? Math.min(STRIP, all) : all, top = phone ? Math.round(Math.min(Math.max(at.y - h / 2, 0), all - h)) : 0;
+  canvas.style.top = top + "px"; canvas.style.height = h + "px";
+  const wide = Math.round(w * dot), high = Math.round(h * dot);
+  if (canvas.width !== wide || canvas.height !== high) { canvas.width = wide; canvas.height = high; }
+  if (drawing) drawing.place({ ...at, y: at.y - top }, phone ? .8 : 1.15);
   for (const [k, v] of Object.entries(at)) box.style.setProperty("--s" + k, v + "px");
   box.classList.toggle("drawn", !!drawing); once();
 };
@@ -237,8 +242,13 @@ const next = (now) => {
   wants.voice *= Math.pow(.05, passed);
   turned += passed * (1 + 2.5 * mood.working); once();
 };
-const run = () => { cancelAnimationFrame(asked); asked = 0; if (!still() && seen && drawing && document.visibilityState === "visible") { last = performance.now(); asked = requestAnimationFrame(next); } };
-new ResizeObserver(fit).observe(canvas);
+const run = () => { cancelAnimationFrame(asked); asked = 0; if (!still() && !moving && seen && drawing && document.visibilityState === "visible") { last = performance.now(); asked = requestAnimationFrame(next); } };
+// While a finger moves the page the sphere holds still, so the phone has only the scrolling to do. It picks up where it was.
+if (matchMedia("(pointer: coarse)").matches) addEventListener("scroll", () => {
+  clearTimeout(moving); cancelAnimationFrame(asked); asked = 0;
+  moving = setTimeout(() => { moving = 0; run(); }, 140);
+}, { passive: true });
+new ResizeObserver(fit).observe(box);
 new IntersectionObserver(([e]) => { seen = e.isIntersecting; run(); }).observe(canvas);
 document.addEventListener("visibilitychange", run); calmer.addEventListener("change", run); document.addEventListener("plumbline:quiet", run);
 // A phone can take the graphics chip back while the tab sleeps, and give it again after.
