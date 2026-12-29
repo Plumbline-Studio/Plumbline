@@ -20,48 +20,21 @@
 <meta name="theme-color" content="#2c1f33">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/tokens.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <script src="/js/theme.js"></script>
-<link rel="stylesheet" href="/css/site.css">
-<style>
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{transition:none!important;} }
-  body{margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 var(--f-body); -webkit-font-smoothing:antialiased;}
-  a{color:var(--accent-bright);}
-  :focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
-  .wrap{max-width:var(--col-text); margin:0 auto; padding-inline:24px;}
-  .wide{max-width:var(--col-wide); margin:0 auto; padding-inline:24px;}
-  p{max-width:var(--measure);}
-  header.hero{padding:0 24px var(--s5);}
-  h1{font:500 clamp(2.2rem,7vw,3.4rem)/1.12 var(--f-display); margin:0 0 var(--s5); text-wrap:balance;}
-  .lede{font-size:1.13rem; color:var(--muted); margin:0 0 var(--s6); text-wrap:pretty;}
-  .cta{display:inline-flex; align-items:center; min-height:48px; background:var(--accent); color:var(--on-accent); font-weight:600; text-decoration:none; padding:0 28px; border-radius:var(--r-sm);}
-  .cta:hover{background:var(--accent-bright);}
-  section{padding-block:var(--s8) var(--s1);}
-  h2{font:500 1.7rem/1.2 var(--f-display); margin:0 0 var(--s4); text-wrap:balance;}
-  .muted{color:var(--muted);}
-  footer{margin-top:var(--s8); border-top:1px solid var(--line); padding:var(--s6) 24px var(--s7); text-align:center; color:var(--muted); font-size:.88rem;}
-  footer p{margin:0 auto;}
-  footer .bob{display:inline-block; width:8px; height:8px; background:var(--accent); transform:rotate(45deg); margin-bottom:var(--s3);}
-  footer .tag{font:500 1.15rem var(--f-display); color:var(--accent); margin:0 auto var(--s2);}
-  footer .area{font-size:.82rem; margin-top:var(--s2);}
-
-</style>
-<link rel="stylesheet" href="/css/finish.css">
-<link rel="stylesheet" href="/css/datum.css">
-<link rel="stylesheet" href="/css/products.css">
-<script src="/js/datum.js" defer></script>
+<link rel="stylesheet" href="/css/look.css">
 </head>
 <body>
-<header class="top wide">
-  <a class="brand" href="/">Plumbline <b>Studio</b></a>
-  <a class="book" href="https://orchestrator.plumblinestudio.dev/">What's stuck?</a><button class="navbtn" type="button" aria-label="Menu" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('open');this.setAttribute('aria-expanded',t.classList.contains('open'))"><i></i><i></i><i></i></button><nav class="links" aria-label="Site"><a href="/products/" aria-current="page">Products</a><a href="https://orchestrator.plumblinestudio.dev/">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/">Proof</a><a href="/resources/">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a><span class="mode" role="group" aria-label="Look"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="light" aria-pressed="false">Light</button></span></nav>
+<header class="top night">
+  <div class="bar">
+    <a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5l6.4 7.5-6.4 7.5L5.6 12z"/></svg>Plumbline Studio</a>
+    <nav class="links" id="menu" aria-label="Site"><a href="/products/" aria-current="page">Products</a><a href="/partners/">How we work</a><a href="/case-studies/">Proof</a><a href="/about/">About</a><a href="/resources/">Resources</a><a class="signin" href="https://clients.plumblinestudio.dev/">Sign in</a></nav>
+    <a class="act" href="https://orchestrator.plumblinestudio.dev/">What's stuck?</a>
+    <button class="navbtn" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('open');this.setAttribute('aria-expanded',t.classList.contains('open'))"><i></i><i></i></button>
+  </div>
 </header>
-<div style="position:relative">
+<div class="masthead night">
 <header class="hero wrap products-hero">
-  <div class="plumb" aria-hidden="true"><div class="line"></div><div class="bob"></div></div>
   <p class="kicker">Products</p>
   <h1>Software that runs the business, so the owner doesn’t have to.</h1>
   <p class="lede">Three products are on the way, each one doing the job of a few big-name apps. Need something made just for you now? I build that too.</p>
@@ -70,10 +43,13 @@
 
 <main class="wrap products-page">
   <section id="products">
+  <div class="sec-h">
     <p class="kicker">Our products</p>
     <h2>Three products, being built now.</h2>
     <p class="muted">Tell me which one you want, and I’ll write when it’s ready.</p>
-    <div class="offers reach">
+  </div>
+  <div class="sec-b">
+    <div class="offers">
     <article class="offer" id="marketing-suite">
       <div class="top-row"><p class="kind">Marketing</p><span class="badge">Coming soon</span></div>
       <h3>Marketing Suite</h3>
@@ -99,26 +75,34 @@
       <a class="cta ghost" href="mailto:kyle@plumblinestudio.dev?subject=Security%3A%20tell%20me%20when%20it%27s%20ready">Tell me when it’s ready</a>
     </article>
     </div>
+  </div>
   </section>
 
   <section id="how-products-work">
+  <div class="sec-h">
     <p class="kicker">How every product works</p>
     <h2>Buy it once. It’s yours.</h2>
-    <div class="facts reach">
+  </div>
+  <div class="sec-b">
+    <div class="facts">
       <div><b>One price</b><p>Pay once. No monthly fee to us.</p></div>
       <div><b>Your own copy</b><p>It runs under your name, with your logo and colors.</p></div>
       <div><b>Your own AI</b><p>The AI parts run on your own Claude plan.</p></div>
       <div><b>Seats included</b><p>Each product comes with seats for your team.</p></div>
     </div>
+  </div>
   </section>
 
   <section id="builds">
+  <div class="sec-h">
     <span id="pricing"></span><span id="more"></span>
     <p class="kicker">Built for you</p>
     <h2>Need one tool, made for your business?</h2>
     <p class="muted">Each of these is a build I make to fit how your business works. The price is where most builds start. Updates after are $100 an hour, only when you need them.</p>
     <p class="muted" id="how">Not sure which one? “Start with this” is free. The Orchestrator maps it with you, one question at a time. Or see <a href="/how-a-build-runs/">how a build runs, start to finish</a>.</p>
-    <div class="builds reach">
+  </div>
+  <div class="sec-b">
+    <div class="builds">
       <article class="build" id="approvals">
         <img src="/products/img/approvals.jpg" alt="" loading="lazy">
         <p class="kind">Approvals</p>
@@ -155,7 +139,7 @@
         <div class="links"><a href="https://orchestrator.plumblinestudio.dev/?product=playbook">Start with this</a><a href="/case-studies/renaissance-hospitality/">See a real build</a></div>
       </article>
       <article class="build" id="weekly-numbers">
-        <span class="noimg" aria-hidden="true"><i></i></span>
+        <span class="noimg" aria-hidden="true"><svg viewBox="0 0 80 40"><path d="M2 38h76M12 38V24M26 38V17M40 38V21M54 38V10M68 38V4"/></svg></span>
         <p class="kind">Numbers</p>
         <h3>Monday Numbers<span>From $4,000</span></h3>
         <p>The weekly numbers fill themselves in before the leadership team meets.</p>
@@ -169,7 +153,7 @@
         <div class="links"><a href="https://orchestrator.plumblinestudio.dev/?product=one-truth">Start with this</a><a href="/case-studies/fabricator-order-portal/">See a real build</a></div>
       </article>
       <article class="build" id="meeting-notes">
-        <span class="noimg" aria-hidden="true"><i></i></span>
+        <span class="noimg" aria-hidden="true"><svg viewBox="0 0 80 40"><path d="M6 6h40M6 14h32M6 22h36M6 30h22M52 24l7 7 15-18"/></svg></span>
         <p class="kind">Meetings</p>
         <h3>Meeting to Done<span>From $2,500</span></h3>
         <p>What the meeting decided lands in your tools, each item with an owner.</p>
@@ -204,12 +188,16 @@
         <div class="links"><a href="https://orchestrator.plumblinestudio.dev/?product=priority-build">Start with this</a><a href="/case-studies/staff-platform-tools/">See a real build</a></div>
       </article>
     </div>
+  </div>
   </section>
 
   <section id="intro">
+  <div class="sec-h">
     <p class="kicker">The two-minute intro</p>
     <h2>Advise a business that hits one of these walls? Send this.</h2>
     <p class="muted">Copy it as is. Put in the names. Send it to the person who runs your client’s operations.</p>
+  </div>
+  <div class="sec-b">
     <div class="note">
       <p>Hi [name],</p>
       <p>I’d like you to meet Kyle Knight at Plumbline Studio. He builds the tools a company’s plan needs, like a place where customers approve their jobs. He builds; I stay your advisor.</p>
@@ -218,14 +206,18 @@
       <p>[Your name]</p>
     </div>
     <p class="muted after">Want to talk first? <a href="https://calendly.com/plumblinestudio/30min">Book 30 minutes</a> or read <a href="/partners/">how we work together</a>.</p>
+  </div>
   </section>
 </main>
 
-<footer>
-  <span class="bob" aria-hidden="true"></span>
-  <p class="tag">Build it true.</p>
-  <p>Plumbline Studio LLC · Roanoke, Virginia · <a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a></p>
-  <p class="area"><a href="/about/">Meet Kyle</a> · <a href="/trust/">Trust</a> · <a href="/trust/#privacy">Privacy</a> · Own a business? <a href="/owners/">Start here</a>. In the Roanoke area? <a href="/owners/#roanoke">We can meet in person</a>.</p>
+<footer class="foot night">
+  <div class="wrap">
+    <div class="foot-mark"><p class="tagline">Build it true.</p><p>Plumbline Studio LLC<br>Roanoke, Virginia<br><a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a></p><p>In the Roanoke area? <a href="/owners/#roanoke">We can meet in person.</a></p></div>
+    <div><h2>Work</h2><ul><li><a href="/products/">Products</a></li><li><a href="/case-studies/">Proof</a></li><li><a href="/how-a-build-runs/">How a build runs</a></li><li><a href="/owners/">Own a business?</a></li></ul></div>
+    <div><h2>Studio</h2><ul><li><a href="/about/">Meet Kyle</a></li><li><a href="/partners/">How we work</a></li><li><a href="/resources/">Resources</a></li><li><a href="/trust/">Trust</a></li></ul></div>
+    <div><h2>Start</h2><ul><li><a href="https://orchestrator.plumblinestudio.dev/">The Orchestrator</a></li><li><a href="https://calendly.com/plumblinestudio/30min">Book 30 minutes</a></li><li><a href="https://clients.plumblinestudio.dev/">Client sign in</a></li></ul></div>
+    <div class="foot-end"><span class="mode" role="group" aria-label="Look"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="light" aria-pressed="false">Light</button></span><button type="button" class="quiet-btn" aria-pressed="false">Quiet Mode</button><a href="/trust/#privacy">Privacy</a><a href="/resources/feed.xml">RSS</a></div>
+  </div>
 </footer>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a95101c74d0f4101aeef196ecb64de1e"}'></script><!-- End Cloudflare Web Analytics -->
 </body>

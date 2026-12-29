@@ -18,89 +18,31 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#2c1f33">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/tokens.css">
-<script src="/js/theme.js"></script>
-<link rel="stylesheet" href="/css/site.css">
 <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
 <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
-<style>
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{transition:none!important;} }
-  body{margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 var(--f-body); -webkit-font-smoothing:antialiased;}
-  a{color:var(--accent-bright);}
-  :focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
-  .wrap{max-width:var(--col-text); margin:0 auto; padding-inline:24px;}
-  .wide{max-width:var(--col-wide); margin:0 auto; padding-inline:24px;}
-  p{max-width:var(--measure);}
-  header.hero{padding:0 24px var(--s5);}
-  h1{font:500 clamp(2.2rem,7vw,3.4rem)/1.12 var(--f-display); margin:0 0 var(--s5); text-wrap:balance;}
-  .lede{font-size:1.13rem; color:var(--muted); margin:0 0 var(--s6); text-wrap:pretty;}
-  .cta{display:inline-flex; align-items:center; min-height:48px; background:var(--accent); color:var(--on-accent); font-weight:600; text-decoration:none; padding:0 28px; border-radius:var(--r-sm);}
-  .cta:hover{background:var(--accent-bright);}
-  .subcta{display:block; margin-top:var(--s3); font-size:.9rem; color:var(--muted);}
-  section{padding-block:var(--s8) var(--s1);}
-  h2{font:500 1.7rem/1.2 var(--f-display); margin:0 0 var(--s4); text-wrap:balance;}
-  .muted{color:var(--muted);}
-  .offer{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); padding:var(--s6);}
-  .offer .price{font:400 1.05rem var(--f-mono); color:var(--accent); margin:0 0 var(--s2);}
-  ul.plain{list-style:none; padding:0; margin:0;}
-  ul.plain li{padding:var(--s3) 0 var(--s3) 22px; position:relative; border-top:1px solid var(--line); max-width:40em;}
-  ul.plain li:first-child{border-top:0;}
-  ul.plain li::before{content:""; position:absolute; left:2px; top:1.25em; width:7px; height:7px; background:var(--accent); transform:rotate(45deg);}
-  .quotebox{border-left:2px solid var(--accent); padding:6px 0 6px 22px; margin:var(--s6) 0 0;}
-  .quotebox p{font:500 1.25rem var(--f-display); margin:0 0 6px;}
-  .quotebox span{font-size:.85rem; color:var(--muted);}
-  .ledger{border-top:1px solid var(--line);}
-  .ledger .r{display:grid; grid-template-columns:48px minmax(0,1fr); gap:var(--s2) var(--s4); padding-block:var(--s5); border-bottom:1px solid var(--line);}
-  .ledger .n{font:400 .8rem var(--f-mono); color:var(--accent); padding-top:.5em;}
-  .ledger h3{font:500 1.45rem/1.2 var(--f-display); margin:0;}
-  .ledger .price{font:400 1rem var(--f-mono); color:var(--accent-bright); margin:var(--s2) 0 var(--s1);}
-  .ledger p{color:var(--muted); margin:0;}
-  .towns{display:flex; flex-wrap:wrap; gap:var(--s2); list-style:none; padding:0; margin:var(--s4) 0 0;}
-  .towns li{border:1px solid var(--line); border-radius:var(--r-pill); padding:4px 14px; font-size:.9rem;}
-  .paper-band{background:var(--paper); color:var(--paper-ink); margin-top:var(--s8); padding-bottom:var(--s8);}
-  .paper-band a{color:var(--paper-accent);}
-  .paper-band .kicker{color:var(--paper-accent);}
-  .paper-band .point p, .paper-band .muted{color:var(--paper-muted);}
-  .paper-band .point{border-color:var(--paper-line);}
-  .contact{text-align:center; padding-bottom:var(--s6);}
-  .contact h2{margin-bottom:var(--s5);}
-  footer{margin-top:var(--s8); border-top:1px solid var(--line); padding:var(--s6) 24px var(--s7); text-align:center; color:var(--muted); font-size:.88rem;}
-  footer p{margin:0 auto;}
-  footer .bob{display:inline-block; width:8px; height:8px; background:var(--accent); transform:rotate(45deg); margin-bottom:var(--s3);}
-  footer .tag{font:500 1.15rem var(--f-display); color:var(--accent); margin:0 auto var(--s2);}
-  footer .area{font-size:.82rem; margin-top:var(--s2);}
-
-/* glass cards (new look, Dec 5) */
-:is(.offer) { background-image: var(--glass-sheen); border-radius: 22px; -webkit-backdrop-filter: var(--glass-filter); backdrop-filter: var(--glass-filter); box-shadow: var(--glass-shadow); }
-/* one layer only: a card inside a card is not glass again */
-:is(.offer) :is(.offer) { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
-/* end glass */
-</style>
-<link rel="stylesheet" href="/css/finish.css">
-<link rel="stylesheet" href="/css/datum.css">
-<link rel="stylesheet" href="/css/trust.css">
-<script src="/js/datum.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<script src="/js/theme.js"></script>
+<link rel="stylesheet" href="/css/look.css">
 </head>
 <body>
 
-<header class="top wide">
-  <a class="brand" href="/">Plumbline <b>Studio</b></a>
-  <!-- partner call: swap to the partner-only Calendly event type when Kyle makes it -->
-  <a class="book" href="https://orchestrator.plumblinestudio.dev/">What's stuck?</a><button class="navbtn" type="button" aria-label="Menu" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('open');this.setAttribute('aria-expanded',t.classList.contains('open'))"><i></i><i></i><i></i></button><nav class="links" aria-label="Site"><a href="/products/">Products</a><a href="https://orchestrator.plumblinestudio.dev/">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/">Proof</a><a href="/resources/">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a><span class="mode" role="group" aria-label="Look"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="light" aria-pressed="false">Light</button></span></nav>
+<header class="top night">
+  <div class="bar">
+    <a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5l6.4 7.5-6.4 7.5L5.6 12z"/></svg>Plumbline Studio</a>
+    <nav class="links" id="menu" aria-label="Site"><a href="/products/">Products</a><a href="/partners/">How we work</a><a href="/case-studies/">Proof</a><a href="/about/">About</a><a href="/resources/">Resources</a><a class="signin" href="https://clients.plumblinestudio.dev/">Sign in</a></nav>
+    <a class="act" href="https://orchestrator.plumblinestudio.dev/">What's stuck?</a>
+    <button class="navbtn" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('open');this.setAttribute('aria-expanded',t.classList.contains('open'))"><i></i><i></i></button>
+  </div>
 </header>
-<div style="position:relative">
+<div class="masthead night">
 <header class="hero wrap trust-hero">
-  <div class="plumb" aria-hidden="true"><div class="line"></div><div class="bob"></div></div>
   <p class="kicker">Trust</p>
   <h1>What I put in writing before I start.</h1>
   <p class="lede">Every job's scope says where it runs, what data it touches, who can get in, how AI is used, and what you get at the end. If you run operations and want to vet me before you say yes, or you are an IT firm checking me for a client, start here.</p>
   <div class="btns"><a class="cta btn" href="https://orchestrator.plumblinestudio.dev/">Show me what's stuck</a><a class="cta ghost btn" href="https://calendly.com/plumblinestudio/30min" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/plumblinestudio/30min'});return false;}">Book a 30-minute call</a></div>
-  <p class="small"><a href="#scope">See what goes in a scope →</a></p>
+  <p class="small"><a href="#scope">See what goes in a scope</a></p>
 </header>
 </div>
 
@@ -118,9 +60,12 @@
   </section>
 
   <section id="scope">
+  <div class="sec-h">
     <p class="kicker">In every scope</p>
     <h2>Written down for each job</h2>
-    <div class="sheet reach">
+  </div>
+  <div class="sec-b">
+    <div class="sheet">
       <p class="sheet-head" aria-hidden="true">Scope</p>
       <dl class="terms ruled">
         <div><dt>Hosting</dt><dd>Where it runs, whose account it is in, and what it costs each month. When I can, it runs in an account you or your client own.</dd></div>
@@ -131,66 +76,91 @@
         <div><dt>Handover</dt><dd>What you get at the end: the working tool, the accounts, plain notes and a walkthrough.</dd></div>
       </dl>
     </div>
+  </div>
   </section>
 
   <section id="rules">
+  <div class="sec-h">
     <p class="kicker">On every job</p>
     <h2>Rules that don't change</h2>
+  </div>
+  <div class="sec-b">
     <figure class="ctx-art key"><img src="/img/context/key-1200.webp" srcset="/img/context/key-700.webp 700w, /img/context/key-1200.webp 1200w" sizes="(min-width: 820px) 760px, 100vw" width="1200" height="800" alt="" loading="lazy" decoding="async"></figure>
     <ol class="rule-list">
       <li><b>No secrets in code</b><span>Passwords and keys live in the host's settings. They are never in the code or its history.</span></li>
       <li><b>Access checked before launch</b><span>Who can see what is set up for each person, and checked before the tool goes live.</span></li>
       <li><b>A person says yes to every change</b><span>AI drafts and checks code. Every change passes automatic checks and a person's review before it goes in.</span></li>
       <li><b>Nothing sent in your name</b><span>No email, post or payment goes to your customers or staff because an AI decided to. A person decides.</span></li>
-      <li><b>Live data touched last</b><span>Changes to live systems are planned step by step, with a backup first. <a href="/how-a-build-runs/#handover">See a real switch-on plan →</a></span></li>
+      <li><b>Live data touched last</b><span>Changes to live systems are planned step by step, with a backup first. <a href="/how-a-build-runs/#handover">See a real switch-on plan</a></span></li>
     </ol>
+  </div>
   </section>
 
   <section id="owns" class="vow">
+  <div class="sec-h">
     <p class="kicker">Who owns what</p>
     <h2 class="statement">Once you pay, it's yours</h2>
+  </div>
+  <div class="sec-b">
     <ul class="vows">
       <li><b>You own the work</b><span>The code, the prompts, the setup and what the AI makes for your job belong to you, or to your client if you say so.</span></li>
       <li><b>Your data stays your data</b><span>Your data is used only for your job. It is not used to train AI models.</span></li>
       <li><b>My own tools</b><span>I keep the tools I had before the job. You may use them inside your build, free, for good.</span></li>
     </ul>
+  </div>
   </section>
 
   <section id="week">
+  <div class="sec-h">
     <p class="kicker">Every week, in writing</p>
     <h2>You always know what changed</h2>
-    <ol class="beats reach" aria-label="What you get in writing">
+  </div>
+  <div class="sec-b">
+    <ol class="beats" aria-label="What you get in writing">
       <li><b>A weekly note</b><span>What got done, what is next, and anything that is stuck. In plain words you can send to your client.</span></li>
       <li><b>Each change on the record</b><span>What changed, what it cost, and who said yes.</span></li>
       <li class="key"><b>Who can get in</b><span>Each person gets their own account. No shared passwords. When the job ends, my access ends too, unless you ask me to stay.</span></li>
     </ol>
+  </div>
   </section>
 
   <section id="incident" class="clock">
+  <div class="sec-h">
     <p class="kicker">If something goes wrong</p>
     <h2>You hear from me within 24 hours</h2>
+  </div>
+  <div class="sec-b">
     <div class="clock-row">
       <p class="big-num" aria-hidden="true">24<span>hours</span></p>
       <p>If I find out your data, or your client's, may have been seen by someone who should not see it, I tell you within 24 hours of finding out. Then I tell you what happened, what I did, and what comes next.</p>
     </div>
     <!-- Insurance slot: Kyle has not decided on cover yet. Add one line here when he does, e.g. "I carry [kind] insurance." Do not publish until then. -->
+  </div>
   </section>
 
   <section id="plainly" class="plain-note">
+  <div class="sec-h">
     <p class="kicker">Plainly</p>
     <h2>What I don't have</h2>
+  </div>
+  <div class="sec-b">
     <p class="honest">I'm one builder, not a security firm. I don't have a SOC 2 report or any other certificate. If your client needs one, or has a security form to fill in, tell me on the first call. I will answer it honestly, or tell you I'm not the right fit.</p>
+  </div>
   </section>
 
   <section id="privacy">
+  <div class="sec-h">
     <p class="kicker">Privacy</p>
     <h2>What this site keeps</h2>
+  </div>
+  <div class="sec-b">
     <ul class="keeps">
       <li>Visits are counted with Cloudflare Web Analytics. It does not use cookies or follow you to other sites.</li>
       <li>If you book a call, Calendly takes your name and email to set it up.</li>
       <li>If you email me, I keep the email so I can answer it.</li>
       <li>I don't sell or share your details. Ask me to delete them at <a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a> and I will.</li>
     </ul>
+  </div>
   </section>
 
   <section id="contact" class="end">
@@ -199,16 +169,19 @@
       <h2>Have rules to meet?</h2>
       <p class="muted">Bring them to the first call.</p>
       <div class="btns"><a class="cta btn" href="https://orchestrator.plumblinestudio.dev/">Show me what's stuck</a><a class="cta ghost btn" href="https://calendly.com/plumblinestudio/30min" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/plumblinestudio/30min'});return false;}">Book a 30-minute call</a></div>
-      <p class="subcta"><a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a> · <a href="/partners/">How we work →</a></p>
+      <p class="subcta"><a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a> · <a href="/partners/">How we work</a></p>
     </div>
   </section>
 </main>
 
-<footer>
-  <span class="bob" aria-hidden="true"></span>
-  <p class="tag">Build it true.</p>
-  <p>Plumbline Studio LLC · Roanoke, Virginia · <a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a></p>
-  <p class="area"><a href="/about/">Meet Kyle</a> · <a href="/trust/">Trust</a> · <a href="/trust/#privacy">Privacy</a> · Own a business? <a href="/owners/">Start here</a>. In the Roanoke area? <a href="/owners/#roanoke">We can meet in person</a>.</p>
+<footer class="foot night">
+  <div class="wrap">
+    <div class="foot-mark"><p class="tagline">Build it true.</p><p>Plumbline Studio LLC<br>Roanoke, Virginia<br><a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a></p><p>In the Roanoke area? <a href="/owners/#roanoke">We can meet in person.</a></p></div>
+    <div><h2>Work</h2><ul><li><a href="/products/">Products</a></li><li><a href="/case-studies/">Proof</a></li><li><a href="/how-a-build-runs/">How a build runs</a></li><li><a href="/owners/">Own a business?</a></li></ul></div>
+    <div><h2>Studio</h2><ul><li><a href="/about/">Meet Kyle</a></li><li><a href="/partners/">How we work</a></li><li><a href="/resources/">Resources</a></li><li><a href="/trust/">Trust</a></li></ul></div>
+    <div><h2>Start</h2><ul><li><a href="https://orchestrator.plumblinestudio.dev/">The Orchestrator</a></li><li><a href="https://calendly.com/plumblinestudio/30min">Book 30 minutes</a></li><li><a href="https://clients.plumblinestudio.dev/">Client sign in</a></li></ul></div>
+    <div class="foot-end"><span class="mode" role="group" aria-label="Look"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="light" aria-pressed="false">Light</button></span><button type="button" class="quiet-btn" aria-pressed="false">Quiet Mode</button><a href="/trust/#privacy">Privacy</a><a href="/resources/feed.xml">RSS</a></div>
+  </div>
 </footer>
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a95101c74d0f4101aeef196ecb64de1e"}'></script><!-- End Cloudflare Web Analytics -->

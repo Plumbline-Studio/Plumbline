@@ -15,6 +15,8 @@ python3 -m http.server 8000 --directory storefront
 
 Then open http://localhost:8000. Any static file server pointed at `storefront/` works the same way.
 
+**The look.** One stylesheet, `storefront/css/look.css`, dresses every page. The bar at the top and the foot are written once, in `scripts/frame.mjs`; after a change there run `node scripts/frame.mjs` and both builds below. The sphere on the home page is `storefront/js/sphere.js`, the same drawing the Studio uses.
+
 **Checks.** `.github/workflows/ci.yml` (workflow `CI`, job `check`) runs on every pull request and on every push to `main`:
 - every `.js` file parses (`node --check`);
 - every `.json` and `.webmanifest` file parses;

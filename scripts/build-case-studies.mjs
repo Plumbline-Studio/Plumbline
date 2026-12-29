@@ -12,6 +12,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { FOOT, LOOK, top } from './frame.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SITE = path.join(ROOT, 'storefront');
@@ -75,7 +76,7 @@ function shot(src, alt, cap, live, cls) {
   const host = live ? new URL(live).hostname.replace(/^www\./, '') : '';
   const href = live || src;
   const ext = live ? ' target="_blank" rel="noopener"' : '';
-  const note = live ? `<a href="${live}"${ext}>Visit ${host} ↗</a>` : '';
+  const note = live ? `<a href="${live}"${ext}>Visit ${host}</a>` : '';
   const caption = [cap ? inline(cap) : '', note].filter(Boolean).join(' ');
   return `<figure${cls ? ` class="${cls}"` : ''}><a class="shot" href="${href}"${ext}><img src="${src}" alt="${esc(alt)}" loading="lazy"></a>${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
 }
@@ -218,29 +219,12 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ''}<meta property="og:t
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${image || ORIGIN + '/og/plumbline-studio.png'}">
 ${ICONS}
-${jsonld ? `<script type="application/ld+json">\n${JSON.stringify(jsonld, null, 1)}\n</script>\n` : ''}<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/tokens.css">
-<script src="/js/theme.js"></script>
-<link rel="stylesheet" href="/css/site.css">
-<link rel="stylesheet" href="/css/case-studies.css">
-<link rel="stylesheet" href="/css/finish.css">
-<link rel="stylesheet" href="/css/datum.css">
-<script src="/js/datum.js" defer></script>
+${jsonld ? `<script type="application/ld+json">\n${JSON.stringify(jsonld, null, 1)}\n</script>\n` : ''}${LOOK}
 </head>
 <body>
-<header class="top wide">
-  <a class="brand" href="/">Plumbline <b>Studio</b></a>
-  <a class="book" href="https://orchestrator.plumblinestudio.dev/">What's stuck?</a><button class="navbtn" type="button" aria-label="Menu" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('open');this.setAttribute('aria-expanded',t.classList.contains('open'))"><i></i><i></i><i></i></button><nav class="links" aria-label="Site"><a href="/products/">Products</a><a href="https://orchestrator.plumblinestudio.dev/">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/" aria-current="page">Proof</a><a href="/resources/">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a><span class="mode" role="group" aria-label="Look"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="light" aria-pressed="false">Light</button></span></nav>
-</header>`;
+${top('/case-studies/')}`;
 }
 
-const FOOT = `<footer>
-  <span class="bob" aria-hidden="true"></span>
-  <p class="tag">Build it true.</p>
-  <p>Plumbline Studio LLC · Roanoke, Virginia · <a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a> · <a href="/trust/">Trust</a></p>
-</footer>`;
 
 const CTA = `<section class="ctaband">
   <h2>Got a workflow like this?</h2>
@@ -303,7 +287,7 @@ function casePage(cs) {
   const hasTech = html.includes('data-version="technical"');
   const signoff = ownStudio(cs) ? 'My own studio' : cs.client_name ? `Named. Sign-off: ${cs.signoff_by}, ${fmtDate(cs.signoff_date)}` : 'Anonymized until the client signs off';
   const behind = listingOf(cs) === 'behind';
-  const home = behind ? ['Resources', '/resources/', '← All resources'] : ['Case studies', '/case-studies/', '← All case studies'];
+  const home = behind ? ['Resources', '/resources/', 'All resources'] : ['Case studies', '/case-studies/', 'All case studies'];
   const meta = [['Client', clientLabel(cs)], ['Role', cs.role], ['Landed', fmtDate(cs.date)], ['Stack', cs.stack]]
     .concat(cs.reaches ? [['Reaches', cs.reaches]] : []).concat([['Naming', signoff]]);
   const toc = [['the-story', 'The story']].concat([...html.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)].map((x) => [x[1], x[2].replace(/<[^>]+>/g, '')]));
@@ -312,8 +296,8 @@ function casePage(cs) {
       author: { '@type': 'Person', name: 'Kyle Knight', url: ORIGIN + '/#kyle' }, publisher: ORG, about: clientLabel(cs) },
     crumbs([['Home', ORIGIN + '/'], [home[0], ORIGIN + home[1]]].concat(cs.parent ? [[cs.parent.title, `${ORIGIN}/case-studies/${cs.parent.slug}/`]] : []).concat([[cs.title, url]])),
   ] } })}
-<main class="wrap case">
-  <div class="plumb" aria-hidden="true"><div class="line"></div><div class="bob"></div></div>
+<main class="case">
+<div class="masthead night"><div class="wrap">
   <a class="back" href="${home[1]}">${home[2]}</a>${cs.parent ? `
   <p class="back">Part of the series <a href="/case-studies/${cs.parent.slug}/">${esc(cs.parent.title)}</a></p>` : ''}
   <header class="case-head">
@@ -321,6 +305,8 @@ function casePage(cs) {
     <h1>${esc(cs.title)}</h1>
     <p class="lede">${esc(cs.summary)}</p>
 ${cs.solutions_line ? `    <p>${inline(cs.solutions_line)}</p>\n` : ''}  </header>
+</div></div>
+<div class="wrap">
 ${lead.show ? '' : ctxArt(cs.art)}${hasPlain && hasTech ? `  <div class="switch" role="group" aria-label="Choose a version">
     <span class="switch-label">Read it as</span>
     <button type="button" data-show="plain" aria-pressed="true">Plain-language</button>
@@ -335,6 +321,7 @@ ${html}
   </article>
 ${seriesBlock(cs) ? seriesBlock(cs) + '\n' : ''}  <p class="source">${esc(cs.source || '')} <a href="/content/case-studies/${cs.slug}.md">Get this case study as Markdown</a>.</p>
 ${CTA}
+</div>
 </main>
 ${FOOT}
 <script src="/case-studies/switch.js" defer></script>
@@ -432,14 +419,16 @@ function indexPage(pub) {
   const proof = cardsFor(pub.filter((cs) => listingOf(cs) === 'proof'));
   const method = cardsFor(pub.filter((cs) => listingOf(cs) === 'method'));
   const [first, ...rest] = proof;
-  return `${head({ title: 'Case studies: business tools built and handed over · Plumbline Studio', description: 'Each card is one wall a client hit, the tool I built for it, and the kind of client it was for.', canonical: `${ORIGIN}/case-studies/`, jsonld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: 'Proof', url: `${ORIGIN}/case-studies/`, publisher: ORG }, crumbs([['Home', ORIGIN + '/'], ['Case studies', `${ORIGIN}/case-studies/`]])] } }).replace('<link rel="stylesheet" href="/css/datum.css">\n', '<link rel="stylesheet" href="/css/datum.css">\n<link rel="stylesheet" href="/css/proof.css">\n')}
-<main class="wrap proof-page">
-  <div class="plumb" aria-hidden="true"><div class="line"></div><div class="bob"></div></div>
-  <header class="proof-head">
+  return `${head({ title: 'Case studies: business tools built and handed over · Plumbline Studio', description: 'Each card is one wall a client hit, the tool I built for it, and the kind of client it was for.', canonical: `${ORIGIN}/case-studies/`, jsonld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: 'Proof', url: `${ORIGIN}/case-studies/`, publisher: ORG }, crumbs([['Home', ORIGIN + '/'], ['Case studies', `${ORIGIN}/case-studies/`]])] } })}
+<main class="proof-page">
+<div class="masthead night">
+  <header class="hero wrap">
     <p class="kicker">Proof</p>
     <h1>Proof: the tool, the wall it fixed, and who it was for</h1>
     <p class="lede">Some walls are not about people. A tool is missing. Each story here is one wall, the tool I built for it, and the kind of client it was for. <a href="/products/">See every wall and tool on the Products page.</a></p>
   </header>
+</div>
+<div class="wrap">
 ${first ? leadCase(first) : ''}
 ${rest.length ? `  <section class="more-cases">
     <p class="kicker">More walls, more tools</p>
@@ -463,6 +452,7 @@ ${method.map((c) => card(c, 3)).join('\n')}
       <p>Advise a business that hits this wall? <a href="/products/#intro">Get the two-minute intro note.</a></p>
     </div>
   </section>
+</div>
 </main>
 ${FOOT}
 </body>

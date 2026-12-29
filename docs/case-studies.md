@@ -14,7 +14,8 @@ this shape can drive `/case-studies`.
 | `storefront/content/case-studies/<slug>.md` | One case study. The file name is the slug and the URL: `/case-studies/<slug>/`. Served as-is, so the Markdown is also the "get the file" download. |
 | `storefront/case-studies/<slug>/img/` | Its screenshots. |
 | `storefront/case-studies/` (generated) | The list page and one page per case study, written by the build. Never edit these by hand. |
-| `storefront/css/tokens.css` | Every colour and font the pages use. Site A swaps these for the plum tokens from `plumbline-template`. |
+| `storefront/css/look.css` | The whole look, one file for every page: colours, type and each part of a page. |
+| `scripts/frame.mjs` | The bar at the top, the foot and the links in `<head>`, written once. Run `node scripts/frame.mjs` after a change to put it on the pages written by hand. |
 | `scripts/build-case-studies.mjs` | The build. `node scripts/build-case-studies.mjs` writes; `--check` fails if anything is out of date. CI runs `--check`. |
 
 The build also fills the blocks between `case-studies:start` and `case-studies:end` markers in `index.html`
