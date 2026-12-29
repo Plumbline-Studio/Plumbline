@@ -106,12 +106,15 @@ nav.links .signin { margin-left: 10px; padding-left: 22px; border-left: 1px soli
 .home .hero > * { max-width: 37rem; }
 .home .hero h1 { max-width: 10.5em; font-size: clamp(2.65rem, 5.3vw, 4.7rem); }
 .home .hero h1 em { display: block; }
-.sphere { position: absolute; inset: 0; z-index: -1; background: url(/img/look/sphere.webp) right -40px top 40% / auto 88% no-repeat; mix-blend-mode: lighten; }
-.sphere.drawn { background: none; mix-blend-mode: normal; }
+.sphere { --sx: 76vw; --sy: 340px; --sr: 145px; position: absolute; inset: 0; z-index: -1; overflow: hidden; mix-blend-mode: lighten; }
+/* where a browser can't draw it, a still picture of it takes the same place and size */
+.sphere::before { content: ""; position: absolute; left: calc(var(--sx) - 2.58 * var(--sr)); top: calc(var(--sy) - 1.7 * var(--sr)); width: calc(5.157 * var(--sr)); height: calc(3.41 * var(--sr)); background: url(/img/look/sphere.webp) 0 0 / 100% 100%; -webkit-mask: linear-gradient(90deg, #0000, #000 24%, #000 76%, #0000); mask: linear-gradient(90deg, #0000, #000 24%, #000 76%, #0000); }
+.sphere.drawn { mix-blend-mode: normal; }
+.sphere.drawn::before { display: none; }
 .sphere canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.sphere i { position: absolute; left: var(--sx, 76%); width: 1px; background: linear-gradient(#e7c58c00, #e7c58cb3); }
-.sphere .fall { top: 0; height: calc(var(--sy, 44%) - var(--sr, 140px)); }
-.sphere .rest { top: calc(var(--sy, 44%) + var(--sr, 140px)); height: 58px; background: linear-gradient(#e7c58cb3, #e7c58c); }
+.sphere i { position: absolute; left: var(--sx); width: 1px; background: linear-gradient(#e7c58c00, #e7c58cb3); }
+.sphere .fall { top: 0; height: calc(var(--sy) - var(--sr)); }
+.sphere .rest { top: calc(var(--sy) + var(--sr)); height: 58px; background: linear-gradient(#e7c58cb3, #e7c58c); }
 .sphere .rest::after { content: ""; position: absolute; left: -6px; bottom: -15px; width: 13px; height: 17px; background: var(--gold); clip-path: polygon(50% 100%, 0 28%, 26% 0, 74% 0, 100% 28%); }
 .start { padding-bottom: clamp(28px, 3.4vw, 46px); }
 .prompt { display: flex; align-items: center; gap: 12px; padding: 9px 9px 9px 24px; border: 1px solid #ffffff6b; border-radius: 22px; background: #2a1d32e6; box-shadow: 0 30px 70px -34px #000; transition: border-color .18s; }
