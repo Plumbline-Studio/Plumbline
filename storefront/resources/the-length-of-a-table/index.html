@@ -78,24 +78,22 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/tokens.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <script src="/js/theme.js"></script>
-<link rel="stylesheet" href="/css/site.css">
-<link rel="stylesheet" href="/css/case-studies.css">
-<link rel="stylesheet" href="/css/resources.css">
-<link rel="stylesheet" href="/css/finish.css">
-<link rel="stylesheet" href="/css/datum.css">
-<script src="/js/datum.js" defer></script>
+<link rel="stylesheet" href="/css/look.css">
 </head>
 <body>
-<header class="top wide">
-  <a class="brand" href="/">Plumbline <b>Studio</b></a>
-  <a class="book" href="https://orchestrator.plumblinestudio.dev/">What's stuck?</a><button class="navbtn" type="button" aria-label="Menu" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('open');this.setAttribute('aria-expanded',t.classList.contains('open'))"><i></i><i></i><i></i></button><nav class="links" aria-label="Site"><a href="/products/">Products</a><a href="https://orchestrator.plumblinestudio.dev/">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/">Proof</a><a href="/resources/" aria-current="page">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a><span class="mode" role="group" aria-label="Look"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="light" aria-pressed="false">Light</button></span></nav>
+<header class="top night">
+  <div class="bar">
+    <a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5l6.4 7.5-6.4 7.5L5.6 12z"/></svg>Plumbline Studio</a>
+    <nav class="links" id="menu" aria-label="Site"><a href="/products/">Products</a><a href="/partners/">How we work</a><a href="/case-studies/">Proof</a><a href="/about/">About</a><a href="/resources/" aria-current="page">Resources</a><a class="signin" href="https://clients.plumblinestudio.dev/">Sign in</a></nav>
+    <a class="act" href="https://orchestrator.plumblinestudio.dev/">What's stuck?</a>
+    <button class="navbtn" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('open');this.setAttribute('aria-expanded',t.classList.contains('open'))"><i></i><i></i></button>
+  </div>
 </header>
-<main class="wrap case article">
-  <div class="plumb" aria-hidden="true"><div class="line"></div><div class="bob"></div></div>
-  <a class="back" href="/resources/">← All resources</a>
+<main class="case article">
+<div class="masthead night"><div class="wrap">
+  <a class="back" href="/resources/">All resources</a>
   <header class="case-head">
     <p class="eyebrow">Founder essay · Dec 27, 2026</p>
     <h1>The Length of a Table</h1>
@@ -103,6 +101,8 @@
     <p class="byline">By Kyle Knight | Founder, Plumbline Studio · <a href="/resources/the-length-of-a-table/the-length-of-a-table.pdf" download>PDF</a></p>
     <span class="pills"><span class="pill">Philosophy</span><span class="pill">Founder essay</span></span>
   </header>
+</div></div>
+<div class="wrap">
   <figure class="ctx-art long-table"><img src="/img/context/long-table-1200.webp" srcset="/img/context/long-table-700.webp 700w, /img/context/long-table-1200.webp 1200w" sizes="(min-width: 820px) 760px, 100vw" width="1200" height="800" alt="One oak table stretches from a solitary reader in a college library to a family and guests sharing Shabbat dinner. A brass plumb bob hangs midway." loading="lazy" decoding="async"></figure>
   <div class="share" aria-label="Share this article">
     <span class="share-label">Share this essay</span>
@@ -166,7 +166,7 @@
       <span class="kicker">The companion essay</span>
       <h2>The Business of Becoming Unnecessary</h2>
       <p>A business should reward its owner for creating durable value, not for remaining indispensable. On ownership, automation, and building toward freedom.</p>
-      <span class="essay-more">Read the essay →</span>
+      <span class="essay-more">Read the essay</span>
     </span>
   </a>
   </section>
@@ -175,11 +175,16 @@
   <h2>Want this in your own shop?</h2>
   <a class="cta" href="https://calendly.com/plumblinestudio/30min">Book the free 30-minute scoping call</a>
 </section>
+</div>
 </main>
-<footer>
-  <span class="bob" aria-hidden="true"></span>
-  <p class="tag">Build it true.</p>
-  <p>Plumbline Studio LLC · Roanoke, Virginia · <a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a> · <a href="/resources/feed.xml">RSS</a> · <a href="/trust/">Trust</a></p>
+<footer class="foot night">
+  <div class="wrap">
+    <div class="foot-mark"><p class="tagline">Build it true.</p><p>Plumbline Studio LLC<br>Roanoke, Virginia<br><a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a></p><p>In the Roanoke area? <a href="/owners/#roanoke">We can meet in person.</a></p></div>
+    <div><h2>Work</h2><ul><li><a href="/products/">Products</a></li><li><a href="/case-studies/">Proof</a></li><li><a href="/how-a-build-runs/">How a build runs</a></li><li><a href="/owners/">Own a business?</a></li></ul></div>
+    <div><h2>Studio</h2><ul><li><a href="/about/">Meet Kyle</a></li><li><a href="/partners/">How we work</a></li><li><a href="/resources/">Resources</a></li><li><a href="/trust/">Trust</a></li></ul></div>
+    <div><h2>Start</h2><ul><li><a href="https://orchestrator.plumblinestudio.dev/">The Orchestrator</a></li><li><a href="https://calendly.com/plumblinestudio/30min">Book 30 minutes</a></li><li><a href="https://clients.plumblinestudio.dev/">Client sign in</a></li></ul></div>
+    <div class="foot-end"><span class="mode" role="group" aria-label="Look"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="light" aria-pressed="false">Light</button></span><button type="button" class="quiet-btn" aria-pressed="false">Quiet Mode</button><a href="/trust/#privacy">Privacy</a><a href="/resources/feed.xml">RSS</a></div>
+  </div>
 </footer>
 <script src="/resources/share.js" defer></script>
 </body>

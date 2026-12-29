@@ -76,23 +76,22 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/tokens.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <script src="/js/theme.js"></script>
-<link rel="stylesheet" href="/css/site.css">
-<link rel="stylesheet" href="/css/case-studies.css">
-<link rel="stylesheet" href="/css/finish.css">
-<link rel="stylesheet" href="/css/datum.css">
-<script src="/js/datum.js" defer></script>
+<link rel="stylesheet" href="/css/look.css">
 </head>
 <body>
-<header class="top wide">
-  <a class="brand" href="/">Plumbline <b>Studio</b></a>
-  <a class="book" href="https://orchestrator.plumblinestudio.dev/">What's stuck?</a><button class="navbtn" type="button" aria-label="Menu" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('open');this.setAttribute('aria-expanded',t.classList.contains('open'))"><i></i><i></i><i></i></button><nav class="links" aria-label="Site"><a href="/products/">Products</a><a href="https://orchestrator.plumblinestudio.dev/">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/" aria-current="page">Proof</a><a href="/resources/">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a><span class="mode" role="group" aria-label="Look"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="light" aria-pressed="false">Light</button></span></nav>
+<header class="top night">
+  <div class="bar">
+    <a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5l6.4 7.5-6.4 7.5L5.6 12z"/></svg>Plumbline Studio</a>
+    <nav class="links" id="menu" aria-label="Site"><a href="/products/">Products</a><a href="/partners/">How we work</a><a href="/case-studies/" aria-current="page">Proof</a><a href="/about/">About</a><a href="/resources/">Resources</a><a class="signin" href="https://clients.plumblinestudio.dev/">Sign in</a></nav>
+    <a class="act" href="https://orchestrator.plumblinestudio.dev/">What's stuck?</a>
+    <button class="navbtn" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('open');this.setAttribute('aria-expanded',t.classList.contains('open'))"><i></i><i></i></button>
+  </div>
 </header>
-<main class="wrap case">
-  <div class="plumb" aria-hidden="true"><div class="line"></div><div class="bob"></div></div>
-  <a class="back" href="/case-studies/">← All case studies</a>
+<main class="case">
+<div class="masthead night"><div class="wrap">
+  <a class="back" href="/case-studies/">All case studies</a>
   <p class="back">Part of the series <a href="/case-studies/renaissance/">Two websites and the admin backend staff build on</a></p>
   <header class="case-head">
     <p class="eyebrow">Renaissance Contract Lighting &amp; Furnishings, a custom lighting and furniture maker</p>
@@ -100,13 +99,15 @@
     <p class="lede">Every change to the old site needed a developer. Now staff add and change 2,400 products and 210 projects themselves. A 13-page handbook shows them how. It was built so they would not need me.</p>
     <p>This is the <a href="/products/#playbook">Role Playbook</a> on the Products page.</p>
   </header>
+</div></div>
+<div class="wrap">
   <div class="switch" role="group" aria-label="Choose a version">
     <span class="switch-label">Read it as</span>
     <button type="button" data-show="plain" aria-pressed="true">Plain-language</button>
     <button type="button" data-show="technical" aria-pressed="false">Technical</button>
   </div>
   <div class="glance" aria-label="At a glance"><div class="fact"><b>323</b><span>commits, March 30 to August 21, 2026</span></div><div class="fact"><b>2,640</b><span>URLs in the live sitemap</span></div><div class="fact"><b>210</b><span>installation pages in the live sitemap</span></div></div>
-  <figure class="lead-shot"><a class="shot" href="https://www.rclfinc.com/" target="_blank" rel="noopener"><img src="/case-studies/renaissance-hospitality/img/pendants.jpg" alt="" loading="lazy"></a><figcaption>A category page: pendants, under ceiling fixtures. <a href="https://www.rclfinc.com/" target="_blank" rel="noopener">Visit rclfinc.com ↗</a></figcaption></figure>
+  <figure class="lead-shot"><a class="shot" href="https://www.rclfinc.com/" target="_blank" rel="noopener"><img src="/case-studies/renaissance-hospitality/img/pendants.jpg" alt="" loading="lazy"></a><figcaption>A category page: pendants, under ceiling fixtures. <a href="https://www.rclfinc.com/" target="_blank" rel="noopener">Visit rclfinc.com</a></figcaption></figure>
   <dl class="meta"><div><dt>Client</dt><dd>Renaissance Contract Lighting &amp; Furnishings, a custom lighting and furniture maker</dd></div><div><dt>Role</dt><dd>Lead developer (in-house, as an employee)</dd></div><div><dt>Landed</dt><dd>Aug 21, 2026</dd></div><div><dt>Stack</dt><dd>Next.js · Sanity · Vercel</dd></div><div><dt>Reaches</dt><dd>Hotel, restaurant and hospitality designers</dd></div><div><dt>Naming</dt><dd>Named. Sign-off: Kyle Knight, studio decision (no written OK from the company), Nov 15, 2026</dd></div></dl>
   <nav class="toc" aria-label="On this page"><span>On this page</span><a href="#the-story">The story</a><a href="#the-blueprint">The blueprint</a><a href="#what-it-looks-like">What it looks like</a></nav>
   <article class="body" id="the-story" data-current="plain">
@@ -146,7 +147,7 @@
 <p>No blueprint: this work predates them. The handover notes record what was finished and what was left, above.</p>
 <h2 id="what-it-looks-like">What it looks like</h2>
 <hr class="rule">
-<figure><a class="shot" href="https://www.rclfinc.com/" target="_blank" rel="noopener"><img src="/case-studies/renaissance-hospitality/img/finishes.jpg" alt="Finishes" loading="lazy"></a><figcaption>The finishes library: powder coats, leafing and decorative acrylics. <a href="https://www.rclfinc.com/" target="_blank" rel="noopener">Visit rclfinc.com ↗</a></figcaption></figure>
+<figure><a class="shot" href="https://www.rclfinc.com/" target="_blank" rel="noopener"><img src="/case-studies/renaissance-hospitality/img/finishes.jpg" alt="Finishes" loading="lazy"></a><figcaption>The finishes library: powder coats, leafing and decorative acrylics. <a href="https://www.rclfinc.com/" target="_blank" rel="noopener">Visit rclfinc.com</a></figcaption></figure>
   </article>
   <section class="series"><h2>The rest of the series</h2><hr class="rule"><p>Part of <a href="/case-studies/renaissance/">Two websites and the admin backend staff build on</a>.</p><div class="parts"><a class="part" href="/case-studies/renaissance-site-furnishings/"><b>Spec Catalog: buyers pick from what the maker really makes</b><span>Buyers asked for things the shop does not make. Now 262 outdoor models sit in 13 groups, each with a spec sheet a buyer can print. A landscape architect can choose without a phone call.</span></a><a class="part" href="/case-studies/renaissance-content-system/"><b>One Record: a product sold under two brands is edited once</b><span>The same products were typed into two websites. Now each product is one record in the admin backend. Staff change it once, and both sites show it. 99.7% of old photos were matched to the right project.</span></a></div></section>
   <p class="source">Facts from the renaissance-hospitality repo (now owned by the company), its handoff notes and the live site, checked November 15, 2026. &quot;Unknown&quot; means none of them shows it. <a href="/content/case-studies/renaissance-hospitality.md">Get this case study as Markdown</a>.</p>
@@ -155,11 +156,16 @@
   <a class="cta" href="https://calendly.com/plumblinestudio/30min">Book the free 30-minute scoping call</a>
   <p>Advise a business that hits this wall? <a href="/products/#intro">Get the two-minute intro note.</a></p>
 </section>
+</div>
 </main>
-<footer>
-  <span class="bob" aria-hidden="true"></span>
-  <p class="tag">Build it true.</p>
-  <p>Plumbline Studio LLC · Roanoke, Virginia · <a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a> · <a href="/trust/">Trust</a></p>
+<footer class="foot night">
+  <div class="wrap">
+    <div class="foot-mark"><p class="tagline">Build it true.</p><p>Plumbline Studio LLC<br>Roanoke, Virginia<br><a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a></p><p>In the Roanoke area? <a href="/owners/#roanoke">We can meet in person.</a></p></div>
+    <div><h2>Work</h2><ul><li><a href="/products/">Products</a></li><li><a href="/case-studies/">Proof</a></li><li><a href="/how-a-build-runs/">How a build runs</a></li><li><a href="/owners/">Own a business?</a></li></ul></div>
+    <div><h2>Studio</h2><ul><li><a href="/about/">Meet Kyle</a></li><li><a href="/partners/">How we work</a></li><li><a href="/resources/">Resources</a></li><li><a href="/trust/">Trust</a></li></ul></div>
+    <div><h2>Start</h2><ul><li><a href="https://orchestrator.plumblinestudio.dev/">The Orchestrator</a></li><li><a href="https://calendly.com/plumblinestudio/30min">Book 30 minutes</a></li><li><a href="https://clients.plumblinestudio.dev/">Client sign in</a></li></ul></div>
+    <div class="foot-end"><span class="mode" role="group" aria-label="Look"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="light" aria-pressed="false">Light</button></span><button type="button" class="quiet-btn" aria-pressed="false">Quiet Mode</button><a href="/trust/#privacy">Privacy</a><a href="/resources/feed.xml">RSS</a></div>
+  </div>
 </footer>
 <script src="/case-studies/switch.js" defer></script>
 </body>

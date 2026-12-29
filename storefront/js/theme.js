@@ -1,34 +1,31 @@
-/* Dark or light look (Kyle, Dec 5). Dark is the default.
+/* Dark or light, and Quiet Mode (Kyle, Dec 5). Dark is the default.
    Loaded in <head> before the page draws, so the chosen look shows with no flash.
-   ?t=light or ?t=dark previews a look without saving it. */
+   ?t=light or ?t=dark, and ?q=1 or ?q=0, preview a look without saving it. */
 (function () {
-  var root = document.documentElement, saved = null, asked = null;
-  try { asked = new URLSearchParams(location.search).get('t'); saved = localStorage.getItem('pl-theme'); } catch (e) {}
-  var t = asked || saved;
+  var root = document.documentElement, asked = null, keep = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
+  var kept = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  try { asked = new URLSearchParams(location.search); } catch (e) {}
+  var t = (asked && asked.get('t')) || kept('pl-theme'), q = (asked && asked.get('q')) || kept('pl-quiet');
   if (t === 'light' || t === 'dark') root.setAttribute('data-theme', t);
-  // Quiet Mode (Kyle, Dec 5): a plain background and no bending glass. ?q=1 or ?q=0 previews it.
-  var q = null;
-  try { q = new URLSearchParams(location.search).get('q') || localStorage.getItem('pl-quiet'); } catch (e) {}
   if (q === '1') root.setAttribute('data-quiet', '');
-  try {
-    if (matchMedia('(prefers-reduced-transparency: reduce)').matches || matchMedia('(prefers-contrast: more)').matches) root.setAttribute('data-solid', '');
-  } catch (e) {}
 
-  function current() { return root.getAttribute('data-theme') === 'light' ? 'light' : 'dark'; }
   function sync() {
-    var cur = current();
-    var btns = document.querySelectorAll('.mode button[data-t]');
-    for (var i = 0; i < btns.length; i++) btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-t') === cur ? 'true' : 'false');
-    var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', cur === 'light' ? '#f2e8ed' : '#1d1325');
+    var cur = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark', i;
+    var looks = document.querySelectorAll('.mode button[data-t]'), quiet = document.querySelectorAll('.quiet-btn');
+    for (i = 0; i < looks.length; i++) looks[i].setAttribute('aria-pressed', String(looks[i].getAttribute('data-t') === cur));
+    for (i = 0; i < quiet.length; i++) quiet[i].setAttribute('aria-pressed', String(root.hasAttribute('data-quiet')));
   }
   document.addEventListener('click', function (e) {
-    var b = e.target && e.target.closest ? e.target.closest('.mode button[data-t]') : null;
-    if (!b) return;
-    var t = b.getAttribute('data-t');
-    root.setAttribute('data-theme', t);
-    try { localStorage.setItem('pl-theme', t); } catch (err) {}
+    var look = e.target.closest && e.target.closest('.mode button[data-t]'), quiet = e.target.closest && e.target.closest('.quiet-btn');
+    if (look) { root.setAttribute('data-theme', look.getAttribute('data-t')); keep('pl-theme', look.getAttribute('data-t')); }
+    else if (quiet) { root.toggleAttribute('data-quiet'); keep('pl-quiet', root.hasAttribute('data-quiet') ? '1' : '0'); document.dispatchEvent(new Event('plumbline:quiet')); }
+    else return;
     sync();
+  });
+  // The menu on a phone closes with Escape.
+  document.addEventListener('keydown', function (e) {
+    var open = e.key === 'Escape' && document.querySelector('.top.open'); if (!open) return;
+    open.classList.remove('open'); var b = open.querySelector('.navbtn'); b.setAttribute('aria-expanded', 'false'); b.focus();
   });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sync); else sync();
 })();

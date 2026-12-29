@@ -75,23 +75,22 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/tokens.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <script src="/js/theme.js"></script>
-<link rel="stylesheet" href="/css/site.css">
-<link rel="stylesheet" href="/css/case-studies.css">
-<link rel="stylesheet" href="/css/finish.css">
-<link rel="stylesheet" href="/css/datum.css">
-<script src="/js/datum.js" defer></script>
+<link rel="stylesheet" href="/css/look.css">
 </head>
 <body>
-<header class="top wide">
-  <a class="brand" href="/">Plumbline <b>Studio</b></a>
-  <a class="book" href="https://orchestrator.plumblinestudio.dev/">What's stuck?</a><button class="navbtn" type="button" aria-label="Menu" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('open');this.setAttribute('aria-expanded',t.classList.contains('open'))"><i></i><i></i><i></i></button><nav class="links" aria-label="Site"><a href="/products/">Products</a><a href="https://orchestrator.plumblinestudio.dev/">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/" aria-current="page">Proof</a><a href="/resources/">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a><span class="mode" role="group" aria-label="Look"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="light" aria-pressed="false">Light</button></span></nav>
+<header class="top night">
+  <div class="bar">
+    <a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5l6.4 7.5-6.4 7.5L5.6 12z"/></svg>Plumbline Studio</a>
+    <nav class="links" id="menu" aria-label="Site"><a href="/products/">Products</a><a href="/partners/">How we work</a><a href="/case-studies/" aria-current="page">Proof</a><a href="/about/">About</a><a href="/resources/">Resources</a><a class="signin" href="https://clients.plumblinestudio.dev/">Sign in</a></nav>
+    <a class="act" href="https://orchestrator.plumblinestudio.dev/">What's stuck?</a>
+    <button class="navbtn" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('open');this.setAttribute('aria-expanded',t.classList.contains('open'))"><i></i><i></i></button>
+  </div>
 </header>
-<main class="wrap case">
-  <div class="plumb" aria-hidden="true"><div class="line"></div><div class="bob"></div></div>
-  <a class="back" href="/case-studies/">← All case studies</a>
+<main class="case">
+<div class="masthead night"><div class="wrap">
+  <a class="back" href="/case-studies/">All case studies</a>
   <p class="back">Part of the series <a href="/case-studies/studio-operating-system/">The studio's own operating system</a></p>
   <header class="case-head">
     <p class="eyebrow">My own studio</p>
@@ -99,6 +98,8 @@
     <p class="lede">Before I build, your client and I write down what done means. Nothing is sent in their name without a person pressing the button. Every change is checked the same way.</p>
     <p><a href="/how-a-build-runs/">See how a job goes, start to finish</a>.</p>
   </header>
+</div></div>
+<div class="wrap">
   <div class="switch" role="group" aria-label="Choose a version">
     <span class="switch-label">Read it as</span>
     <button type="button" data-show="plain" aria-pressed="true">Plain-language</button>
@@ -155,11 +156,16 @@
   <a class="cta" href="https://calendly.com/plumblinestudio/30min">Book the free 30-minute scoping call</a>
   <p>Advise a business that hits this wall? <a href="/products/#intro">Get the two-minute intro note.</a></p>
 </section>
+</div>
 </main>
-<footer>
-  <span class="bob" aria-hidden="true"></span>
-  <p class="tag">Build it true.</p>
-  <p>Plumbline Studio LLC · Roanoke, Virginia · <a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a> · <a href="/trust/">Trust</a></p>
+<footer class="foot night">
+  <div class="wrap">
+    <div class="foot-mark"><p class="tagline">Build it true.</p><p>Plumbline Studio LLC<br>Roanoke, Virginia<br><a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a></p><p>In the Roanoke area? <a href="/owners/#roanoke">We can meet in person.</a></p></div>
+    <div><h2>Work</h2><ul><li><a href="/products/">Products</a></li><li><a href="/case-studies/">Proof</a></li><li><a href="/how-a-build-runs/">How a build runs</a></li><li><a href="/owners/">Own a business?</a></li></ul></div>
+    <div><h2>Studio</h2><ul><li><a href="/about/">Meet Kyle</a></li><li><a href="/partners/">How we work</a></li><li><a href="/resources/">Resources</a></li><li><a href="/trust/">Trust</a></li></ul></div>
+    <div><h2>Start</h2><ul><li><a href="https://orchestrator.plumblinestudio.dev/">The Orchestrator</a></li><li><a href="https://calendly.com/plumblinestudio/30min">Book 30 minutes</a></li><li><a href="https://clients.plumblinestudio.dev/">Client sign in</a></li></ul></div>
+    <div class="foot-end"><span class="mode" role="group" aria-label="Look"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="light" aria-pressed="false">Light</button></span><button type="button" class="quiet-btn" aria-pressed="false">Quiet Mode</button><a href="/trust/#privacy">Privacy</a><a href="/resources/feed.xml">RSS</a></div>
+  </div>
 </footer>
 <script src="/case-studies/switch.js" defer></script>
 </body>

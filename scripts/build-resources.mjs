@@ -13,6 +13,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { FOOT, framePages, LOOK, top } from './frame.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SITE = path.join(ROOT, 'storefront');
@@ -21,6 +22,7 @@ const OUT = path.join(SITE, 'resources');
 const ORIGIN = 'https://plumblinestudio.dev';
 const EXAMPLES = 'https://github.com/Plumbline-Studio/clean-code-examples';
 const CHECK = process.argv.includes('--check');
+const unframed = framePages(CHECK);
 
 const VISIBILITY = ['public', 'unlisted'];
 const REQUIRED = ['title', 'summary', 'date', 'visibility'];
@@ -205,30 +207,12 @@ ${icons}
 <script type="application/ld+json">
 ${JSON.stringify(jsonld, null, 1)}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/tokens.css">
-<script src="/js/theme.js"></script>
-<link rel="stylesheet" href="/css/site.css">
-<link rel="stylesheet" href="/css/case-studies.css">
-<link rel="stylesheet" href="/css/resources.css">
-<link rel="stylesheet" href="/css/finish.css">
-<link rel="stylesheet" href="/css/datum.css">
-<script src="/js/datum.js" defer></script>
+${LOOK}
 </head>
 <body>
-<header class="top wide">
-  <a class="brand" href="/">Plumbline <b>Studio</b></a>
-  <a class="book" href="https://orchestrator.plumblinestudio.dev/">What's stuck?</a><button class="navbtn" type="button" aria-label="Menu" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('open');this.setAttribute('aria-expanded',t.classList.contains('open'))"><i></i><i></i><i></i></button><nav class="links" aria-label="Site"><a href="/products/">Products</a><a href="https://orchestrator.plumblinestudio.dev/">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/">Proof</a><a href="/resources/" aria-current="page">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a><span class="mode" role="group" aria-label="Look"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="light" aria-pressed="false">Light</button></span></nav>
-</header>`;
+${top('/resources/')}`;
 }
 
-const FOOT = `<footer>
-  <span class="bob" aria-hidden="true"></span>
-  <p class="tag">Build it true.</p>
-  <p>Plumbline Studio LLC · Roanoke, Virginia · <a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a> · <a href="/resources/feed.xml">RSS</a> · <a href="/trust/">Trust</a></p>
-</footer>`;
 
 const CTA = `<section class="ctaband">
   <h2>Want this in your own shop?</h2>
@@ -256,15 +240,17 @@ ${a.run ? `    <pre class="code"><code>${esc(a.run)}</code></pre>\n` : ''}    <a
       author: { '@type': 'Person', name: 'Kyle Knight', url: ORIGIN + '/#kyle' }, publisher: ORG },
     crumbs([['Home', ORIGIN + '/'], ['Resources', ORIGIN + '/resources/'], [a.title, url]]),
   ] } })}
-<main class="wrap case article">
-  <div class="plumb" aria-hidden="true"><div class="line"></div><div class="bob"></div></div>
-  <a class="back" href="/resources/">← All resources</a>
+<main class="case article">
+<div class="masthead night"><div class="wrap">
+  <a class="back" href="/resources/">All resources</a>
   <header class="case-head">
     <p class="eyebrow">${a.kind ? esc(a.kind) : 'Resources'} · ${fmtDate(a.date)}</p>
     <h1>${esc(a.title)}</h1>
     <p class="lede">${esc(a.deck || a.summary)}</p>${a.byline ? `\n    <p class="byline">${esc(a.byline)}${a.pdf ? ` · <a href="${a.pdf}" download>PDF</a>` : ''}</p>` : ''}
     ${tags ? `<span class="pills">${tags}</span>` : ''}
   </header>
+</div></div>
+<div class="wrap">
 ${ctxArt(a.art, a.art_alt)}  ${shareBar(a, url)}
   <article class="body">
 ${html}
@@ -273,6 +259,7 @@ ${run}${pdfBox}
   ${shareBar(a, url)}
 ${a.companion ? `  <section class="companion" aria-label="The companion essay">\n${essayCard(bySlug.get(a.companion), 'The companion essay')}\n  </section>\n` : ''}  <p class="source"><a href="/content/resources/${a.slug}.md">Get this article as Markdown</a>.</p>
 ${CTA}
+</div>
 </main>
 ${FOOT}
 <script src="/resources/share.js" defer></script>
@@ -301,7 +288,7 @@ ${a.art ? `    <img class="${esc(a.art)}" src="/img/context/${esc(a.art)}-700.we
       <span class="kicker">${esc(kicker || a.kind || 'Start with this')}</span>
       <h2>${esc(a.title)}</h2>
       <p>${esc(a.summary)}</p>
-      <span class="essay-more">Read the essay →</span>
+      <span class="essay-more">Read the essay</span>
     </span>
   </a>`;
 function indexPage(all) {
@@ -327,18 +314,20 @@ ${COMING.map(([t, s]) => `      <li><b>${esc(t)}</b><span>${esc(s)}</span></li>`
     <p class="muted-note">Want to know when the first one is out? <a href="/resources/feed.xml">Follow the RSS feed</a>, or watch the <a href="${EXAMPLES}">examples on GitHub</a>.</p>
   </section>`;
   return `${head({ title: 'Resources · Plumbline Studio', description: 'Short, plain articles on how we build software you can trust, and on the tools our partners use. Some come with a small example you can run.', canonical: `${ORIGIN}/resources/`, type: 'website', jsonld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: 'Resources', url: `${ORIGIN}/resources/`, publisher: ORG }, crumbs([['Home', ORIGIN + '/'], ['Resources', `${ORIGIN}/resources/`]])] } })}
-<main class="wide index">
-  <div class="plumb" aria-hidden="true"><div class="line"></div><div class="bob"></div></div>
-  <header class="index-head">
-    <p class="eyebrow">Resources</p>
+<main class="index">
+<div class="masthead night">
+  <header class="hero wrap">
+    <p class="kicker">Resources</p>
     <h1>How we build it true</h1>
     <p class="lede">Short, plain articles on how we build software you can trust, and on the tools our partners use. When an article has code, it comes with a small example you can run yourself.</p>
   </header>
+</div>
+<div class="wrap">
 ${feat.length ? `  <section class="featured${feat.length > 1 ? ' pair' : ''}" aria-label="Why Plumbline exists">
 ${feat.map((a) => essayCard(a)).join('\n')}
   </section>
 ` : ctxArt('shelf')}${list.length ? `  <div class="grid">\n${cards}\n  </div>` : empty}
-${behind.length ? `  <section class="index-head" id="behind-the-work" style="margin-top:var(--s7, 56px)">
+${behind.length ? `  <section class="index-head" id="behind-the-work">
     <h2>Behind the work</h2>
     <p>How my own studio runs. This is not client work. Some of it is still being built, and each page shows where it stands.</p>
   </section>
@@ -352,6 +341,7 @@ ${behind.map((c) => `  <a class="card" href="/case-studies/${c.slug}/">
   </a>`).join('\n')}
   </div>` : ''}
 ${CTA}
+</div>
 </main>
 ${FOOT}
 </body>
@@ -435,5 +425,6 @@ for (const file of stale) {
   if (CHECK) console.error(`stale resources folder with no content: ${path.relative(ROOT, file)}`);
   else fs.rmSync(file, { recursive: true });
 }
+if (CHECK && unframed.length) { console.error(`pages wearing an old frame: ${unframed.join(', ')}. Run: node scripts/frame.mjs`); process.exit(1); }
 if (CHECK && drift) { console.error('Run: node scripts/build-resources.mjs'); process.exit(1); }
 console.log(`resources: ${all.length} built (${pub.length} public, ${all.length - pub.length} unlisted)${CHECK ? ', all up to date' : `, ${drift} file(s) written`}`);

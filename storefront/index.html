@@ -21,14 +21,9 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="#2c1f33">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/tokens.css">
-<script src="/js/theme.js"></script>
-<link rel="stylesheet" href="/css/site.css">
 <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
 <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+<script src="/js/sphere.js" defer></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -68,65 +63,58 @@
  ]
 }
 </script>
-<style>
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto;} *{transition:none!important;} }
-  body{margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 var(--f-body); -webkit-font-smoothing:antialiased;}
-  a{color:var(--accent-bright);}
-  :focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
-  .wrap{max-width:var(--col-text); margin:0 auto; padding-inline:24px;}
-  .wide{max-width:var(--col-wide); margin:0 auto; padding-inline:24px;}
-  p{max-width:var(--measure);}
-  header.hero{padding-bottom:var(--s6);}
-  h1{font:500 clamp(2.2rem,7vw,3.4rem)/1.12 var(--f-display); margin:0 0 var(--s5); text-wrap:balance;}
-  .lede{font-size:1.13rem; color:var(--muted); margin:0 0 var(--s5); text-wrap:pretty;}
-  .btns{display:flex; flex-wrap:wrap; gap:var(--s3);}
-  .cta{display:inline-flex; align-items:center; min-height:48px; background:var(--accent); color:var(--on-accent); font-weight:600; text-decoration:none; padding:0 28px; border-radius:var(--r-sm);}
-  .cta:hover{background:var(--accent-bright);}
-  .cta.ghost{background:transparent; color:var(--accent-bright); border:1px solid var(--accent);}
-  section{padding-block:var(--s8) var(--s1);}
-  h2{font:500 1.7rem/1.2 var(--f-display); margin:0 0 var(--s4); text-wrap:balance;}
-  .muted{color:var(--muted);}
-  .small{font-size:.9rem; color:var(--muted); margin-top:var(--s4);}
-  footer{margin-top:var(--s8); border-top:1px solid var(--line); padding:var(--s6) 24px var(--s7); text-align:center; color:var(--muted); font-size:.88rem;}
-  footer p{margin:0 auto;}
-  footer .bob{display:inline-block; width:8px; height:8px; background:var(--accent); transform:rotate(45deg); margin-bottom:var(--s3);}
-  footer .tagline{font:500 1.15rem var(--f-display); color:var(--accent); margin:0 auto var(--s2);}
-  footer .area{font-size:.82rem; margin-top:var(--s2);}
-</style>
-<link rel="stylesheet" href="/css/finish.css">
-<link rel="stylesheet" href="/css/datum.css">
-<link rel="stylesheet" href="/css/home.css">
-<script src="/js/datum.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<script src="/js/theme.js"></script>
+<link rel="stylesheet" href="/css/look.css">
 </head>
 <body>
-<header class="top wide">
-  <a class="brand" href="/" aria-current="page">Plumbline <b>Studio</b></a>
-  <a class="book" href="https://orchestrator.plumblinestudio.dev/">What's stuck?</a><button class="navbtn" type="button" aria-label="Menu" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('open');this.setAttribute('aria-expanded',t.classList.contains('open'))"><i></i><i></i><i></i></button><nav class="links" aria-label="Site"><a href="/products/">Products</a><a href="https://orchestrator.plumblinestudio.dev/">Orchestrator</a><a href="/about/">About</a><a href="/partners/">How we work</a><a href="/case-studies/">Proof</a><a href="/resources/">Resources</a><a href="https://clients.plumblinestudio.dev/">Sign in</a><span class="mode" role="group" aria-label="Look"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="light" aria-pressed="false">Light</button></span></nav>
+<header class="top night">
+  <div class="bar">
+    <a class="brand" href="/" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5l6.4 7.5-6.4 7.5L5.6 12z"/></svg>Plumbline Studio</a>
+    <nav class="links" id="menu" aria-label="Site"><a href="/products/">Products</a><a href="/partners/">How we work</a><a href="/case-studies/">Proof</a><a href="/about/">About</a><a href="/resources/">Resources</a><a class="signin" href="https://clients.plumblinestudio.dev/">Sign in</a></nav>
+    <a class="act" href="https://orchestrator.plumblinestudio.dev/">What's stuck?</a>
+    <button class="navbtn" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('open');this.setAttribute('aria-expanded',t.classList.contains('open'))"><i></i><i></i></button>
+  </div>
 </header>
-<div style="position:relative">
-<header class="hero wrap">
-  <div class="plumb" aria-hidden="true"><div class="line"></div><div class="bob"></div></div>
-  <p class="kicker">Build partner for leadership teams and their advisors</p>
-  <h1>You set the plan. I build what it’s missing.</h1>
-  <p class="lede">Good plans stall for reasons no meeting can fix: numbers retyped by hand, approvals lost in an inbox, software that doesn’t match the process. I build the missing tool, test it and hand it back for your team to run.</p>
-  <div class="btns"><a class="cta btn" href="https://orchestrator.plumblinestudio.dev/">Show me what's stuck</a><a class="cta ghost btn" href="#intro-note">Get the intro note</a></div>
-  <p class="small">Talk it through → Get a map and a plan → If it needs building, we talk. The <a href="https://orchestrator.plumblinestudio.dev/">Orchestrator</a> is always free. <a href="/products/">See the products →</a></p>
-</header>
+<div class="masthead home night">
+  <div class="sphere" data-sphere aria-hidden="true"><i class="fall"></i><canvas></canvas><i class="rest"></i></div>
+  <header class="hero wrap">
+    <p class="kicker">Build partner for leadership teams and their advisors</p>
+    <h1>You set the plan. <em>I build what it’s missing.</em></h1>
+    <p class="lede">Good plans stall for reasons no meeting can fix: numbers retyped by hand, approvals lost in an inbox, software that doesn’t match the process. I build the missing tool, test it and hand it back for your team to run.</p>
+  </header>
+  <div class="wrap start">
+    <form class="prompt" action="https://orchestrator.plumblinestudio.dev/" method="get">
+      <label for="stuck">What’s stuck?</label>
+      <input id="stuck" name="q" type="text" maxlength="2000" autocomplete="off" required placeholder="Say it in your own words" data-sphere-listens>
+      <button class="cta" type="submit">Map it free</button>
+    </form>
+    <nav class="moves" aria-label="Common places to start">
+      <a href="https://orchestrator.plumblinestudio.dev/?product=approvals"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>Customers are slow to say yes</a>
+      <a href="https://orchestrator.plumblinestudio.dev/?product=weekly-numbers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V11M12 19V5M19 19v-5"/></svg>Weekly numbers typed by hand</a>
+      <a href="https://orchestrator.plumblinestudio.dev/?product=intake"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16l-6 7.5V19l-4-2v-4.5z"/></svg>The wrong leads eat the week</a>
+      <a href="#intro-note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>Get the intro note</a>
+    </nav>
+    <p class="small">The Orchestrator opens with your words filled in. It asks a few questions, maps what’s stuck and gives you a plan. If it needs building, we talk. It’s always free.</p>
+  </div>
 </div>
 
 <main class="wrap home">
   <section id="h-approvals" class="feat">
-    <p class="kicker">The wall I see most</p>
-    <h2>The job is ready. The customer hasn’t said yes.</h2>
-    <ol class="beats" aria-label="Before and after">
+    <div class="feat-words">
+      <p class="kicker">The wall I see most</p>
+      <h2>The job is ready. The customer hasn’t said yes.</h2>
+      <ol class="beats" aria-label="Before and after">
       <li><b>Before</b><span>The drawings sit in someone’s inbox. The crew waits.</span></li>
       <li><b>One link</b><span>The customer checks the order and says yes.</span></li>
       <li class="key"><b>The clock starts</b><span>Anything new after that is a change order.</span></li>
     </ol>
-    <figure class="shot reach">
-      <img src="/img/home/portal-1400.webp" srcset="/img/home/portal-760.webp 760w, /img/home/portal-1400.webp 1400w" sizes="(min-width: 900px) 1020px, 100vw" width="1400" height="960" alt="A customer’s order page after they said yes. A clock shows 44 days of lead time left, and a progress bar shows the order is in progress. Sample data." data-full="/case-studies/fabricator-order-portal/img/confirmed.jpg" fetchpriority="high">
+      <p class="links-row"><a href="/case-studies/fabricator-order-portal/">Read the case study</a><a href="/products/#approvals">See both sides of one job</a></p>
+    </div>
+    <figure class="shot">
+      <img src="/img/home/portal-1400.webp" srcset="/img/home/portal-760.webp 760w, /img/home/portal-1400.webp 1400w" sizes="(min-width: 900px) 760px, 100vw" width="1400" height="960" alt="A customer’s order page after they said yes. A clock shows 44 days of lead time left, and a progress bar shows the order is in progress. Sample data." data-full="/case-studies/fabricator-order-portal/img/confirmed.jpg" fetchpriority="high">
       <figcaption>The Approvals Portal, built for J2 Systems, a commercial fabricator. Sample data.</figcaption>
     </figure>
     <details class="more">
@@ -141,13 +129,12 @@
         <dt>Remind</dt><dd>Someone chases what is still waiting. This is where most jobs break.</dd>
       </dl>
     </details>
-    <p class="links-row"><a href="/case-studies/fabricator-order-portal/">Read the case study</a><a href="/products/#approvals">See both sides of one job</a></p>
   </section>
 
   <section id="h-build">
-    <p class="kicker">Two more I hear about</p>
-    <h2>Same kind of wall. Different tool.</h2>
-    <div class="pair reach">
+    <div class="row-h"><div><p class="kicker">Two more I hear about</p>
+    <h2>Same kind of wall. Different tool.</h2></div><a href="/products/#builds">See all 12 problems and tools</a></div>
+    <div class="pair">
       <a class="tool-tile" href="/products/#intake">
         <img src="/img/home/intake-960.webp" srcset="/img/home/intake-560.webp 560w, /img/home/intake-960.webp 960w" sizes="(min-width: 900px) 560px, 100vw" width="960" height="667" alt="A short form that asks what the person wants made before anything else." loading="lazy">
         <span class="t-label">Smart Intake</span>
@@ -160,14 +147,13 @@
         <span class="t-fix">They come in from QuickBooks or job software each week, ready before the leadership team meets.</span>
       </a>
     </div>
-    <p class="links-row"><a href="/products/#builds">See all 12 problems and tools →</a></p>
   </section>
 
   <section id="proof">
-    <p class="kicker">Real work</p>
+    <div class="row-h"><div><p class="kicker">Real work</p>
     <h2>Built, shipped and still running.</h2>
-    <p class="muted">Some name the client. The rest stay unnamed until the client says yes.</p>
-    <div class="stories reach">
+    <p class="muted">Some name the client. The rest stay unnamed until the client says yes.</p></div><a href="/case-studies/">All case studies</a></div>
+    <div class="stories">
       <a class="story lead-story" href="/case-studies/renaissance/">
         <img src="/img/home/renaissance-1200.webp" srcset="/img/home/renaissance-640.webp 640w, /img/home/renaissance-1200.webp 1200w" sizes="(min-width: 900px) 600px, 100vw" width="1200" height="750" alt="The Renaissance hospitality website home page, with a lit dining room under hanging lights." loading="lazy">
         <span class="t-label">Renaissance Contract Lighting &amp; Furnishings</span>
@@ -183,7 +169,6 @@
         <span class="go">Read the case study</span>
       </a>
     </div>
-    <p class="links-row"><a href="/case-studies/">All case studies →</a></p>
   </section>
 
   <section id="h-promises" class="vow">
@@ -199,15 +184,15 @@
       </ul>
       <p class="small">The full terms are on <a href="/partners/">How we work</a>.</p>
     </div>
-    <figure class="vow-art reach">
+    <figure class="vow-art">
       <img src="/img/home/plumb-bob-1536.webp" srcset="/img/home/plumb-bob-900.webp 900w, /img/home/plumb-bob-1536.webp 1536w" sizes="(min-width: 900px) 640px, 100vw" width="1536" height="1024" alt="" loading="lazy">
     </figure>
   </section>
 
   <section id="how">
-    <p class="kicker">How it goes</p>
-    <h2>Four steps, and the plan stays yours.</h2>
-    <ol class="datum-steps handoff reach">
+    <div class="row-h"><div><p class="kicker">How it goes</p>
+    <h2>Four steps, and the plan stays yours.</h2></div><a href="/how-a-build-runs/">How a build runs</a></div>
+    <ol class="stages">
       <li><svg class="hf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h5"/></svg><b>You name the wall.</b><span>Bring it yourself, or your advisor sends a short note.</span></li>
       <li><svg class="hf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg><b>We map the wall.</b><span>In the free <a href="https://orchestrator.plumblinestudio.dev/">Orchestrator</a>, in your own words.</span></li>
       <li><svg class="hf-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg><b>One small job.</b><span>One page with the plan and the price. A note every week.</span></li>
@@ -215,6 +200,7 @@
     </ol>
   </section>
 
+  <div class="who-why">
   <section id="about" class="me">
     <a class="to-essay portrait" href="/resources/the-business-of-becoming-unnecessary/" aria-label="Read Kyle's founder essay: The Business of Becoming Unnecessary"><img src="/img/home/kyle-420.webp" width="420" height="506" alt="Kyle Knight, founder of Plumbline Studio." loading="lazy"></a>
     <div>
@@ -233,11 +219,13 @@
       <span class="kicker">Why Plumbline exists</span>
       <h2>The Business of Becoming Unnecessary</h2>
       <p>A business should reward its owner for creating durable value, not for remaining indispensable. On ownership, automation, and building toward freedom.</p>
-      <span class="essay-more">Read the founder essay →</span>
+      <span class="essay-more">Read the founder essay</span>
     </span>
   </a>
   </section>
+  </div>
 
+  <div class="ask">
   <section id="questions" class="faq">
     <p class="kicker">Questions</p>
     <h2>What people ask first.</h2>
@@ -279,13 +267,17 @@ Tell it what is stuck, and it maps it in your words. If a build would help, Kyle
       <p class="small">Rather talk first? <a href="https://calendly.com/plumblinestudio/30min">Book 30 minutes</a>.</p>
     </div>
   </section>
+  </div>
 </main>
 
-<footer>
-  <span class="bob" aria-hidden="true"></span>
-  <p class="tagline">Build it true.</p>
-  <p>Plumbline Studio LLC · Roanoke, Virginia · kyle@plumblinestudio.dev</p>
-  <p class="area"><a href="/about/">Meet Kyle</a> · <a href="/resources/">Resources</a> · <a href="/trust/">Trust</a> · Own a business? <a href="/owners/">Start here</a>.</p>
+<footer class="foot night">
+  <div class="wrap">
+    <div class="foot-mark"><p class="tagline">Build it true.</p><p>Plumbline Studio LLC<br>Roanoke, Virginia<br><a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a></p><p>In the Roanoke area? <a href="/owners/#roanoke">We can meet in person.</a></p></div>
+    <div><h2>Work</h2><ul><li><a href="/products/">Products</a></li><li><a href="/case-studies/">Proof</a></li><li><a href="/how-a-build-runs/">How a build runs</a></li><li><a href="/owners/">Own a business?</a></li></ul></div>
+    <div><h2>Studio</h2><ul><li><a href="/about/">Meet Kyle</a></li><li><a href="/partners/">How we work</a></li><li><a href="/resources/">Resources</a></li><li><a href="/trust/">Trust</a></li></ul></div>
+    <div><h2>Start</h2><ul><li><a href="https://orchestrator.plumblinestudio.dev/">The Orchestrator</a></li><li><a href="https://calendly.com/plumblinestudio/30min">Book 30 minutes</a></li><li><a href="https://clients.plumblinestudio.dev/">Client sign in</a></li></ul></div>
+    <div class="foot-end"><span class="mode" role="group" aria-label="Look"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="light" aria-pressed="false">Light</button></span><button type="button" class="quiet-btn" aria-pressed="false">Quiet Mode</button><a href="/trust/#privacy">Privacy</a><a href="/resources/feed.xml">RSS</a></div>
+  </div>
 </footer>
 <script>
 /* "Copy the intro note": copies the note. With no script, the note stays open and can be selected. */
@@ -312,15 +304,6 @@ Tell it what is stuck, and it maps it in your words. If a build would help, Kyle
   });
 })();
 </script>
-<!-- Picture zoom: tap or click a product screen to see it near full size. -->
-<style>
-.zoombox{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:2vh 2vw;background:rgba(16,18,28,.78);opacity:0;visibility:hidden;transition:opacity .15s ease}
-.zoombox.on{opacity:1;visibility:visible}
-.zoombox img{max-width:94vw;max-height:92vh;width:auto;height:auto;object-fit:contain;border-radius:8px;background:#fff;box-shadow:0 20px 60px rgba(0,0,0,.45)}
-.zoombox .zx{position:absolute;top:14px;right:16px;font:600 15px/1 system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.55);border:0;border-radius:999px;padding:10px 16px;cursor:pointer}
-img.zoomable{cursor:zoom-in}
-@media (prefers-reduced-motion:reduce){.zoombox{transition:none}}
-</style>
 <script>
 (function(){
   var shots=document.querySelectorAll('img[data-full]'); if(!shots.length) return;
