@@ -4,7 +4,7 @@ summary: A good system leaves a business more able to run itself, not more tied 
 date: 2026-12-01
 visibility: public
 tags: [How I work, Handoff]
-og: /og/resources/built-so-they-wouldnt-need-me.png
+og: /og/resources/built-so-they-wouldnt-need-me.jpg
 ---
 
 ## The problem

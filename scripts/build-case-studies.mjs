@@ -215,9 +215,9 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ''}<meta property="og:t
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="article">
 <meta property="og:url" content="${canonical}">
-<meta property="og:image" content="${image || ORIGIN + '/og/plumbline-studio.png'}">
+<meta property="og:image" content="${image || ORIGIN + '/og/plumbline-studio.jpg'}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="${image || ORIGIN + '/og/plumbline-studio.png'}">
+<meta name="twitter:image" content="${image || ORIGIN + '/og/plumbline-studio.jpg'}">
 ${ICONS}
 ${jsonld ? `<script type="application/ld+json">\n${JSON.stringify(jsonld, null, 1)}\n</script>\n` : ''}${LOOK}
 </head>

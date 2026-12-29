@@ -5,7 +5,7 @@ date: 2026-12-01
 art: recorder
 visibility: public
 tags: [How I work, AI]
-og: /og/resources/pocket-recorder-and-ai.png
+og: /og/resources/pocket-recorder-and-ai.jpg
 ---
 
 ## The problem

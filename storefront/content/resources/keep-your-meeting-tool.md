@@ -5,7 +5,7 @@ date: 2026-12-01
 art: gauge
 visibility: public
 tags: [Software, Weekly numbers]
-og: /og/resources/keep-your-meeting-tool.png
+og: /og/resources/keep-your-meeting-tool.jpg
 ---
 
 Most leadership teams with a set rhythm use one piece of software for the work of each week. It holds the weekly numbers, the quarterly priorities, the open problems, the tasks and who owns what. Often a coach or consultant brings one tool, and the team learns it that way.

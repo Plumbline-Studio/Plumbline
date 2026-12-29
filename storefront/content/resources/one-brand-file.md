@@ -5,7 +5,7 @@ date: 2026-12-01
 art: swatch
 visibility: public
 tags: [How I work, Brand]
-og: /og/resources/one-brand-file.png
+og: /og/resources/one-brand-file.jpg
 ---
 
 ## The problem

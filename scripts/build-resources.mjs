@@ -167,7 +167,7 @@ const ICONS = `<link rel="icon" href="/favicon.ico" sizes="48x48">
 <meta name="theme-color" content="#2c1f33">`;
 const ORG = { '@type': 'ProfessionalService', '@id': ORIGIN + '/#studio', name: 'Plumbline Studio', url: ORIGIN + '/' };
 const crumbs = (items) => ({ '@type': 'BreadcrumbList', itemListElement: items.map(([name, url], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url })) });
-const DEFAULT_OG = '/og/resources.png';
+const DEFAULT_OG = '/og/resources.jpg';
 
 // A founder essay saves to a phone's Home Screen as itself: its own manifest starts on the essay,
 // not on the site's home page, and carries the essay's own name.
