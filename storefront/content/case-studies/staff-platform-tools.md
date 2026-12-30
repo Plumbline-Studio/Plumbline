@@ -1,9 +1,12 @@
 ---
 title: Priority Build: three tools landed Oct 22, Oct 28 and Nov 5
 summary: Each tool was one small job, done inside the quarter. Each came with its own tests. Each was handed back to the client's own developer.
+search_title: Three internal tools for a nonprofit in one quarter
+search_description: A stipend check, a hiring handoff and a secure vendor inbox, built inside a nonprofit’s own staff app in three small jobs and handed back to its developer.
 client: A nonprofit
 visibility: public
 date: 2026-11-05
+updated: 2026-12-30
 role: Outside developer
 stack: Django · ADP · AWS S3 + KMS
 reaches: Employees, team leaders, HR, Finance and new vendors

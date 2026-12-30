@@ -1,9 +1,12 @@
 ---
 title: The studio's own operating system
 summary: This is how my own studio runs. It is not client work. It is still being built, and the page shows where it stands.
+search_title: The system behind a one-person software studio
+search_description: The records, checks and AI workers behind Plumbline Studio, my own business, with what is finished, what is still being built and how the parts connect.
 client: My own studio
 visibility: public
 date: 2026-11-15
+updated: 2026-12-30
 role: Founder and builder
 stack: Django · TypeScript · Supabase · Claude Code
 reaches: Every client project

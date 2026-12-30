@@ -1,9 +1,12 @@
 ---
 title: Role to Post: an approved role becomes a job post in one queue
 summary: A new role was approved, then sat for weeks. Now HR has one queue. They confirm the details, the app drafts the job description, and one click sends it on.
+search_title: From approved role to job post in one HR queue
+search_description: Approved roles sat for weeks. Now HR confirms the details in one queue, the app drafts the job description and one click sends it on. How it was built.
 client: A nonprofit's HR team
 visibility: public
 date: 2026-10-28
+updated: 2026-12-30
 role: Outside developer
 stack: Django · email
 reaches: Team leaders, coordinators and HR

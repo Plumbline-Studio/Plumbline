@@ -1,7 +1,9 @@
 ---
 title: One brand file. Everything I make reads it.
 summary: How my reports and website all look the same without a designer, and why it is the same idea as a process everyone follows.
+search_title: One brand file keeps reports and a website consistent
 date: 2026-12-01
+updated: 2026-12-30
 art: swatch
 visibility: public
 tags: [How I work, Brand]

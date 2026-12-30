@@ -1,9 +1,12 @@
 ---
 title: Smart Intake: the wrong work is turned away before it costs an hour
 summary: Wrong leads ate the week. Now the site has one door for each kind of work the shop wants. One short form asks only what is needed. The wrong work is turned away kindly.
+search_title: Quote request form that screens leads for a shop
+search_description: A custom metal and wood shop was losing its week to the wrong inquiries. Now one short form asks first, and work the shop doesn’t want is turned away kindly.
 client: A custom metal and wood shop
 visibility: public
 date: 2026-10-02
+updated: 2026-12-30
 role: Builder and studio partner
 stack: Next.js · Supabase · Google Drive
 reaches: The owner, and buyers looking for custom work

@@ -15,11 +15,14 @@ python3 -m http.server 8000 --directory storefront
 
 Then open http://localhost:8000. Any static file server pointed at `storefront/` works the same way.
 
-**The look.** One stylesheet, `storefront/css/look.css`, dresses every page. The bar at the top and the foot are written once, in `scripts/frame.mjs`; after a change there run `node scripts/frame.mjs` and both builds below. The sphere on the home page is `storefront/js/sphere.js`, the same drawing the Studio uses.
+**The look.** One stylesheet, `storefront/css/look.css`, dresses every page. The bar at the top and the foot are written once, in `scripts/frame.mjs`; after a change there run `node scripts/frame.mjs` and both builds below. The sphere on the home page is `storefront/js/sphere.js`, the same drawing the Studio uses; where a computer has no graphics chip, the still picture stays. The type is served from `storefront/fonts/`. After adding a picture to a case study, article or guide, run `python3 scripts/web-pictures.py` for its lighter copies.
+
+**Answers.** One question per page, by hand, in `storefront/answers/<slug>/index.html`, all listed on `/answers/`. A new one goes on that list, in `sitemap.xml`, in `llms.txt`, and, if owners ask it, in `ANSWERS` in `scripts/build-resources.mjs`, which puts it on `/resources/#answers`.
 
 **Checks.** `.github/workflows/ci.yml` (workflow `CI`, job `check`) runs on every pull request and on every push to `main`:
 - every `.js` file parses (`node --check`);
 - every `.json` and `.webmanifest` file parses;
+- every page has one headline, its own title and description, structured data that agrees with the page, sized pictures with alt text, a place in the site map and a link in (`node scripts/check-search.mjs`);
 - `storefront/sitemap.xml` is well-formed XML;
 - every local `src`/`href` in an HTML page points at a file that exists;
 - no obvious secrets are committed.

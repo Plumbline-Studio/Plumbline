@@ -1,7 +1,9 @@
 ---
 title: I built it so they wouldn't need me.
 summary: A good system leaves a business more able to run itself, not more tied to the person who built it. Here is how that looked at Renaissance.
+search_title: How to build a website your staff can run
 date: 2026-12-01
+updated: 2026-12-30
 visibility: public
 tags: [How I work, Handoff]
 og: /og/resources/built-so-they-wouldnt-need-me.jpg

@@ -1,7 +1,10 @@
 ---
 title: Keep your meeting tool. Fix what it can't do.
 summary: The software teams use for the weekly meeting and the quarterly plan, and when a small build is worth it.
+search_title: Leadership meeting software: when to build beside it
+meta: The software leadership teams use for the weekly meeting and the quarterly plan, what they cost, where they fall short, and when a small custom build is worth it.
 date: 2026-12-01
+updated: 2026-12-30
 art: gauge
 visibility: public
 tags: [Software, Weekly numbers]

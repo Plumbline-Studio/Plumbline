@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guided Workflow: a stipend check that runs itself · Plumbline Studio</title>
-<meta name="description" content="The process was written down, but someone had to chase every reply. Now the app sends each request, reminds every week, and tells the supervisor at two weeks.">
+<title>Automating a stipend check with reminders · Plumbline Studio</title>
+<meta name="description" content="The process was written down, but someone chased every reply. Now the app sends each request, reminds every week and tells the supervisor at two weeks.">
 <link rel="canonical" href="https://plumblinestudio.dev/case-studies/stipend-automation/">
-<meta property="og:title" content="Guided Workflow: a stipend check that runs itself · Plumbline Studio">
-<meta property="og:description" content="The process was written down, but someone had to chase every reply. Now the app sends each request, reminds every week, and tells the supervisor at two weeks.">
+<meta property="og:title" content="Automating a stipend check with reminders · Plumbline Studio">
+<meta property="og:description" content="The process was written down, but someone chased every reply. Now the app sends each request, reminds every week and tells the supervisor at two weeks.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://plumblinestudio.dev/case-studies/stipend-automation/">
 <meta property="og:image" content="https://plumblinestudio.dev/case-studies/stipend-automation/img/form.jpg">
@@ -25,14 +25,17 @@
   {
    "@type": "Article",
    "headline": "Guided Workflow: a stipend check that runs itself",
-   "description": "The process was written down, but someone had to chase every reply. Now the app sends each request, reminds every week, and tells the supervisor at two weeks.",
+   "description": "The process was written down, but someone chased every reply. Now the app sends each request, reminds every week and tells the supervisor at two weeks.",
    "url": "https://plumblinestudio.dev/case-studies/stipend-automation/",
+   "mainEntityOfPage": "https://plumblinestudio.dev/case-studies/stipend-automation/",
    "datePublished": "2026-10-22",
+   "dateModified": "2026-12-30",
    "image": "https://plumblinestudio.dev/case-studies/stipend-automation/img/form.jpg",
    "author": {
     "@type": "Person",
+    "@id": "https://plumblinestudio.dev/#kyle",
     "name": "Kyle Knight",
-    "url": "https://plumblinestudio.dev/#kyle"
+    "url": "https://plumblinestudio.dev/about/"
    },
    "publisher": {
     "@type": "ProfessionalService",
@@ -74,9 +77,8 @@
  ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/js/theme.js"></script>
 <link rel="stylesheet" href="/css/look.css">
 </head>
@@ -107,7 +109,7 @@
     <button type="button" data-show="technical" aria-pressed="false">Technical</button>
   </div>
   <div class="glance" aria-label="At a glance"><div class="fact"><b>~94</b><span>tests from my commits</span></div><div class="fact"><b>95%</b><span>coverage at handoff</span></div><div class="fact"><b>14</b><span>review findings fixed before handoff</span></div></div>
-  <figure class="lead-shot"><a class="shot" href="/case-studies/stipend-automation/img/form.jpg"><img src="/case-studies/stipend-automation/img/form.jpg" alt="" loading="lazy"></a><figcaption>The employee's form, opened from a private link with no sign-in.</figcaption></figure>
+  <figure class="lead-shot"><a class="shot" href="/case-studies/stipend-automation/img/form.jpg"><img src="/case-studies/stipend-automation/img/form.webp" srcset="/case-studies/stipend-automation/img/form-800.webp 800w, /case-studies/stipend-automation/img/form.webp 1200w" sizes="(min-width: 820px) 760px, 100vw" width="1200" height="945" alt="The employee's form, opened from a private link" fetchpriority="high"></a><figcaption>The employee's form, opened from a private link with no sign-in.</figcaption></figure>
   <dl class="meta"><div><dt>Client</dt><dd>A nonprofit</dd></div><div><dt>Role</dt><dd>Outside developer</dd></div><div><dt>Landed</dt><dd>Oct 22, 2026</dd></div><div><dt>Stack</dt><dd>Django · ADP · AWS S3</dd></div><div><dt>Reaches</dt><dd>Every employee with the stipend</dd></div><div><dt>Naming</dt><dd>Anonymized until the client signs off</dd></div></dl>
   <nav class="toc" aria-label="On this page"><span>On this page</span><a href="#the-story">The story</a><a href="#the-blueprint">The blueprint</a><a href="#what-it-looks-like">What it looks like</a><a href="#the-paperwork">The paperwork</a></nav>
   <article class="body" id="the-story" data-current="plain">
@@ -152,12 +154,12 @@
 <ul class="diamond"><li>Writing anything back to payroll. It is read only.</li><li>Changes after the merge without a new request from the client.</li></ul>
 <h2 id="what-it-looks-like">What it looks like</h2>
 <hr class="rule">
-<figure><a class="shot" href="/case-studies/stipend-automation/img/staff.jpg"><img src="/case-studies/stipend-automation/img/staff.jpg" alt="The staff page with each round and every form's status" loading="lazy"></a><figcaption>The staff page: each round, and every form's status. It includes the client developer's later additions (the Reviewed column).</figcaption></figure>
+<figure><a class="shot" href="/case-studies/stipend-automation/img/staff.jpg"><img src="/case-studies/stipend-automation/img/staff.webp" srcset="/case-studies/stipend-automation/img/staff-800.webp 800w, /case-studies/stipend-automation/img/staff.webp 1600w" sizes="(min-width: 820px) 760px, 100vw" width="1600" height="1075" alt="The staff page with each round and every form's status" loading="lazy"></a><figcaption>The staff page: each round, and every form's status. It includes the client developer's later additions (the Reviewed column).</figcaption></figure>
 <h2 id="the-paperwork">The paperwork</h2>
 <hr class="rule">
 <p>This case study as a branded summary, to keep or pass along.</p>
 <div class="docs">
-<a class="doc" href="/case-studies/stipend-automation/docs/stipend-automation-summary.pdf"><span class="cover"><img src="/case-studies/stipend-automation/docs/stipend-automation-summary.jpg" alt="" loading="lazy"></span><span class="dbody"><b>Case study summary</b><span>Both versions of this page, plus the screenshots, as one document to share.</span><span class="dmeta">Nov 2026 · 5 pages · Open PDF</span></span></a>
+<a class="doc" href="/case-studies/stipend-automation/docs/stipend-automation-summary.pdf"><span class="cover"><img src="/case-studies/stipend-automation/docs/stipend-automation-summary.jpg" width="510" height="660" alt="" loading="lazy"></span><span class="dbody"><b>Case study summary</b><span>Both versions of this page, plus the screenshots, as one document to share.</span><span class="dmeta">Nov 2026 · 5 pages · Open PDF</span></span></a>
 </div>
   </article>
   <section class="series"><h2>The rest of the series</h2><hr class="rule"><p>Part of <a href="/case-studies/staff-platform-tools/">Priority Build: three tools landed Oct 22, Oct 28 and Nov 5</a>.</p><div class="parts"><a class="part" href="/case-studies/hr-position-finalization/"><b>Role to Post: an approved role becomes a job post in one queue</b><span>A new role was approved, then sat for weeks. Now HR has one queue. They confirm the details, the app drafts the job description, and one click sends it on.</span></a><a class="part" href="/case-studies/vendor-enrollment/"><b>Safe Doc Drop: vendor bank papers no longer sit in email forever</b><span>Vendors sent bank papers to a portal with one shared password, and nothing was ever deleted. Now each vendor gets a link that works once. The papers are deleted 7 days after setup.</span></a></div></section>
@@ -173,7 +175,7 @@
   <div class="wrap">
     <div class="foot-mark"><p class="tagline">Build it true.</p><p>Plumbline Studio LLC<br>Roanoke, Virginia<br><a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a></p><p>In the Roanoke area? <a href="/owners/#roanoke">We can meet in person.</a></p></div>
     <div><h2>Work</h2><ul><li><a href="/products/">Products</a></li><li><a href="/case-studies/">Proof</a></li><li><a href="/how-a-build-runs/">How a build runs</a></li><li><a href="/owners/">Custom software in Roanoke</a></li></ul></div>
-    <div><h2>Studio</h2><ul><li><a href="/about/">Meet Kyle</a></li><li><a href="/partners/">How we work</a></li><li><a href="/resources/">Resources</a></li><li><a href="/trust/">Trust</a></li></ul></div>
+    <div><h2>Studio</h2><ul><li><a href="/about/">Meet Kyle</a></li><li><a href="/partners/">How we work</a></li><li><a href="/resources/">Resources</a></li><li><a href="/answers/">Answers</a></li><li><a href="/trust/">Trust</a></li></ul></div>
     <div><h2>Start</h2><ul><li><a href="https://orchestrator.plumblinestudio.dev/">The Orchestrator</a></li><li><a href="https://calendly.com/plumblinestudio/30min">Book 30 minutes</a></li><li><a href="https://clients.plumblinestudio.dev/">Client sign in</a></li></ul></div>
     <div><h2>Follow</h2><ul><li><a href="https://www.linkedin.com/company/plumbline-studio-roanoke/" target="_blank" rel="noopener" aria-label="Plumbline Studio on LinkedIn">LinkedIn</a></li><li><a href="https://www.facebook.com/plumblinestudio" target="_blank" rel="noopener" aria-label="Plumbline Studio on Facebook">Facebook</a></li><li><a href="https://www.instagram.com/plumblinestudio/" target="_blank" rel="noopener" aria-label="Plumbline Studio on Instagram">Instagram</a></li><li><a href="https://x.com/plumblinestudio" target="_blank" rel="noopener" aria-label="Plumbline Studio on X">X</a></li><li><a href="https://www.reddit.com/user/plumblinestudio/" target="_blank" rel="noopener" aria-label="Plumbline Studio on Reddit">Reddit</a></li></ul></div>
     <div class="foot-end"><span class="mode" role="group" aria-label="Look"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="light" aria-pressed="false">Light</button></span><button type="button" class="quiet-btn" aria-pressed="false">Quiet Mode</button><a href="/trust/#privacy">Privacy</a><a href="/resources/feed.xml">RSS</a></div>

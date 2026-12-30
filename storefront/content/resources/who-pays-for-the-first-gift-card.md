@@ -1,7 +1,10 @@
 ---
 title: Who pays for the first gift card?
 summary: Find the one question your whole plan stands on, before you build anything.
+search_title: Find the question your business plan stands on
+meta: The user isn’t always the buyer. How to find the one question your whole plan depends on before you build anything, with a gift card app as the example.
 date: 2026-12-04
+updated: 2026-12-30
 visibility: public
 tags: [How I work]
 og: /og/resources/who-pays-for-the-first-gift-card.jpg

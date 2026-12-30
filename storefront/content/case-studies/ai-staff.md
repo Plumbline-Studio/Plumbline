@@ -1,10 +1,13 @@
 ---
 title: AI staff that never act in my name
 summary: A roster of AI workers, each with a written contract of what it may read, write and must stop before, plus a memory that carries every session into the next.
+search_title: AI agents with written limits in a small business
+search_description: Each AI worker in my studio has a written contract: what it may read, what it may write and where it must stop for a person. How that works, and what isn’t built.
 client: My own studio
 art: seam
 visibility: public
 date: 2026-11-15
+updated: 2026-12-30
 role: Founder and builder
 stack: Supabase · Python · Claude · Linear
 reaches: The studio's daily operations

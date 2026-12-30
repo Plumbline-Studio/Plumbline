@@ -1,9 +1,12 @@
 ---
 title: How every build is run: done is written down before the build starts
 summary: Before I build, your client and I write down what done means. Nothing is sent in their name without a person pressing the button. Every change is checked the same way.
+search_title: How a custom software build is agreed and checked
+search_description: Done is written down before the work starts, a person approves anything sent in a client’s name, and every change passes the same checks. The method, with proof.
 client: My own studio
 visibility: public
 date: 2026-10-08
+updated: 2026-12-30
 role: Founder and builder
 stack: GitHub Actions · Node · Claude Code
 reaches: Every client project the studio builds

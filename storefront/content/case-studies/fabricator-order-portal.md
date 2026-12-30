@@ -12,6 +12,7 @@ quote_short: Kyle helped us map out our process and built an interface where cus
 quote_by: Mark Hollingshead, Owner and Head of Sales and Marketing, J2 Systems
 visibility: public
 date: 2026-09-09
+updated: 2026-12-30
 role: Builder (sole developer)
 stack: Static site · Vercel functions · Google Sheets + Drive · SendGrid
 reaches: The fabricator's customers and production team

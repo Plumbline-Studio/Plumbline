@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spec Catalog: buyers pick from what the maker really makes · Plumbline Studio</title>
-<meta name="description" content="Buyers asked for things the shop does not make. Now 262 outdoor models sit in 13 groups, each with a spec sheet a buyer can print. A landscape architect can choose without a phone call.">
+<title>Online product catalog with printable spec sheets · Plumbline Studio</title>
+<meta name="description" content="Buyers kept asking for things the shop doesn’t make. Now 262 outdoor models sit in 13 groups, each with a spec sheet, so an architect can choose without a call.">
 <link rel="canonical" href="https://plumblinestudio.dev/case-studies/renaissance-site-furnishings/">
-<meta property="og:title" content="Spec Catalog: buyers pick from what the maker really makes · Plumbline Studio">
-<meta property="og:description" content="Buyers asked for things the shop does not make. Now 262 outdoor models sit in 13 groups, each with a spec sheet a buyer can print. A landscape architect can choose without a phone call.">
+<meta property="og:title" content="Online product catalog with printable spec sheets · Plumbline Studio">
+<meta property="og:description" content="Buyers kept asking for things the shop doesn’t make. Now 262 outdoor models sit in 13 groups, each with a spec sheet, so an architect can choose without a call.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://plumblinestudio.dev/case-studies/renaissance-site-furnishings/">
 <meta property="og:image" content="https://plumblinestudio.dev/case-studies/renaissance-site-furnishings/img/products.jpg">
@@ -25,14 +25,17 @@
   {
    "@type": "Article",
    "headline": "Spec Catalog: buyers pick from what the maker really makes",
-   "description": "Buyers asked for things the shop does not make. Now 262 outdoor models sit in 13 groups, each with a spec sheet a buyer can print. A landscape architect can choose without a phone call.",
+   "description": "Buyers kept asking for things the shop doesn’t make. Now 262 outdoor models sit in 13 groups, each with a spec sheet, so an architect can choose without a call.",
    "url": "https://plumblinestudio.dev/case-studies/renaissance-site-furnishings/",
+   "mainEntityOfPage": "https://plumblinestudio.dev/case-studies/renaissance-site-furnishings/",
    "datePublished": "2026-06-25",
+   "dateModified": "2026-12-30",
    "image": "https://plumblinestudio.dev/case-studies/renaissance-site-furnishings/img/products.jpg",
    "author": {
     "@type": "Person",
+    "@id": "https://plumblinestudio.dev/#kyle",
     "name": "Kyle Knight",
-    "url": "https://plumblinestudio.dev/#kyle"
+    "url": "https://plumblinestudio.dev/about/"
    },
    "publisher": {
     "@type": "ProfessionalService",
@@ -74,9 +77,8 @@
  ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/js/theme.js"></script>
 <link rel="stylesheet" href="/css/look.css">
 </head>
@@ -107,7 +109,7 @@
     <button type="button" data-show="technical" aria-pressed="false">Technical</button>
   </div>
   <div class="glance" aria-label="At a glance"><div class="fact"><b>262</b><span>models live, in 13 categories</span></div><div class="fact"><b>219 of 219</b><span>legacy products carried over</span></div><div class="fact"><b>34</b><span>powder-coat finishes</span></div></div>
-  <figure class="lead-shot"><a class="shot" href="https://www.rclfsitefurnishings.com/" target="_blank" rel="noopener"><img src="/case-studies/renaissance-site-furnishings/img/products.jpg" alt="" loading="lazy"></a><figcaption>The catalog: 13 categories, each with its model count. <a href="https://www.rclfsitefurnishings.com/" target="_blank" rel="noopener">Visit rclfsitefurnishings.com</a></figcaption></figure>
+  <figure class="lead-shot"><a class="shot" href="https://www.rclfsitefurnishings.com/" target="_blank" rel="noopener"><img src="/case-studies/renaissance-site-furnishings/img/products.webp" srcset="/case-studies/renaissance-site-furnishings/img/products-800.webp 800w, /case-studies/renaissance-site-furnishings/img/products.webp 1440w" sizes="(min-width: 820px) 760px, 100vw" width="1440" height="1100" alt="The catalog" fetchpriority="high"></a><figcaption>The catalog: 13 categories, each with its model count. <a href="https://www.rclfsitefurnishings.com/" target="_blank" rel="noopener">Visit rclfsitefurnishings.com</a></figcaption></figure>
   <dl class="meta"><div><dt>Client</dt><dd>Renaissance Contract Lighting &amp; Furnishings, a custom lighting and furniture maker</dd></div><div><dt>Role</dt><dd>Lead developer (in-house, as an employee)</dd></div><div><dt>Landed</dt><dd>Jun 25, 2026</dd></div><div><dt>Stack</dt><dd>Next.js · Sanity · pdf-lib</dd></div><div><dt>Reaches</dt><dd>Landscape architects, public agencies and dealers</dd></div><div><dt>Naming</dt><dd>Named. Sign-off: Kyle Knight, studio decision (no written OK from the company), Nov 15, 2026</dd></div></dl>
   <nav class="toc" aria-label="On this page"><span>On this page</span><a href="#the-story">The story</a><a href="#the-blueprint">The blueprint</a><a href="#what-it-looks-like">What it looks like</a></nav>
   <article class="body" id="the-story" data-current="plain">
@@ -144,10 +146,10 @@
 <p>No blueprint: this work predates them. A June 17 audit and its launch plan set the remaining work, and the list above is what was still open at handover.</p>
 <h2 id="what-it-looks-like">What it looks like</h2>
 <hr class="rule">
-<figure><a class="shot" href="https://www.rclfsitefurnishings.com/" target="_blank" rel="noopener"><img src="/case-studies/renaissance-site-furnishings/img/bench.jpg" alt="A product page" loading="lazy"></a><figcaption>A product page, with its spec sheet and a quote request. <a href="https://www.rclfsitefurnishings.com/" target="_blank" rel="noopener">Visit rclfsitefurnishings.com</a></figcaption></figure>
-<figure><a class="shot" href="https://www.rclfsitefurnishings.com/" target="_blank" rel="noopener"><img src="/case-studies/renaissance-site-furnishings/img/spec-sheet.jpg" alt="A generated spec sheet" loading="lazy"></a><figcaption>The spec sheet, built on request from the product's record. <a href="https://www.rclfsitefurnishings.com/" target="_blank" rel="noopener">Visit rclfsitefurnishings.com</a></figcaption></figure>
-<figure><a class="shot" href="https://www.rclfsitefurnishings.com/" target="_blank" rel="noopener"><img src="/case-studies/renaissance-site-furnishings/img/finishes.jpg" alt="Finishes" loading="lazy"></a><figcaption>The standard powder-coat palette. <a href="https://www.rclfsitefurnishings.com/" target="_blank" rel="noopener">Visit rclfsitefurnishings.com</a></figcaption></figure>
-<figure><a class="shot" href="https://www.rclfsitefurnishings.com/" target="_blank" rel="noopener"><img src="/case-studies/renaissance-site-furnishings/img/phone.jpg" alt="On a phone" loading="lazy"></a><figcaption>The product page on a phone. <a href="https://www.rclfsitefurnishings.com/" target="_blank" rel="noopener">Visit rclfsitefurnishings.com</a></figcaption></figure>
+<figure><a class="shot" href="https://www.rclfsitefurnishings.com/" target="_blank" rel="noopener"><img src="/case-studies/renaissance-site-furnishings/img/bench.webp" srcset="/case-studies/renaissance-site-furnishings/img/bench-800.webp 800w, /case-studies/renaissance-site-furnishings/img/bench.webp 1440w" sizes="(min-width: 820px) 760px, 100vw" width="1440" height="1000" alt="A product page" loading="lazy"></a><figcaption>A product page, with its spec sheet and a quote request. <a href="https://www.rclfsitefurnishings.com/" target="_blank" rel="noopener">Visit rclfsitefurnishings.com</a></figcaption></figure>
+<figure><a class="shot" href="https://www.rclfsitefurnishings.com/" target="_blank" rel="noopener"><img src="/case-studies/renaissance-site-furnishings/img/spec-sheet.webp" srcset="/case-studies/renaissance-site-furnishings/img/spec-sheet-800.webp 800w, /case-studies/renaissance-site-furnishings/img/spec-sheet.webp 935w" sizes="(min-width: 820px) 760px, 100vw" width="935" height="750" alt="A generated spec sheet" loading="lazy"></a><figcaption>The spec sheet, built on request from the product's record. <a href="https://www.rclfsitefurnishings.com/" target="_blank" rel="noopener">Visit rclfsitefurnishings.com</a></figcaption></figure>
+<figure><a class="shot" href="https://www.rclfsitefurnishings.com/" target="_blank" rel="noopener"><img src="/case-studies/renaissance-site-furnishings/img/finishes.webp" srcset="/case-studies/renaissance-site-furnishings/img/finishes-800.webp 800w, /case-studies/renaissance-site-furnishings/img/finishes.webp 1440w" sizes="(min-width: 820px) 760px, 100vw" width="1440" height="1000" alt="Finishes" loading="lazy"></a><figcaption>The standard powder-coat palette. <a href="https://www.rclfsitefurnishings.com/" target="_blank" rel="noopener">Visit rclfsitefurnishings.com</a></figcaption></figure>
+<figure><a class="shot" href="https://www.rclfsitefurnishings.com/" target="_blank" rel="noopener"><img src="/case-studies/renaissance-site-furnishings/img/phone.webp" width="780" height="1688" alt="On a phone" loading="lazy"></a><figcaption>The product page on a phone. <a href="https://www.rclfsitefurnishings.com/" target="_blank" rel="noopener">Visit rclfsitefurnishings.com</a></figcaption></figure>
   </article>
   <section class="series"><h2>The rest of the series</h2><hr class="rule"><p>Part of <a href="/case-studies/renaissance/">Two websites and the admin backend staff build on</a>.</p><div class="parts"><a class="part" href="/case-studies/renaissance-hospitality/"><b>Role Playbook: staff run their own website, no developer needed</b><span>Every change to the old site needed a developer. Now staff add and change 2,400 products and 210 projects themselves. A 13-page handbook shows them how. It was built so they would not need me.</span></a><a class="part" href="/case-studies/renaissance-content-system/"><b>One Record: a product sold under two brands is edited once</b><span>The same products were typed into two websites. Now each product is one record in the admin backend. Staff change it once, and both sites show it. 99.7% of old photos were matched to the right project.</span></a></div></section>
   <p class="source">Facts from the renaissance-site-furnishings repo (now owned by the company), the shared content schemas and the live site, checked November 15, 2026. &quot;Unknown&quot; means none of them shows it. <a href="/content/case-studies/renaissance-site-furnishings.md">Get this case study as Markdown</a>.</p>
@@ -162,7 +164,7 @@
   <div class="wrap">
     <div class="foot-mark"><p class="tagline">Build it true.</p><p>Plumbline Studio LLC<br>Roanoke, Virginia<br><a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a></p><p>In the Roanoke area? <a href="/owners/#roanoke">We can meet in person.</a></p></div>
     <div><h2>Work</h2><ul><li><a href="/products/">Products</a></li><li><a href="/case-studies/">Proof</a></li><li><a href="/how-a-build-runs/">How a build runs</a></li><li><a href="/owners/">Custom software in Roanoke</a></li></ul></div>
-    <div><h2>Studio</h2><ul><li><a href="/about/">Meet Kyle</a></li><li><a href="/partners/">How we work</a></li><li><a href="/resources/">Resources</a></li><li><a href="/trust/">Trust</a></li></ul></div>
+    <div><h2>Studio</h2><ul><li><a href="/about/">Meet Kyle</a></li><li><a href="/partners/">How we work</a></li><li><a href="/resources/">Resources</a></li><li><a href="/answers/">Answers</a></li><li><a href="/trust/">Trust</a></li></ul></div>
     <div><h2>Start</h2><ul><li><a href="https://orchestrator.plumblinestudio.dev/">The Orchestrator</a></li><li><a href="https://calendly.com/plumblinestudio/30min">Book 30 minutes</a></li><li><a href="https://clients.plumblinestudio.dev/">Client sign in</a></li></ul></div>
     <div><h2>Follow</h2><ul><li><a href="https://www.linkedin.com/company/plumbline-studio-roanoke/" target="_blank" rel="noopener" aria-label="Plumbline Studio on LinkedIn">LinkedIn</a></li><li><a href="https://www.facebook.com/plumblinestudio" target="_blank" rel="noopener" aria-label="Plumbline Studio on Facebook">Facebook</a></li><li><a href="https://www.instagram.com/plumblinestudio/" target="_blank" rel="noopener" aria-label="Plumbline Studio on Instagram">Instagram</a></li><li><a href="https://x.com/plumblinestudio" target="_blank" rel="noopener" aria-label="Plumbline Studio on X">X</a></li><li><a href="https://www.reddit.com/user/plumblinestudio/" target="_blank" rel="noopener" aria-label="Plumbline Studio on Reddit">Reddit</a></li></ul></div>
     <div class="foot-end"><span class="mode" role="group" aria-label="Look"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="light" aria-pressed="false">Light</button></span><button type="button" class="quiet-btn" aria-pressed="false">Quiet Mode</button><a href="/trust/#privacy">Privacy</a><a href="/resources/feed.xml">RSS</a></div>

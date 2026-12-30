@@ -45,6 +45,8 @@ og: /og/resources/every-fix-becomes-a-check.jpg
 - `code`: optional. When set, it must point into the public examples repo. Nothing from a private
   repo, no client data. Leave it out for a plain guide.
 - `run`: optional; the command shown in the "Try it yourself" box (only with `code`).
+- `search_title`, `meta`, `updated`: optional. The name and description that search results show when
+  plainer words would be searched for (shared links keep `title`), and the day the page last changed.
 - A how-we-build article ships only after the change it describes is finished and measured. No made-up
   numbers. While there are none, the list shows a "coming soon" note with the next topics.
 

@@ -25,14 +25,17 @@
   {
    "@type": "Article",
    "headline": "Approvals Portal: the lead-time clock waits for the customer's yes",
-   "description": "Jobs sat waiting on the customer, and due dates slipped. Now each customer gets a private link. They check their order and say yes. The lead time starts that day.",
+   "description": "J2 Systems starts each job’s lead time when the customer confirms the order on a private page. How it was built, by Plumbline Studio in Roanoke, Virginia.",
    "url": "https://plumblinestudio.dev/case-studies/fabricator-order-portal/",
+   "mainEntityOfPage": "https://plumblinestudio.dev/case-studies/fabricator-order-portal/",
    "datePublished": "2026-09-09",
+   "dateModified": "2026-12-30",
    "image": "https://plumblinestudio.dev/case-studies/fabricator-order-portal/img/waiting.jpg",
    "author": {
     "@type": "Person",
+    "@id": "https://plumblinestudio.dev/#kyle",
     "name": "Kyle Knight",
-    "url": "https://plumblinestudio.dev/#kyle"
+    "url": "https://plumblinestudio.dev/about/"
    },
    "publisher": {
     "@type": "ProfessionalService",
@@ -68,9 +71,8 @@
  ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/js/theme.js"></script>
 <link rel="stylesheet" href="/css/look.css">
 </head>
@@ -101,7 +103,7 @@
   </div>
   <div class="glance" aria-label="At a glance"><div class="fact"><b>171</b><span>tracker cells re-anchored on the live sheet</span></div><div class="fact"><b>39 / 39</b><span>open jobs kept their due date to the day</span></div><div class="fact"><b>~326</b><span>automated tests</span></div></div>
   <figure class="testimonial"><blockquote><p>In the past our customers were often in the dark about their project status, timeline and next steps after placing an order. We reached out to Plumbline to help us provide our customers a new level of transparency. Kyle helped us map out our process and built an interface where customers can confirm details, track progress, and avoid costly delays and errors. Through the process, Kyle was thorough, detail-oriented, responsive, and brought new perspectives to the table that helped us shape the final product.</p></blockquote><figcaption>Mark Hollingshead, Owner and Head of Sales and Marketing, J2 Systems</figcaption></figure>
-  <figure class="lead-shot"><a class="shot" href="/case-studies/fabricator-order-portal/img/waiting.jpg"><img src="/case-studies/fabricator-order-portal/img/waiting.jpg" alt="" loading="lazy"></a><figcaption>Before confirming: the lead time hasn't started, and the ship date reads Set on confirmation. Fake order.</figcaption></figure>
+  <figure class="lead-shot"><a class="shot" href="/case-studies/fabricator-order-portal/img/waiting.jpg"><img src="/case-studies/fabricator-order-portal/img/waiting.webp" srcset="/case-studies/fabricator-order-portal/img/waiting-800.webp 800w, /case-studies/fabricator-order-portal/img/waiting.webp 1400w" sizes="(min-width: 820px) 760px, 100vw" width="1400" height="3048" alt="The customer order page, with steps to confirm before the lead-time clock starts. Sample data." fetchpriority="high"></a><figcaption>Before confirming: the lead time hasn't started, and the ship date reads Set on confirmation. Fake order.</figcaption></figure>
   <dl class="meta"><div><dt>Client</dt><dd>J2 Systems, a commercial fabricator</dd></div><div><dt>Role</dt><dd>Builder (sole developer)</dd></div><div><dt>Landed</dt><dd>Sep 9, 2026</dd></div><div><dt>Stack</dt><dd>Static site · Vercel functions · Google Sheets + Drive · SendGrid</dd></div><div><dt>Reaches</dt><dd>The fabricator's customers and production team</dd></div><div><dt>Naming</dt><dd>Named. Sign-off: Mark Hollingshead, Owner and Head of Sales and Marketing, Dec 10, 2026</dd></div></dl>
   <nav class="toc" aria-label="On this page"><span>On this page</span><a href="#the-story">The story</a><a href="#the-blueprint">The blueprint</a><a href="#what-it-looks-like">What it looks like</a><a href="#how-it-was-designed">How it was designed</a><a href="#the-paperwork">The paperwork</a></nav>
   <article class="body" id="the-story" data-current="plain">
@@ -149,20 +151,20 @@
 <ul class="diamond"><li>Any accounting-system integration.</li><li>Customer uploads filing themselves into the job.</li><li>Redesigning the tracker's existing columns.</li><li>Merging the email suite into fewer emails (quoted separately).</li><li>Redesigning the status steps.</li></ul>
 <h2 id="what-it-looks-like">What it looks like</h2>
 <hr class="rule">
-<figure><a class="shot" href="/case-studies/fabricator-order-portal/img/confirmed.jpg"><img src="/case-studies/fabricator-order-portal/img/confirmed.jpg" alt="The same order after the customer confirms" loading="lazy"></a><figcaption>After confirming: the clock is running and the due date is set. Fake order.</figcaption></figure>
-<figure><a class="shot" href="/case-studies/fabricator-order-portal/img/phone.jpg"><img src="/case-studies/fabricator-order-portal/img/phone.jpg" alt="The portal on a phone" loading="lazy"></a><figcaption>The same page on a phone.</figcaption></figure>
+<figure><a class="shot" href="/case-studies/fabricator-order-portal/img/confirmed.jpg"><img src="/case-studies/fabricator-order-portal/img/confirmed.webp" srcset="/case-studies/fabricator-order-portal/img/confirmed-800.webp 800w, /case-studies/fabricator-order-portal/img/confirmed.webp 1400w" sizes="(min-width: 820px) 760px, 100vw" width="1400" height="3230" alt="The same order after the customer confirms" loading="lazy"></a><figcaption>After confirming: the clock is running and the due date is set. Fake order.</figcaption></figure>
+<figure><a class="shot" href="/case-studies/fabricator-order-portal/img/phone.jpg"><img src="/case-studies/fabricator-order-portal/img/phone.webp" width="600" height="8011" alt="The portal on a phone" loading="lazy"></a><figcaption>The same page on a phone.</figcaption></figure>
 <h2 id="how-it-was-designed">How it was designed</h2>
 <hr class="rule">
 <p>Through the build, the whole plan lived on one shared Figma board the client could read: what the customer sees, what changes on their tracker, and what was left out on purpose. The working map underneath it is where the rules were worked out first. Customer details and contact details are blurred.</p>
-<figure><a class="shot" href="/case-studies/fabricator-order-portal/img/design-flow.jpg"><img src="/case-studies/fabricator-order-portal/img/design-flow.jpg" alt="The customer's path, start to finish" loading="lazy"></a><figcaption>The customer's path, colour-coded by who acts at each step, and how files come back to the shop.</figcaption></figure>
-<figure><a class="shot" href="/case-studies/fabricator-order-portal/img/design-tracker.jpg"><img src="/case-studies/fabricator-order-portal/img/design-tracker.jpg" alt="What changes on the tracker" loading="lazy"></a><figcaption>The tracker gains columns and loses none. The job screen and documents list use example values.</figcaption></figure>
-<figure><a class="shot" href="/case-studies/fabricator-order-portal/img/design-edges.jpg"><img src="/case-studies/fabricator-order-portal/img/design-edges.jpg" alt="What the project is not" loading="lazy"></a><figcaption>The edges, agreed before the build started.</figcaption></figure>
-<figure><a class="shot" href="/case-studies/fabricator-order-portal/img/design-working-map.jpg"><img src="/case-studies/fabricator-order-portal/img/design-working-map.jpg" alt="The working map" loading="lazy"></a><figcaption>The working map: gates that hold the clock, reminders that stop themselves, and one update button. Superseded by the plan above, kept because it shows the thinking.</figcaption></figure>
+<figure><a class="shot" href="/case-studies/fabricator-order-portal/img/design-flow.jpg"><img src="/case-studies/fabricator-order-portal/img/design-flow.webp" srcset="/case-studies/fabricator-order-portal/img/design-flow-800.webp 800w, /case-studies/fabricator-order-portal/img/design-flow.webp 1600w" sizes="(min-width: 820px) 760px, 100vw" width="1600" height="1372" alt="The customer's path, start to finish" loading="lazy"></a><figcaption>The customer's path, colour-coded by who acts at each step, and how files come back to the shop.</figcaption></figure>
+<figure><a class="shot" href="/case-studies/fabricator-order-portal/img/design-tracker.jpg"><img src="/case-studies/fabricator-order-portal/img/design-tracker.webp" srcset="/case-studies/fabricator-order-portal/img/design-tracker-800.webp 800w, /case-studies/fabricator-order-portal/img/design-tracker.webp 1600w" sizes="(min-width: 820px) 760px, 100vw" width="1600" height="1911" alt="What changes on the tracker" loading="lazy"></a><figcaption>The tracker gains columns and loses none. The job screen and documents list use example values.</figcaption></figure>
+<figure><a class="shot" href="/case-studies/fabricator-order-portal/img/design-edges.jpg"><img src="/case-studies/fabricator-order-portal/img/design-edges.webp" srcset="/case-studies/fabricator-order-portal/img/design-edges-800.webp 800w, /case-studies/fabricator-order-portal/img/design-edges.webp 1600w" sizes="(min-width: 820px) 760px, 100vw" width="1600" height="535" alt="What the project is not" loading="lazy"></a><figcaption>The edges, agreed before the build started.</figcaption></figure>
+<figure><a class="shot" href="/case-studies/fabricator-order-portal/img/design-working-map.jpg"><img src="/case-studies/fabricator-order-portal/img/design-working-map.webp" srcset="/case-studies/fabricator-order-portal/img/design-working-map-800.webp 800w, /case-studies/fabricator-order-portal/img/design-working-map.webp 1400w" sizes="(min-width: 820px) 760px, 100vw" width="1400" height="2280" alt="The working map" loading="lazy"></a><figcaption>The working map: gates that hold the clock, reminders that stop themselves, and one update button. Superseded by the plan above, kept because it shows the thinking.</figcaption></figure>
 <h2 id="the-paperwork">The paperwork</h2>
 <hr class="rule">
 <p>These are the documents J2 received, as sent, with people, places, contact details and prices taken out.</p>
 <div class="docs">
-<a class="doc" href="/case-studies/fabricator-order-portal/docs/2026-09-scope-addendum-ii.pdf"><span class="cover"><img src="/case-studies/fabricator-order-portal/docs/2026-09-scope-addendum-ii.jpg" alt="" loading="lazy"></span><span class="dbody"><b>Scope Addendum II</b><span>What was in scope, how it was paid, and the date the work was judged against.</span><span class="dmeta">Sept 2026 · 3 pages · Open PDF</span></span></a><a class="doc" href="/case-studies/fabricator-order-portal/docs/2026-09-18-where-we-are.pdf"><span class="cover"><img src="/case-studies/fabricator-order-portal/docs/2026-09-18-where-we-are.jpg" alt="" loading="lazy"></span><span class="dbody"><b>Where we are</b><span>A progress report at the scope freeze: eight plain statements of done, and where each stood.</span><span class="dmeta">Sept 18, 2026 · 4 pages · Open PDF</span></span></a>
+<a class="doc" href="/case-studies/fabricator-order-portal/docs/2026-09-scope-addendum-ii.pdf"><span class="cover"><img src="/case-studies/fabricator-order-portal/docs/2026-09-scope-addendum-ii.jpg" width="510" height="660" alt="" loading="lazy"></span><span class="dbody"><b>Scope Addendum II</b><span>What was in scope, how it was paid, and the date the work was judged against.</span><span class="dmeta">Sept 2026 · 3 pages · Open PDF</span></span></a><a class="doc" href="/case-studies/fabricator-order-portal/docs/2026-09-18-where-we-are.pdf"><span class="cover"><img src="/case-studies/fabricator-order-portal/docs/2026-09-18-where-we-are.jpg" width="510" height="660" alt="" loading="lazy"></span><span class="dbody"><b>Where we are</b><span>A progress report at the scope freeze: eight plain statements of done, and where each stood.</span><span class="dmeta">Sept 18, 2026 · 4 pages · Open PDF</span></span></a>
 </div>
   </article>
   <p class="source">Facts from the project repo, its pull requests, the Linear project and the blueprint, checked November 16, 2026. &quot;Unknown&quot; means none of them shows it. Screenshots show the real portal page with a fake order. J2 Systems agreed to be named on December 10, 2026; their phone and email stay blurred. <a href="/content/case-studies/fabricator-order-portal.md">Get this case study as Markdown</a>.</p>
@@ -177,7 +179,7 @@
   <div class="wrap">
     <div class="foot-mark"><p class="tagline">Build it true.</p><p>Plumbline Studio LLC<br>Roanoke, Virginia<br><a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a></p><p>In the Roanoke area? <a href="/owners/#roanoke">We can meet in person.</a></p></div>
     <div><h2>Work</h2><ul><li><a href="/products/">Products</a></li><li><a href="/case-studies/">Proof</a></li><li><a href="/how-a-build-runs/">How a build runs</a></li><li><a href="/owners/">Custom software in Roanoke</a></li></ul></div>
-    <div><h2>Studio</h2><ul><li><a href="/about/">Meet Kyle</a></li><li><a href="/partners/">How we work</a></li><li><a href="/resources/">Resources</a></li><li><a href="/trust/">Trust</a></li></ul></div>
+    <div><h2>Studio</h2><ul><li><a href="/about/">Meet Kyle</a></li><li><a href="/partners/">How we work</a></li><li><a href="/resources/">Resources</a></li><li><a href="/answers/">Answers</a></li><li><a href="/trust/">Trust</a></li></ul></div>
     <div><h2>Start</h2><ul><li><a href="https://orchestrator.plumblinestudio.dev/">The Orchestrator</a></li><li><a href="https://calendly.com/plumblinestudio/30min">Book 30 minutes</a></li><li><a href="https://clients.plumblinestudio.dev/">Client sign in</a></li></ul></div>
     <div><h2>Follow</h2><ul><li><a href="https://www.linkedin.com/company/plumbline-studio-roanoke/" target="_blank" rel="noopener" aria-label="Plumbline Studio on LinkedIn">LinkedIn</a></li><li><a href="https://www.facebook.com/plumblinestudio" target="_blank" rel="noopener" aria-label="Plumbline Studio on Facebook">Facebook</a></li><li><a href="https://www.instagram.com/plumblinestudio/" target="_blank" rel="noopener" aria-label="Plumbline Studio on Instagram">Instagram</a></li><li><a href="https://x.com/plumblinestudio" target="_blank" rel="noopener" aria-label="Plumbline Studio on X">X</a></li><li><a href="https://www.reddit.com/user/plumblinestudio/" target="_blank" rel="noopener" aria-label="Plumbline Studio on Reddit">Reddit</a></li></ul></div>
     <div class="foot-end"><span class="mode" role="group" aria-label="Look"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="light" aria-pressed="false">Light</button></span><button type="button" class="quiet-btn" aria-pressed="false">Quiet Mode</button><a href="/trust/#privacy">Privacy</a><a href="/resources/feed.xml">RSS</a></div>

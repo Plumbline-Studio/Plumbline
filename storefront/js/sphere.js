@@ -216,7 +216,14 @@ if (!canvas) return;
 const root = document.documentElement, calmer = matchMedia("(prefers-reduced-motion: reduce)");
 const LOOK = { halo: [.2, .1, .29], night: [.075, .04, .105] }, EVERY = 1000 / 30;
 const mood = { ...CALM }, wants = { ...CALM };
-let drawing = drawSphere(canvas, LOOK, false), seen = true, asked = 0, last = 0, clock = 0, turned = 0, moving = 0;
+// Where a computer has no graphics chip to give, drawing this falls to the main processor and holds up the whole page.
+// So ask first, and keep the still picture there. Where it can draw, it starts once the page is up.
+const able = () => {
+  const gl = document.createElement("canvas").getContext("webgl2", { failIfMajorPerformanceCaveat: true });
+  if (!gl) return false;
+  const give = gl.getExtension("WEBGL_lose_context"); if (give) give.loseContext(); return true;
+};
+let drawing = null, seen = true, asked = 0, last = 0, clock = 0, turned = 0, moving = 0;
 const still = () => root.hasAttribute("data-quiet") || calmer.matches;
 const once = () => drawing && drawing.frame(clock, mood, turned);
 // The globe sits right of the words on a computer, and under them on a phone. The plumb line hangs through its middle.
@@ -228,7 +235,7 @@ const fit = () => {
   const dot = Math.min(devicePixelRatio || 1, 2), w = box.clientWidth, all = box.clientHeight;
   if (!w || !all) return;
   const phone = w < 900, at = place(w, all), h = phone ? Math.min(STRIP, all) : all, top = phone ? Math.round(Math.min(Math.max(at.y - h / 2, 0), all - h)) : 0;
-  canvas.style.top = top + "px"; canvas.style.height = h + "px";
+  canvas.style.transform = `translateY(${top}px)`; canvas.style.height = h + "px";
   const wide = Math.round(w * dot), high = Math.round(h * dot);
   if (canvas.width !== wide || canvas.height !== high) { canvas.width = wide; canvas.height = high; }
   if (drawing) drawing.place({ ...at, y: at.y - top }, phone ? .8 : 1.15);
@@ -261,6 +268,9 @@ if (words) {
   words.addEventListener("blur", () => { wants.listening = 0; });
   words.addEventListener("input", () => { wants.voice = Math.min(.5, wants.voice + .16); });
 }
-fit(); run();
+fit();
+const start = () => { if (!able()) return; drawing = drawSphere(canvas, LOOK, false); fit(); run(); };
+const soon = () => (window.requestIdleCallback ? requestIdleCallback(start, { timeout: 1500 }) : setTimeout(start, 200));
+if (document.readyState === "complete") soon(); else addEventListener("load", soon);
 
 })();

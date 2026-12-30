@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Two websites and the admin backend staff build on · Plumbline Studio</title>
-<meta name="description" content="Renaissance makes custom lighting and furniture in Roanoke. It sells under two brands. I built both websites and the admin backend its staff use to build on them. Staff now run it without me.">
+<title>Two catalog websites a manufacturer’s staff run · Plumbline Studio</title>
+<meta name="description" content="A custom lighting and furniture maker in Roanoke, Virginia has two websites on one content system. How they were built and handed to the staff who edit them.">
 <link rel="canonical" href="https://plumblinestudio.dev/case-studies/renaissance/">
-<meta property="og:title" content="Two websites and the admin backend staff build on · Plumbline Studio">
-<meta property="og:description" content="Renaissance makes custom lighting and furniture in Roanoke. It sells under two brands. I built both websites and the admin backend its staff use to build on them. Staff now run it without me.">
+<meta property="og:title" content="Two catalog websites a manufacturer’s staff run · Plumbline Studio">
+<meta property="og:description" content="A custom lighting and furniture maker in Roanoke, Virginia has two websites on one content system. How they were built and handed to the staff who edit them.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://plumblinestudio.dev/case-studies/renaissance/">
 <meta property="og:image" content="https://plumblinestudio.dev/case-studies/renaissance/img/hospitality-home.jpg">
@@ -25,14 +25,17 @@
   {
    "@type": "Article",
    "headline": "Two websites and the admin backend staff build on",
-   "description": "Renaissance makes custom lighting and furniture in Roanoke. It sells under two brands. I built both websites and the admin backend its staff use to build on them. Staff now run it without me.",
+   "description": "A custom lighting and furniture maker in Roanoke, Virginia has two websites on one content system. How they were built and handed to the staff who edit them.",
    "url": "https://plumblinestudio.dev/case-studies/renaissance/",
+   "mainEntityOfPage": "https://plumblinestudio.dev/case-studies/renaissance/",
    "datePublished": "2026-08-21",
+   "dateModified": "2026-12-30",
    "image": "https://plumblinestudio.dev/case-studies/renaissance/img/hospitality-home.jpg",
    "author": {
     "@type": "Person",
+    "@id": "https://plumblinestudio.dev/#kyle",
     "name": "Kyle Knight",
-    "url": "https://plumblinestudio.dev/#kyle"
+    "url": "https://plumblinestudio.dev/about/"
    },
    "publisher": {
     "@type": "ProfessionalService",
@@ -68,9 +71,8 @@
  ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/js/theme.js"></script>
 <link rel="stylesheet" href="/css/look.css">
 </head>
@@ -100,7 +102,7 @@
     <button type="button" data-show="technical" aria-pressed="false">Technical</button>
   </div>
   <div class="glance" aria-label="At a glance"><div class="fact"><b>2</b><span>websites live on the company's own domains</span></div><div class="fact"><b>351</b><span>commits across both repos, March to August 2026</span></div><div class="fact"><b>25</b><span>content types in one shared Studio</span></div></div>
-  <figure class="lead-shot"><a class="shot" href="https://www.rclfinc.com/" target="_blank" rel="noopener"><img src="/case-studies/renaissance/img/hospitality-home.jpg" alt="" loading="lazy"></a><figcaption>The hospitality site's home page. <a href="https://www.rclfinc.com/" target="_blank" rel="noopener">Visit rclfinc.com</a></figcaption></figure>
+  <figure class="lead-shot"><a class="shot" href="https://www.rclfinc.com/" target="_blank" rel="noopener"><img src="/case-studies/renaissance/img/hospitality-home.webp" srcset="/case-studies/renaissance/img/hospitality-home-800.webp 800w, /case-studies/renaissance/img/hospitality-home.webp 1440w" sizes="(min-width: 820px) 760px, 100vw" width="1440" height="900" alt="The Renaissance hospitality site's home page, with pendant lights over a hotel bar." fetchpriority="high"></a><figcaption>The hospitality site's home page. <a href="https://www.rclfinc.com/" target="_blank" rel="noopener">Visit rclfinc.com</a></figcaption></figure>
   <dl class="meta"><div><dt>Client</dt><dd>Renaissance Contract Lighting &amp; Furnishings, a custom lighting and furniture maker</dd></div><div><dt>Role</dt><dd>Lead developer (in-house, as an employee)</dd></div><div><dt>Landed</dt><dd>Aug 21, 2026</dd></div><div><dt>Stack</dt><dd>Next.js · Sanity · Vercel</dd></div><div><dt>Reaches</dt><dd>Hotel and restaurant designers, landscape architects, public agencies, and the company's own staff</dd></div><div><dt>Naming</dt><dd>Named. Sign-off: Kyle Knight, studio decision (no written OK from the company), Nov 15, 2026</dd></div></dl>
   <nav class="toc" aria-label="On this page"><span>On this page</span><a href="#the-story">The story</a><a href="#the-blueprint">The blueprint</a><a href="#what-it-looks-like">What it looks like</a></nav>
   <article class="body" id="the-story" data-current="plain">
@@ -131,7 +133,7 @@
 <p>No blueprint. This work predates them: my first blueprint was written on August 27, 2026, a week after this handover.</p>
 <h2 id="what-it-looks-like">What it looks like</h2>
 <hr class="rule">
-<figure><a class="shot" href="https://www.rclfsitefurnishings.com/" target="_blank" rel="noopener"><img src="/case-studies/renaissance/img/site-furnishings-home.jpg" alt="The site furnishings site" loading="lazy"></a><figcaption>The site furnishings site's home page. <a href="https://www.rclfsitefurnishings.com/" target="_blank" rel="noopener">Visit rclfsitefurnishings.com</a></figcaption></figure>
+<figure><a class="shot" href="https://www.rclfsitefurnishings.com/" target="_blank" rel="noopener"><img src="/case-studies/renaissance/img/site-furnishings-home.webp" srcset="/case-studies/renaissance/img/site-furnishings-home-800.webp 800w, /case-studies/renaissance/img/site-furnishings-home.webp 1440w" sizes="(min-width: 820px) 760px, 100vw" width="1440" height="900" alt="The site furnishings site" loading="lazy"></a><figcaption>The site furnishings site's home page. <a href="https://www.rclfsitefurnishings.com/" target="_blank" rel="noopener">Visit rclfsitefurnishings.com</a></figcaption></figure>
   </article>
   <section class="series"><h2>In this series</h2><hr class="rule"><div class="parts"><a class="part" href="/case-studies/renaissance-hospitality/"><b>Role Playbook: staff run their own website, no developer needed</b><span>Every change to the old site needed a developer. Now staff add and change 2,400 products and 210 projects themselves. A 13-page handbook shows them how. It was built so they would not need me.</span></a><a class="part" href="/case-studies/renaissance-site-furnishings/"><b>Spec Catalog: buyers pick from what the maker really makes</b><span>Buyers asked for things the shop does not make. Now 262 outdoor models sit in 13 groups, each with a spec sheet a buyer can print. A landscape architect can choose without a phone call.</span></a><a class="part" href="/case-studies/renaissance-content-system/"><b>One Record: a product sold under two brands is edited once</b><span>The same products were typed into two websites. Now each product is one record in the admin backend. Staff change it once, and both sites show it. 99.7% of old photos were matched to the right project.</span></a></div></section>
   <p class="source">Facts from the two website repos (now owned by the company), their live sites and my design notes, checked November 15, 2026. &quot;Unknown&quot; means none of them shows it. Product pages shown; pages naming the client's customers are left out. <a href="/content/case-studies/renaissance.md">Get this case study as Markdown</a>.</p>
@@ -146,7 +148,7 @@
   <div class="wrap">
     <div class="foot-mark"><p class="tagline">Build it true.</p><p>Plumbline Studio LLC<br>Roanoke, Virginia<br><a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a></p><p>In the Roanoke area? <a href="/owners/#roanoke">We can meet in person.</a></p></div>
     <div><h2>Work</h2><ul><li><a href="/products/">Products</a></li><li><a href="/case-studies/">Proof</a></li><li><a href="/how-a-build-runs/">How a build runs</a></li><li><a href="/owners/">Custom software in Roanoke</a></li></ul></div>
-    <div><h2>Studio</h2><ul><li><a href="/about/">Meet Kyle</a></li><li><a href="/partners/">How we work</a></li><li><a href="/resources/">Resources</a></li><li><a href="/trust/">Trust</a></li></ul></div>
+    <div><h2>Studio</h2><ul><li><a href="/about/">Meet Kyle</a></li><li><a href="/partners/">How we work</a></li><li><a href="/resources/">Resources</a></li><li><a href="/answers/">Answers</a></li><li><a href="/trust/">Trust</a></li></ul></div>
     <div><h2>Start</h2><ul><li><a href="https://orchestrator.plumblinestudio.dev/">The Orchestrator</a></li><li><a href="https://calendly.com/plumblinestudio/30min">Book 30 minutes</a></li><li><a href="https://clients.plumblinestudio.dev/">Client sign in</a></li></ul></div>
     <div><h2>Follow</h2><ul><li><a href="https://www.linkedin.com/company/plumbline-studio-roanoke/" target="_blank" rel="noopener" aria-label="Plumbline Studio on LinkedIn">LinkedIn</a></li><li><a href="https://www.facebook.com/plumblinestudio" target="_blank" rel="noopener" aria-label="Plumbline Studio on Facebook">Facebook</a></li><li><a href="https://www.instagram.com/plumblinestudio/" target="_blank" rel="noopener" aria-label="Plumbline Studio on Instagram">Instagram</a></li><li><a href="https://x.com/plumblinestudio" target="_blank" rel="noopener" aria-label="Plumbline Studio on X">X</a></li><li><a href="https://www.reddit.com/user/plumblinestudio/" target="_blank" rel="noopener" aria-label="Plumbline Studio on Reddit">Reddit</a></li></ul></div>
     <div class="foot-end"><span class="mode" role="group" aria-label="Look"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="light" aria-pressed="false">Light</button></span><button type="button" class="quiet-btn" aria-pressed="false">Quiet Mode</button><a href="/trust/#privacy">Privacy</a><a href="/resources/feed.xml">RSS</a></div>

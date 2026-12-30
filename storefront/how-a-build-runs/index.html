@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How a build runs · Plumbline Studio</title>
-<meta name="description" content="Fixed-price custom software, step by step: a free call, a paid diagnostic, one page that defines done, the build, handover, and updates at $100 an hour when you need them.">
+<title>How a custom software build runs, step by step · Plumbline Studio</title>
+<meta name="description" content="Nine steps from a free call to handover: a diagnostic credited toward the build, one page that defines done, a fixed price paid in halves, and notes your team can use.">
 <link rel="canonical" href="https://plumblinestudio.dev/how-a-build-runs/">
 <meta property="og:title" content="How a build runs · Plumbline Studio">
-<meta property="og:description" content="Free call, diagnostic, one page that defines done, build, handover, updates when you need them. What you can expect at every step.">
+<meta property="og:description" content="Nine steps from a free call to handover: a diagnostic credited toward the build, one page that defines done, a fixed price paid in halves, and notes your team can use.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://plumblinestudio.dev/how-a-build-runs/">
 <meta property="og:image" content="https://plumblinestudio.dev/og/plumbline-studio.jpg">
@@ -87,11 +87,8 @@
  ]
 }
 </script>
-<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
-<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/js/theme.js"></script>
 <link rel="stylesheet" href="/css/look.css">
 </head>
@@ -105,10 +102,11 @@
     <button class="navbtn" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false" onclick="var t=this.closest('.top');t.classList.toggle('open');this.setAttribute('aria-expanded',t.classList.contains('open'))"><i></i><i></i></button>
   </div>
 </header>
+<main>
 <div class="masthead night">
 <header class="hero wrap">
-  <p class="kicker">How a build runs</p>
-  <h1>What to expect,<br>step by step.</h1>
+  <p class="kicker">What to expect</p>
+  <h1>How a custom build runs, step by step.</h1>
   <p class="lede">Every build follows the same path, from the first call to the month after handover.</p>
   <div class="btns"><a class="cta btn" href="https://orchestrator.plumblinestudio.dev/">Show me what's stuck</a><a class="cta ghost btn" href="https://calendly.com/plumblinestudio/30min" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/plumblinestudio/30min'});return false;}">Book the free 30-minute call</a></div>
   <span class="subcta">Prefer email? <a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a></span>
@@ -116,7 +114,7 @@
 </header>
 </div>
 
-<main class="wrap build-page">
+<div class="wrap build-page">
 
 <section id="steps">
   <div class="sec-h">
@@ -226,13 +224,14 @@
   </div>
 </section>
 
+</div>
 </main>
 
 <footer class="foot night">
   <div class="wrap">
     <div class="foot-mark"><p class="tagline">Build it true.</p><p>Plumbline Studio LLC<br>Roanoke, Virginia<br><a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a></p><p>In the Roanoke area? <a href="/owners/#roanoke">We can meet in person.</a></p></div>
     <div><h2>Work</h2><ul><li><a href="/products/">Products</a></li><li><a href="/case-studies/">Proof</a></li><li><a href="/how-a-build-runs/">How a build runs</a></li><li><a href="/owners/">Custom software in Roanoke</a></li></ul></div>
-    <div><h2>Studio</h2><ul><li><a href="/about/">Meet Kyle</a></li><li><a href="/partners/">How we work</a></li><li><a href="/resources/">Resources</a></li><li><a href="/trust/">Trust</a></li></ul></div>
+    <div><h2>Studio</h2><ul><li><a href="/about/">Meet Kyle</a></li><li><a href="/partners/">How we work</a></li><li><a href="/resources/">Resources</a></li><li><a href="/answers/">Answers</a></li><li><a href="/trust/">Trust</a></li></ul></div>
     <div><h2>Start</h2><ul><li><a href="https://orchestrator.plumblinestudio.dev/">The Orchestrator</a></li><li><a href="https://calendly.com/plumblinestudio/30min">Book 30 minutes</a></li><li><a href="https://clients.plumblinestudio.dev/">Client sign in</a></li></ul></div>
     <div><h2>Follow</h2><ul><li><a href="https://www.linkedin.com/company/plumbline-studio-roanoke/" target="_blank" rel="noopener" aria-label="Plumbline Studio on LinkedIn">LinkedIn</a></li><li><a href="https://www.facebook.com/plumblinestudio" target="_blank" rel="noopener" aria-label="Plumbline Studio on Facebook">Facebook</a></li><li><a href="https://www.instagram.com/plumblinestudio/" target="_blank" rel="noopener" aria-label="Plumbline Studio on Instagram">Instagram</a></li><li><a href="https://x.com/plumblinestudio" target="_blank" rel="noopener" aria-label="Plumbline Studio on X">X</a></li><li><a href="https://www.reddit.com/user/plumblinestudio/" target="_blank" rel="noopener" aria-label="Plumbline Studio on Reddit">Reddit</a></li></ul></div>
     <div class="foot-end"><span class="mode" role="group" aria-label="Look"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="light" aria-pressed="false">Light</button></span><button type="button" class="quiet-btn" aria-pressed="false">Quiet Mode</button><a href="/trust/#privacy">Privacy</a><a href="/resources/feed.xml">RSS</a></div>

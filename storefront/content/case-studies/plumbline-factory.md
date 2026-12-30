@@ -1,9 +1,12 @@
 ---
 title: The Factory, one container for the whole studio
 summary: The studio's tools, client work and AI workers folded into one Docker container and one Django app, with one gate and one set of rules. Five of nine build phases are done.
+search_title: One Django app to run a whole software studio
+search_description: The studio’s tools, client work and AI workers folded into one container and one Django app. What was built, the design choices and what is still open.
 client: My own studio
 visibility: public
 date: 2026-11-11
+updated: 2026-12-30
 role: Founder and builder, with a swarm of AI agents
 stack: Python · Django · Postgres · Docker
 reaches: The studio today

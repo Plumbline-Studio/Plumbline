@@ -47,6 +47,11 @@ jobs:
       - name: Resources
         run: node scripts/build-resources.mjs --check
 
+      # Every page has what a search engine and an AI assistant need: one headline, its own title and
+      # description, structured data that agrees with the page, and a way in from another page.
+      - name: Search
+        run: node scripts/check-search.mjs
+
       # sitemap.xml must be well-formed.
       - name: Sitemap
         run: |

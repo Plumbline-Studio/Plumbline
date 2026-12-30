@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>One Record: a product sold under two brands is edited once · Plumbline Studio</title>
-<meta name="description" content="The same products were typed into two websites. Now each product is one record in the admin backend. Staff change it once, and both sites show it. 99.7% of old photos were matched to the right project.">
+<title>Ending double entry across two websites · Plumbline Studio</title>
+<meta name="description" content="The same products were typed into two websites. Now each product is one record that staff change once, and both sites show it. How the content system was built.">
 <link rel="canonical" href="https://plumblinestudio.dev/case-studies/renaissance-content-system/">
-<meta property="og:title" content="One Record: a product sold under two brands is edited once · Plumbline Studio">
-<meta property="og:description" content="The same products were typed into two websites. Now each product is one record in the admin backend. Staff change it once, and both sites show it. 99.7% of old photos were matched to the right project.">
+<meta property="og:title" content="Ending double entry across two websites · Plumbline Studio">
+<meta property="og:description" content="The same products were typed into two websites. Now each product is one record that staff change once, and both sites show it. How the content system was built.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://plumblinestudio.dev/case-studies/renaissance-content-system/">
 <meta property="og:image" content="https://plumblinestudio.dev/case-studies/renaissance-content-system/img/content-model.jpg">
@@ -25,14 +25,17 @@
   {
    "@type": "Article",
    "headline": "One Record: a product sold under two brands is edited once",
-   "description": "The same products were typed into two websites. Now each product is one record in the admin backend. Staff change it once, and both sites show it. 99.7% of old photos were matched to the right project.",
+   "description": "The same products were typed into two websites. Now each product is one record that staff change once, and both sites show it. How the content system was built.",
    "url": "https://plumblinestudio.dev/case-studies/renaissance-content-system/",
+   "mainEntityOfPage": "https://plumblinestudio.dev/case-studies/renaissance-content-system/",
    "datePublished": "2026-08-21",
+   "dateModified": "2026-12-30",
    "image": "https://plumblinestudio.dev/case-studies/renaissance-content-system/img/content-model.jpg",
    "author": {
     "@type": "Person",
+    "@id": "https://plumblinestudio.dev/#kyle",
     "name": "Kyle Knight",
-    "url": "https://plumblinestudio.dev/#kyle"
+    "url": "https://plumblinestudio.dev/about/"
    },
    "publisher": {
     "@type": "ProfessionalService",
@@ -74,9 +77,8 @@
  ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/js/theme.js"></script>
 <link rel="stylesheet" href="/css/look.css">
 </head>
@@ -141,7 +143,7 @@
 <p>No blueprint: this work predates them.</p>
 <h2 id="what-it-looks-like">What it looks like</h2>
 <hr class="rule">
-<figure><a class="shot" href="/case-studies/renaissance-content-system/img/content-model.jpg"><img src="/case-studies/renaissance-content-system/img/content-model.jpg" alt="The content model" loading="lazy"></a><figcaption>One Studio, two websites: what each site reads, and how content gets in. Drawn from the schema files.</figcaption></figure>
+<figure><a class="shot" href="/case-studies/renaissance-content-system/img/content-model.jpg"><img src="/case-studies/renaissance-content-system/img/content-model.webp" srcset="/case-studies/renaissance-content-system/img/content-model-800.webp 800w, /case-studies/renaissance-content-system/img/content-model.webp 1600w" sizes="(min-width: 820px) 760px, 100vw" width="1600" height="802" alt="The content model" loading="lazy"></a><figcaption>One Studio, two websites: what each site reads, and how content gets in. Drawn from the schema files.</figcaption></figure>
   </article>
   <section class="series"><h2>The rest of the series</h2><hr class="rule"><p>Part of <a href="/case-studies/renaissance/">Two websites and the admin backend staff build on</a>.</p><div class="parts"><a class="part" href="/case-studies/renaissance-hospitality/"><b>Role Playbook: staff run their own website, no developer needed</b><span>Every change to the old site needed a developer. Now staff add and change 2,400 products and 210 projects themselves. A 13-page handbook shows them how. It was built so they would not need me.</span></a><a class="part" href="/case-studies/renaissance-site-furnishings/"><b>Spec Catalog: buyers pick from what the maker really makes</b><span>Buyers asked for things the shop does not make. Now 262 outdoor models sit in 13 groups, each with a spec sheet a buyer can print. A landscape architect can choose without a phone call.</span></a></div></section>
   <p class="source">Facts from the content schemas, migration scripts and design notes in the renaissance-hospitality repo (now owned by the company), checked November 15, 2026. The diagram is drawn from the schema files. Screenshots of the Studio itself are to come; it sits behind the company's login. <a href="/content/case-studies/renaissance-content-system.md">Get this case study as Markdown</a>.</p>
@@ -156,7 +158,7 @@
   <div class="wrap">
     <div class="foot-mark"><p class="tagline">Build it true.</p><p>Plumbline Studio LLC<br>Roanoke, Virginia<br><a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a></p><p>In the Roanoke area? <a href="/owners/#roanoke">We can meet in person.</a></p></div>
     <div><h2>Work</h2><ul><li><a href="/products/">Products</a></li><li><a href="/case-studies/">Proof</a></li><li><a href="/how-a-build-runs/">How a build runs</a></li><li><a href="/owners/">Custom software in Roanoke</a></li></ul></div>
-    <div><h2>Studio</h2><ul><li><a href="/about/">Meet Kyle</a></li><li><a href="/partners/">How we work</a></li><li><a href="/resources/">Resources</a></li><li><a href="/trust/">Trust</a></li></ul></div>
+    <div><h2>Studio</h2><ul><li><a href="/about/">Meet Kyle</a></li><li><a href="/partners/">How we work</a></li><li><a href="/resources/">Resources</a></li><li><a href="/answers/">Answers</a></li><li><a href="/trust/">Trust</a></li></ul></div>
     <div><h2>Start</h2><ul><li><a href="https://orchestrator.plumblinestudio.dev/">The Orchestrator</a></li><li><a href="https://calendly.com/plumblinestudio/30min">Book 30 minutes</a></li><li><a href="https://clients.plumblinestudio.dev/">Client sign in</a></li></ul></div>
     <div><h2>Follow</h2><ul><li><a href="https://www.linkedin.com/company/plumbline-studio-roanoke/" target="_blank" rel="noopener" aria-label="Plumbline Studio on LinkedIn">LinkedIn</a></li><li><a href="https://www.facebook.com/plumblinestudio" target="_blank" rel="noopener" aria-label="Plumbline Studio on Facebook">Facebook</a></li><li><a href="https://www.instagram.com/plumblinestudio/" target="_blank" rel="noopener" aria-label="Plumbline Studio on Instagram">Instagram</a></li><li><a href="https://x.com/plumblinestudio" target="_blank" rel="noopener" aria-label="Plumbline Studio on X">X</a></li><li><a href="https://www.reddit.com/user/plumblinestudio/" target="_blank" rel="noopener" aria-label="Plumbline Studio on Reddit">Reddit</a></li></ul></div>
     <div class="foot-end"><span class="mode" role="group" aria-label="Look"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="light" aria-pressed="false">Light</button></span><button type="button" class="quiet-btn" aria-pressed="false">Quiet Mode</button><a href="/trust/#privacy">Privacy</a><a href="/resources/feed.xml">RSS</a></div>

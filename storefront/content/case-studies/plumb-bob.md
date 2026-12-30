@@ -1,10 +1,13 @@
 ---
 title: Plumb-bob, a checker that asks whether it should exist
 summary: A GitHub Action that checks a change in three layers, from "does it work?" to "should it exist this way?". It is built and released, and honestly not yet reliable enough to gate client work.
+search_title: Plumb-bob, a GitHub Action that asks why
+search_description: It checks a code change in three layers, from whether it works to whether it should exist this way. Built and released, and not yet reliable enough for client work.
 client: My own studio
 art: hanging-bob
 visibility: public
 date: 2026-10-01
+updated: 2026-12-30
 role: Founder and builder
 stack: TypeScript · Playwright · Claude · GitHub Actions
 reaches: Open source; not yet in any client's CI
