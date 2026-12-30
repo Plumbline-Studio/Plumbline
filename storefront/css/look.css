@@ -425,6 +425,7 @@ blockquote { padding-left: 22px; border-left: 1px solid var(--mark); color: var(
 .answer { padding: clamp(24px, 3.4vw, 42px); }
 .answer p:not(.kicker) { font: 500 clamp(1.2rem, 1.8vw, 1.44rem)/1.5 var(--say); }
 .wrap > .answer { margin-top: var(--rest); }
+.answer + .ctx-art { margin-top: 26px; }
 .points, .two-up { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px clamp(24px, 3vw, 44px); }
 .point:not(p) { padding-top: 16px; border-top: 1px solid var(--line); color: var(--soft); }
 .points b { color: var(--ink); }
