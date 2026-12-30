@@ -258,9 +258,9 @@ ${html}
   </article>
 ${run}${pdfBox}
   ${shareBar(a, url)}
-  <p class="source">Want more like this? <a href="${KYLE}" target="_blank" rel="noopener">Connect with me on LinkedIn</a>, or <a href="${ACCOUNTS[0][1]}" target="_blank" rel="noopener">follow Plumbline Studio</a> there.</p>
 ${a.companion ? `  <section class="companion" aria-label="The companion essay">\n${essayCard(bySlug.get(a.companion), 'The companion essay')}\n  </section>\n` : ''}  <p class="source"><a href="/content/resources/${a.slug}.md">Get this article as Markdown</a>.</p>
 ${CTA}
+  <p class="source">Want more like this? <a href="${KYLE}" target="_blank" rel="noopener">Connect with me on LinkedIn</a>, or <a href="${ACCOUNTS[0][1]}" target="_blank" rel="noopener">follow Plumbline Studio</a> there.</p>
 </div>
 </main>
 ${FOOT}
