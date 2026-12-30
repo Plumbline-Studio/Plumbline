@@ -1,6 +1,8 @@
 ---
 title: Approvals Portal: the lead-time clock waits for the customer's yes
 summary: Jobs sat waiting on the customer, and due dates slipped. Now each customer gets a private link. They check their order and say yes. The lead time starts that day.
+search_title: Customer approval portal for a commercial fabricator
+search_description: J2 Systems starts each job’s lead time when the customer confirms the order on a private page. How it was built, by Plumbline Studio in Roanoke, Virginia.
 client: A commercial fabricator
 client_name: J2 Systems
 signoff_by: Mark Hollingshead, Owner and Head of Sales and Marketing

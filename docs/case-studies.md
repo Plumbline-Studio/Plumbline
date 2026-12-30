@@ -45,6 +45,7 @@ Flat `key: value` lines between `---` fences. Lists are `[a, b]`.
 |---|---|---|
 | `title` | yes | The case study's name, in plain words. |
 | `summary` | yes | One or two sentences. Used on cards, in `llms.txt` and as the page description. |
+| `search_title`, `search_description` | no | The page name and description that search results and shared links show, when plainer words would be searched for. The headline and cards keep `title` and `summary`. |
 | `client` | yes | The public label for the client, anonymized: "A nonprofit staff platform". |
 | `visibility` | yes | `public` or `unlisted`. See below. |
 | `date` | yes | `YYYY-MM-DD`: when the work landed (merged or delivered). Shown as "Landed". |
