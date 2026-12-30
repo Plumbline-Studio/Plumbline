@@ -30,7 +30,7 @@ export const top = (here) => `<header class="top night">
 </header>`;
 
 const FOOT_LINKS = [
-  ['Work', [['Products', '/products/'], ['Proof', '/case-studies/'], ['How a build runs', '/how-a-build-runs/'], ['Own a business?', '/owners/']]],
+  ['Work', [['Products', '/products/'], ['Proof', '/case-studies/'], ['How a build runs', '/how-a-build-runs/'], ['Custom software in Roanoke', '/owners/']]],
   ['Studio', [['Meet Kyle', '/about/'], ['How we work', '/partners/'], ['Resources', '/resources/'], ['Trust', '/trust/']]],
   ['Start', [['The Orchestrator', ORCHESTRATOR], ['Book 30 minutes', 'https://calendly.com/plumblinestudio/30min'], ['Client sign in', 'https://clients.plumblinestudio.dev/']]],
 ];
