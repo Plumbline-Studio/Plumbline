@@ -293,6 +293,14 @@ ${a.art ? `    <img class="${esc(a.art)}" src="/img/context/${esc(a.art)}-700.we
       <span class="essay-more">Read the essay</span>
     </span>
   </a>`;
+// The answer pages are written by hand in storefront/answers/. The Resources list points to these.
+const ANSWERS = [
+  ['what-to-automate-first', 'What should I automate first in my business?', 'Four questions to score the work on your plate, and the rule to write before you touch any software.'],
+  ['buy-software-or-build-it', 'Should I buy software, build it with AI, or pay someone?', 'Where each one works, and who looks after it in six months.'],
+  ['did-the-job-make-money', 'How do I know if a job made what I quoted?', 'Five lines per job, a column for approved changes, and a worked example.'],
+  ['keep-old-revisions-off-the-shop-floor', 'How do I keep old revisions off the shop floor?', 'How to recall paper after a change, and when paper stops being enough.'],
+];
+
 function indexPage(all) {
   // Essays read in the order they were written; two of them sit side by side as a pair.
   const feat = all.filter((a) => a.featured === 'true').sort((x, y) => x.date.localeCompare(y.date));
@@ -329,6 +337,18 @@ ${feat.length ? `  <section class="featured${feat.length > 1 ? ' pair' : ''}" ar
 ${feat.map((a) => essayCard(a)).join('\n')}
   </section>
 ` : ctxArt('shelf')}${list.length ? `  <div class="grid">\n${cards}\n  </div>` : empty}
+  <section class="index-head" id="answers">
+    <h2>Questions owners ask</h2>
+    <p>One question to a page, answered completely, for owner operators who want to automate. <a href="/answers/">All the answers</a></p>
+  </section>
+  <div class="grid">
+${ANSWERS.map(([slug, q, s]) => `  <a class="card" href="/answers/${slug}/">
+    <span class="cbody">
+      <h2>${esc(q)}</h2>
+      <p>${esc(s)}</p>
+    </span>
+  </a>`).join('\n')}
+  </div>
 ${behind.length ? `  <section class="index-head" id="behind-the-work">
     <h2>Behind the work</h2>
     <p>How my own studio runs. This is not client work. Some of it is still being built, and each page shows where it stands.</p>
