@@ -9,6 +9,7 @@ into ~/.cache/plumbline-share. Writes:
   storefront/og/resources.jpg              the Resources list
   storefront/og/resources/<slug>.jpg       one per article in storefront/content/resources; a founder essay
                                            (`kind:` and `art:`) wears its own art
+  storefront/og/answers/<slug>.jpg         one per answer page that asks for it in its og:image
 The ground is scripts/share-ground.jpg, a still of the home page's sphere (js/sphere.js).
 For a new article, set `og: /og/resources/<slug>.jpg` in its front matter and run
 `node scripts/build-resources.mjs`. Run by hand; CI does not run it. Look at what it wrote.
@@ -16,6 +17,7 @@ For a new article, set `og: /og/resources/<slug>.jpg` in its front matter and ru
 
 from __future__ import annotations
 
+import html
 import re
 import sys
 import urllib.request
@@ -114,7 +116,7 @@ def home() -> None:
     save(img, SITE / "og" / "plumbline-studio.jpg")
 
 
-def article(path: Path, title: str, sub: str) -> None:
+def article(path: Path, title: str, sub: str, where: str = "resources") -> None:
     img = Image.open(GROUND).convert("RGB")
     name_line(img, LEFT, 64)
     d = ImageDraw.Draw(img)
@@ -131,7 +133,7 @@ def article(path: Path, title: str, sub: str) -> None:
     for ln in subs:
         d.text((LEFT, y), ln, font=font("do", 27), fill=SOFT, anchor="ls")
         y += 40
-    d.text((LEFT, 566), "plumblinestudio.dev/resources", font=font("do500", 21), fill=GOLD, anchor="ls")
+    d.text((LEFT, 566), f"plumblinestudio.dev/{where}", font=font("do500", 21), fill=GOLD, anchor="ls")
     save(img, path)
 
 
@@ -177,6 +179,15 @@ def front_matter(text: str) -> dict[str, str]:
     return {p.group(1): p.group(2).strip().strip("'\"") for p in pairs if p}
 
 
+def answers() -> None:
+    for page in sorted((SITE / "answers").glob("*/index.html")):
+        text, slug = page.read_text(), page.parent.name
+        if f"/og/answers/{slug}.jpg" not in text:
+            continue
+        title, sub = (html.unescape(re.search(rf'property="og:{k}" content="([^"]*)"', text).group(1)) for k in ("title", "description"))
+        article(SITE / "og" / "answers" / f"{slug}.jpg", title, sub, "answers")
+
+
 def main() -> None:
     fetch_fonts()
     home()
@@ -189,6 +200,7 @@ def main() -> None:
             essay(out, title, fm.get("deck") or fm.get("summary", ""), byline, SITE / "img" / "context" / f"{fm['art']}-1200.webp")
         else:
             article(out, title, fm.get("summary", ""))
+    answers()
 
 
 if __name__ == "__main__":
