@@ -41,7 +41,7 @@ export const ACCOUNTS = [
 ];
 const FOOT_LINKS = [
   ['Work', [['Products', '/products/'], ['Proof', '/case-studies/'], ['How a build runs', '/how-a-build-runs/'], ['Custom software in Roanoke', '/owners/']]],
-  ['Studio', [['Meet Kyle', '/about/'], ['How we work', '/partners/'], ['Resources', '/resources/'], ['Straight answers', '/resources/#answers'], ['Trust', '/trust/']]],
+  ['Studio', [['Meet Kyle', '/about/'], ['How we work', '/partners/'], ['Resources', '/resources/'], ['Answers', '/answers/'], ['Trust', '/trust/']]],
   ['Start', [['The Orchestrator', ORCHESTRATOR], ['Book 30 minutes', 'https://calendly.com/plumblinestudio/30min'], ['Client sign in', 'https://clients.plumblinestudio.dev/']]],
 ];
 export const FOOT = `<footer class="foot night">

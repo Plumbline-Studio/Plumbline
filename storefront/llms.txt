@@ -13,7 +13,8 @@ The first step is free: the Plumbline Orchestrator asks a few questions, maps wh
 - [For consultants and agencies](https://plumblinestudio.dev/partners/): white-label, co-branded or working beside your team
 - [Data, access and ownership](https://plumblinestudio.dev/trust/): what is put in writing before a build starts
 - [About Kyle Knight](https://plumblinestudio.dev/about/): who does the work
-- [Answers and essays](https://plumblinestudio.dev/resources/): straight answers and founder essays
+- [Answers for owner operators](https://plumblinestudio.dev/answers/): one question to a page, answered completely
+- [Essays and how I build](https://plumblinestudio.dev/resources/): founder essays and working notes
 - [The Orchestrator](https://orchestrator.plumblinestudio.dev/): the free first step
 
 ## Custom builds (problem and tool)
@@ -98,6 +99,17 @@ Short answers:
 - How to stop typing your weekly numbers by hand: pull each weekly number from where it
   already lives, have each owner check it, and test it for three Mondays in a row:
   https://plumblinestudio.dev/answers/stop-typing-weekly-numbers/
+
+Answers for owner operators who want to automate (all of them: https://plumblinestudio.dev/answers/):
+- How do I keep old revisions off the shop floor? One revision letter on every sheet, one person who
+  swaps the paper, and a hold the moment a change is asked for. When paper stops being enough:
+  https://plumblinestudio.dev/answers/keep-old-revisions-off-the-shop-floor/
+- What should I automate first in my business? Four questions to score the work, the five-line rule to
+  write first, and what to leave alone: https://plumblinestudio.dev/answers/what-to-automate-first/
+- How do I know if a job made what I quoted? Five lines per job with approved changes in their own
+  column, and a worked example: https://plumblinestudio.dev/answers/did-the-job-make-money/
+- Should I buy software, build it with AI, or pay someone? Where each one works and who looks after it
+  in six months: https://plumblinestudio.dev/answers/buy-software-or-build-it/
 
 ## The Orchestrator (start here, free)
 

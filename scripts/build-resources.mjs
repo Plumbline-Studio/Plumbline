@@ -285,18 +285,6 @@ function behindTheWork() {
   }).filter((c) => c.listing === 'behind' && c.visibility === 'public').sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug));
 }
 
-// "Straight answers": the pages under /answers/ are written by hand, one question each. They are listed here from
-// their own headline and description, so a new one shows up by itself (and has a way in from the rest of the site).
-function answerPages() {
-  const dir = path.join(SITE, 'answers');
-  if (!fs.existsSync(dir)) return [];
-  return fs.readdirSync(dir, { withFileTypes: true }).filter((e) => e.isDirectory() && fs.existsSync(path.join(dir, e.name, 'index.html'))).map((e) => {
-    const html = fs.readFileSync(path.join(dir, e.name, 'index.html'), 'utf8');
-    const h1 = /<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html), about = /<meta name="description" content="([^"]*)"/.exec(html), noindex = /<meta name="robots" content="[^"]*noindex/.test(html);
-    return { slug: e.name, title: h1 ? h1[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() : '', about: about ? about[1] : '', noindex };
-  }).filter((a) => a.title && !a.noindex).sort((a, b) => a.slug.localeCompare(b.slug));
-}
-
 // `featured: true` puts an article above the list as a foundational read (with its art, if any).
 // `companion: <slug>` puts the same card at the foot of an article, for the essay that goes with it.
 const essayCard = (a, kicker) => `  <a class="essay-card" href="/resources/${a.slug}/">
@@ -307,6 +295,14 @@ ${a.art ? `    <img class="${esc(a.art)}" src="/img/context/${esc(a.art)}-700.we
       <span class="essay-more">Read the essay</span>
     </span>
   </a>`;
+// The answer pages are written by hand in storefront/answers/. The Resources list points to these.
+const ANSWERS = [
+  ['what-to-automate-first', 'What should I automate first in my business?', 'Four questions to score the work on your plate, and the rule to write before you touch any software.'],
+  ['buy-software-or-build-it', 'Should I buy software, build it with AI, or pay someone?', 'Where each one works, and who looks after it in six months.'],
+  ['did-the-job-make-money', 'How do I know if a job made what I quoted?', 'Five lines per job, a column for approved changes, and a worked example.'],
+  ['keep-old-revisions-off-the-shop-floor', 'How do I keep old revisions off the shop floor?', 'How to recall paper after a change, and when paper stops being enough.'],
+];
+
 function indexPage(all) {
   // Essays read in the order they were written; two of them sit side by side as a pair.
   const feat = all.filter((a) => a.featured === 'true').sort((x, y) => x.date.localeCompare(y.date));
@@ -319,7 +315,7 @@ function indexPage(all) {
       <span class="pills">${a.code ? '<span class="pill k">Runnable example</span>' : ''}${(a.tags || []).map((t) => `<span class="pill">${esc(t)}</span>`).join('')}</span>
     </span>
   </a>`).join('\n');
-  const behind = behindTheWork(), answers = answerPages();
+  const behind = behindTheWork();
   const empty = `  <section class="soon" aria-label="Coming soon">
     <p class="eyebrow">Coming soon</p>
     <h2>The first articles are being written now</h2>
@@ -330,7 +326,7 @@ ${COMING.map(([t, s]) => `      <li><b>${esc(t)}</b><span>${esc(s)}</span></li>`
     <p class="muted-note">Want to know when the first one is out? <a href="/resources/feed.xml">Follow the RSS feed</a>, or watch the <a href="${EXAMPLES}">examples on GitHub</a>.</p>
   </section>`;
   return `${head({ title: 'Answers and essays for owner-operators · Plumbline Studio', description: 'For owners who want the business to run without everything passing through them: straight answers on automation and custom tools, essays, and how I build.', canonical: `${ORIGIN}/resources/`, type: 'website', jsonld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: 'Answers and essays for owner-operators', url: `${ORIGIN}/resources/`, publisher: ORG,
-    mainEntity: { '@type': 'ItemList', itemListElement: [...answers.map((a) => [a.title, `/answers/${a.slug}/`]), ...all.map((a) => [a.title, `/resources/${a.slug}/`])].map(([name, at], i) => ({ '@type': 'ListItem', position: i + 1, name, url: ORIGIN + at })) } }, crumbs([['Home', ORIGIN + '/'], ['Resources', `${ORIGIN}/resources/`]])] } })}
+    mainEntity: { '@type': 'ItemList', itemListElement: [...ANSWERS.map(([slug, q]) => [q, `/answers/${slug}/`]), ...all.map((a) => [a.title, `/resources/${a.slug}/`])].map(([name, at], i) => ({ '@type': 'ListItem', position: i + 1, name, url: ORIGIN + at })) } }, crumbs([['Home', ORIGIN + '/'], ['Resources', `${ORIGIN}/resources/`]])] } })}
 <main class="index">
 <div class="masthead night">
   <header class="hero wrap">
@@ -343,22 +339,19 @@ ${COMING.map(([t, s]) => `      <li><b>${esc(t)}</b><span>${esc(s)}</span></li>`
 ${feat.length ? `  <section class="featured${feat.length > 1 ? ' pair' : ''}" aria-label="Why Plumbline exists">
 ${feat.map((a) => essayCard(a)).join('\n')}
   </section>
-` : ctxArt('shelf')}${answers.length ? `  <section class="index-head" id="answers">
-    <h2>Straight answers</h2>
-    <p>One question each, answered in the first few lines, then the steps.</p>
+` : ctxArt('shelf')}${list.length ? `  <div class="grid">\n${cards}\n  </div>` : empty}
+  <section class="index-head" id="answers">
+    <h2>Questions owners ask</h2>
+    <p>One question to a page, answered completely, for owner operators who want to automate. <a href="/answers/">All the answers</a></p>
   </section>
   <div class="grid">
-${answers.map((a) => `  <a class="card" href="/answers/${a.slug}/">
+${ANSWERS.map(([slug, q, s]) => `  <a class="card" href="/answers/${slug}/">
     <span class="cbody">
-      <h2>${a.title}</h2>
-      <p>${a.about}</p>
+      <h2>${esc(q)}</h2>
+      <p>${esc(s)}</p>
     </span>
   </a>`).join('\n')}
   </div>
-  <section class="index-head" id="articles">
-    <h2>How I build</h2>
-  </section>
-` : ''}${list.length ? `  <div class="grid">\n${cards}\n  </div>` : empty}
 ${behind.length ? `  <section class="index-head" id="behind-the-work">
     <h2>Behind the work</h2>
     <p>How my own studio runs. This is not client work. Some of it is still being built, and each page shows where it stands.</p>
