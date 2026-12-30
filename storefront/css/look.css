@@ -264,6 +264,7 @@ html[data-theme="light"] .tool-tile.type { background: var(--pane); }
 .towns { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; list-style: none; }
 .towns li { padding: 7px 15px; }
 .price-path { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.price-path.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .price-path li { padding: 24px 0 0; border-top: 1px solid var(--line); }
 .price-path .key { border-top-color: var(--mark); }
 .price { margin: 8px 0 10px; color: var(--ink); font: 500 1.4rem/1.3 var(--say); }
@@ -619,7 +620,7 @@ pre { overflow-x: auto; margin-block: 0 1.4em; padding: 18px 20px; border: 1px s
 }
 @media (max-width: 640px) {
   body { font-size: 1rem; }
-  .pair, .stories, .stories:has(.lead-story), .stages, .six-line, .split, .names, div.terms, .facts, .builds, .price-path, .sides, .points, .two-up, .lead-sum, .ba, .close, .sec-b .essay-card { grid-template-columns: minmax(0, 1fr); }
+  .pair, .stories, .stories:has(.lead-story), .stages, .six-line, .split, .names, div.terms, .facts, .builds, .price-path, .price-path.four, .sides, .points, .two-up, .lead-sum, .ba, .close, .sec-b .essay-card { grid-template-columns: minmax(0, 1fr); }
   .about-hero { grid-template-columns: minmax(0, 1fr); }
   .about-hero .portrait { max-width: 190px; }
   .me { grid-template-columns: 116px minmax(0, 1fr); gap: 20px; }
