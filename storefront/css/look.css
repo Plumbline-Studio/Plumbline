@@ -569,7 +569,7 @@ pre { overflow-x: auto; margin-block: 0 1.4em; padding: 18px 20px; border: 1px s
 
 /* ---------- the foot ---------- */
 .foot { border-top: 1px solid var(--line); background: var(--side); }
-.foot .wrap { display: grid; grid-template-columns: minmax(0, 2.2fr) repeat(3, minmax(0, 1fr)); gap: 40px 32px; padding-block: 64px 30px; }
+.foot .wrap { display: grid; grid-template-columns: minmax(0, 2.2fr) repeat(4, minmax(0, 1fr)); gap: 40px 32px; padding-block: 64px 30px; }
 .foot p { color: var(--dim); font-size: .95rem; }
 .foot .tagline { margin-bottom: 14px; color: var(--ink); font: italic 500 1.75rem/1.2 var(--say); }
 .foot h2 { margin-bottom: 8px; color: var(--dim); font: 500 .9rem/1.4 var(--do); letter-spacing: 0; }
@@ -601,6 +601,7 @@ pre { overflow-x: auto; margin-block: 0 1.4em; padding: 18px 20px; border: 1px s
   nav.links a:last-child { border-bottom: 0; }
   nav.links a[aria-current] { box-shadow: none; color: var(--gold); }
   .foot .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 48px; }
+  .foot-mark { grid-column: 1 / -1; }
 }
 @media (max-width: 899px) {
   /* A phone would have to blur what is under the bar again on every step of a scroll. At nine tenths solid, plain plum looks the same. */
