@@ -13,7 +13,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { FOOT, framePages, LOOK, top } from './frame.mjs';
+import { ACCOUNTS, FOOT, framePages, LOOK, top } from './frame.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SITE = path.join(ROOT, 'storefront');
@@ -21,6 +21,7 @@ const CONTENT = path.join(SITE, 'content', 'resources');
 const OUT = path.join(SITE, 'resources');
 const ORIGIN = 'https://plumblinestudio.dev';
 const EXAMPLES = 'https://github.com/Plumbline-Studio/clean-code-examples';
+const KYLE = 'https://www.linkedin.com/in/kyleknight-systems/';
 const CHECK = process.argv.includes('--check');
 const unframed = framePages(CHECK);
 
@@ -259,6 +260,7 @@ ${run}${pdfBox}
   ${shareBar(a, url)}
 ${a.companion ? `  <section class="companion" aria-label="The companion essay">\n${essayCard(bySlug.get(a.companion), 'The companion essay')}\n  </section>\n` : ''}  <p class="source"><a href="/content/resources/${a.slug}.md">Get this article as Markdown</a>.</p>
 ${CTA}
+  <p class="source">Want more like this? <a href="${KYLE}" target="_blank" rel="noopener">Connect with me on LinkedIn</a>, or <a href="${ACCOUNTS[0][1]}" target="_blank" rel="noopener">follow Plumbline Studio</a> there.</p>
 </div>
 </main>
 ${FOOT}

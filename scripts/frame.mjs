@@ -29,6 +29,15 @@ export const top = (here) => `<header class="top night">
   </div>
 </header>`;
 
+/** The studio's own accounts, named in the foot of every page. The home page's structured data (`sameAs`)
+ *  and llms.txt name the same ones: change them together. Kyle's own LinkedIn is on /about/. */
+export const ACCOUNTS = [
+  ['LinkedIn', 'https://www.linkedin.com/company/plumbline-studio-roanoke/'],
+  ['Facebook', 'https://www.facebook.com/plumblinestudio'],
+  ['Instagram', 'https://www.instagram.com/plumblinestudio/'],
+  ['X', 'https://x.com/plumblinestudio'],
+  ['Reddit', 'https://www.reddit.com/user/plumblinestudio/'],
+];
 const FOOT_LINKS = [
   ['Work', [['Products', '/products/'], ['Proof', '/case-studies/'], ['How a build runs', '/how-a-build-runs/'], ['Custom software in Roanoke', '/owners/']]],
   ['Studio', [['Meet Kyle', '/about/'], ['How we work', '/partners/'], ['Resources', '/resources/'], ['Trust', '/trust/']]],
@@ -38,6 +47,7 @@ export const FOOT = `<footer class="foot night">
   <div class="wrap">
     <div class="foot-mark"><p class="tagline">Build it true.</p><p>Plumbline Studio LLC<br>Roanoke, Virginia<br><a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a></p><p>In the Roanoke area? <a href="/owners/#roanoke">We can meet in person.</a></p></div>
 ${FOOT_LINKS.map(([name, links]) => `    <div><h2>${name}</h2><ul>${links.map(([t, at]) => `<li><a href="${at}">${t}</a></li>`).join('')}</ul></div>`).join('\n')}
+    <div><h2>Follow</h2><ul>${ACCOUNTS.map(([t, at]) => `<li><a href="${at}" target="_blank" rel="noopener" aria-label="Plumbline Studio on ${t}">${t}</a></li>`).join('')}</ul></div>
     <div class="foot-end"><span class="mode" role="group" aria-label="Look"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="light" aria-pressed="false">Light</button></span><button type="button" class="quiet-btn" aria-pressed="false">Quiet Mode</button><a href="/trust/#privacy">Privacy</a><a href="/resources/feed.xml">RSS</a></div>
   </div>
 </footer>`;
