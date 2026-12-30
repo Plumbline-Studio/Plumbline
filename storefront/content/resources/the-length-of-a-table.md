@@ -7,6 +7,7 @@ home: The Table
 summary: I’d like the people I work with to know when to call me, what we’ll do together and how we’ll know when we’re done. And I’d like to know what I’m doing on Friday afternoon.
 meta: Why do people believe what they believe? And how do people change? A founder essay that runs from a college library to a Friday evening table.
 date: 2026-12-27
+updated: 2026-12-30
 visibility: public
 featured: true
 tags: [Philosophy, Founder essay]

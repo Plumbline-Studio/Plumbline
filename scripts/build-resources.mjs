@@ -14,6 +14,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ACCOUNTS, FOOT, framePages, LOOK, top } from './frame.mjs';
+import { picture } from './pictures.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SITE = path.join(ROOT, 'storefront');
@@ -63,6 +64,7 @@ function validate(a, file) {
   for (const k of REQUIRED) if (a[k] === undefined || a[k] === '') fail(file, `missing "${k}"`);
   if (!VISIBILITY.includes(a.visibility)) fail(file, `visibility must be ${VISIBILITY.join(' or ')}; an unfinished article waits in Drive (12 Clean Code / 03 Articles)`);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(a.date)) fail(file, 'date must be YYYY-MM-DD');
+  if (a.updated && !/^\d{4}-\d{2}-\d{2}$/.test(a.updated)) fail(file, 'updated must be YYYY-MM-DD');
   if (!/^[a-z0-9-]+$/.test(a.slug)) fail(file, 'file name must be a lowercase slug');
   if (a.code && !a.code.startsWith(EXAMPLES + '/')) fail(file, `code must link into ${EXAMPLES} (the public examples repo)`);
   if (a.og && !fs.existsSync(path.join(SITE, a.og))) fail(file, `og picture ${a.og} does not exist`);
@@ -121,7 +123,7 @@ function render(md, slug) {
     }
     if ((m = /^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$/.exec(t))) {
       flush();
-      out.push(`<figure><a class="shot" href="${m[2]}"><img src="${m[2]}" alt="${esc(m[1])}" loading="lazy"></a>${m[3] ? `<figcaption>${inline(m[3])}</figcaption>` : ''}</figure>`);
+      out.push(`<figure><a class="shot" href="${m[2]}"><img ${picture(m[2])} alt="${esc(m[1])}" loading="lazy"></a>${m[3] ? `<figcaption>${inline(m[3])}</figcaption>` : ''}</figure>`);
       continue;
     }
     if ((m = /^(-|\d+\.)\s+(.*)$/.exec(t))) {
@@ -179,7 +181,7 @@ function essayManifest(a) {
     description: a.deck || a.summary, start_url: `/resources/${a.slug}/`, scope: `/resources/${a.slug}/` }, null, 2) + '\n';
 }
 
-function head({ title, description, canonical, noindex, image, type, jsonld, home }) {
+function head({ title, share, description, canonical, noindex, image, type, jsonld, home }) {
   const img = ORIGIN + (image || DEFAULT_OG);
   const icons = home ? ICONS.replace('href="/site.webmanifest"', `href="${home.manifest}"`)
     + `\n<meta name="apple-mobile-web-app-title" content="${esc(home.name)}">` : ICONS;
@@ -193,7 +195,7 @@ function head({ title, description, canonical, noindex, image, type, jsonld, hom
 <link rel="canonical" href="${canonical}">
 ${noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="alternate" type="application/rss+xml" title="Plumbline Studio resources" href="${ORIGIN}/resources/feed.xml">
 <meta property="og:site_name" content="Plumbline Studio">
-<meta property="og:title" content="${esc(title)}">
+<meta property="og:title" content="${esc(share || title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="${type}">
 <meta property="og:url" content="${canonical}">
@@ -201,7 +203,7 @@ ${noindex ? '<meta name="robots" content="noindex">\n' : ''}<link rel="alternate
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="${esc(title)}">
+<meta name="twitter:title" content="${esc(share || title)}">
 <meta name="twitter:description" content="${esc(description)}">
 <meta name="twitter:image" content="${img}">
 ${icons}
@@ -235,10 +237,10 @@ ${a.run ? `    <pre class="code"><code>${esc(a.run)}</code></pre>\n` : ''}    <a
     <p>A branded PDF of this ${a.kind ? esc(a.kind.toLowerCase()) : 'article'}, to keep, print or pass along.</p>
     <a class="cta" href="${a.pdf}" download>Download the PDF</a>
   </aside>` : '';
-  return `${head({ title: `${a.title} · Plumbline Studio`, description: a.meta || a.summary, canonical: url, noindex: a.visibility === 'unlisted', image: a.og, type: 'article', home: a.kind ? { manifest: `/resources/${a.slug}/app.webmanifest`, name: homeName(a) } : null, jsonld: { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'Article', headline: a.title, description: a.meta || a.summary, url, datePublished: a.date, image: ORIGIN + (a.og || DEFAULT_OG),
+  return `${head({ title: `${a.search_title || a.title} · Plumbline Studio`, share: `${a.title} · Plumbline Studio`, description: a.meta || a.summary, canonical: url, noindex: a.visibility === 'unlisted', image: a.og, type: 'article', home: a.kind ? { manifest: `/resources/${a.slug}/app.webmanifest`, name: homeName(a) } : null, jsonld: { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'Article', headline: a.title, description: a.meta || a.summary, url, mainEntityOfPage: url, datePublished: a.date, dateModified: a.updated || a.date, image: ORIGIN + (a.og || DEFAULT_OG),
       ...(a.kind ? { genre: a.kind, keywords: (a.tags || []).join(', ') } : {}),
-      author: { '@type': 'Person', name: 'Kyle Knight', url: ORIGIN + '/#kyle' }, publisher: ORG },
+      author: { '@type': 'Person', '@id': ORIGIN + '/#kyle', name: 'Kyle Knight', url: ORIGIN + '/about/' }, publisher: ORG },
     crumbs([['Home', ORIGIN + '/'], ['Resources', ORIGIN + '/resources/'], [a.title, url]]),
   ] } })}
 <main class="case article">
@@ -283,6 +285,18 @@ function behindTheWork() {
   }).filter((c) => c.listing === 'behind' && c.visibility === 'public').sort((a, b) => a.order - b.order || a.slug.localeCompare(b.slug));
 }
 
+// "Straight answers": the pages under /answers/ are written by hand, one question each. They are listed here from
+// their own headline and description, so a new one shows up by itself (and has a way in from the rest of the site).
+function answerPages() {
+  const dir = path.join(SITE, 'answers');
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir, { withFileTypes: true }).filter((e) => e.isDirectory() && fs.existsSync(path.join(dir, e.name, 'index.html'))).map((e) => {
+    const html = fs.readFileSync(path.join(dir, e.name, 'index.html'), 'utf8');
+    const h1 = /<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html), about = /<meta name="description" content="([^"]*)"/.exec(html), noindex = /<meta name="robots" content="[^"]*noindex/.test(html);
+    return { slug: e.name, title: h1 ? h1[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() : '', about: about ? about[1] : '', noindex };
+  }).filter((a) => a.title && !a.noindex).sort((a, b) => a.slug.localeCompare(b.slug));
+}
+
 // `featured: true` puts an article above the list as a foundational read (with its art, if any).
 // `companion: <slug>` puts the same card at the foot of an article, for the essay that goes with it.
 const essayCard = (a, kicker) => `  <a class="essay-card" href="/resources/${a.slug}/">
@@ -305,7 +319,7 @@ function indexPage(all) {
       <span class="pills">${a.code ? '<span class="pill k">Runnable example</span>' : ''}${(a.tags || []).map((t) => `<span class="pill">${esc(t)}</span>`).join('')}</span>
     </span>
   </a>`).join('\n');
-  const behind = behindTheWork();
+  const behind = behindTheWork(), answers = answerPages();
   const empty = `  <section class="soon" aria-label="Coming soon">
     <p class="eyebrow">Coming soon</p>
     <h2>The first articles are being written now</h2>
@@ -315,7 +329,8 @@ ${COMING.map(([t, s]) => `      <li><b>${esc(t)}</b><span>${esc(s)}</span></li>`
     </ol>
     <p class="muted-note">Want to know when the first one is out? <a href="/resources/feed.xml">Follow the RSS feed</a>, or watch the <a href="${EXAMPLES}">examples on GitHub</a>.</p>
   </section>`;
-  return `${head({ title: 'Resources · Plumbline Studio', description: 'Short, plain articles on how we build software you can trust, and on the tools our partners use. Some come with a small example you can run.', canonical: `${ORIGIN}/resources/`, type: 'website', jsonld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: 'Resources', url: `${ORIGIN}/resources/`, publisher: ORG }, crumbs([['Home', ORIGIN + '/'], ['Resources', `${ORIGIN}/resources/`]])] } })}
+  return `${head({ title: 'Answers and essays for owner-operators · Plumbline Studio', description: 'For owners who want the business to run without everything passing through them: straight answers on automation and custom tools, essays, and how I build.', canonical: `${ORIGIN}/resources/`, type: 'website', jsonld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: 'Answers and essays for owner-operators', url: `${ORIGIN}/resources/`, publisher: ORG,
+    mainEntity: { '@type': 'ItemList', itemListElement: [...answers.map((a) => [a.title, `/answers/${a.slug}/`]), ...all.map((a) => [a.title, `/resources/${a.slug}/`])].map(([name, at], i) => ({ '@type': 'ListItem', position: i + 1, name, url: ORIGIN + at })) } }, crumbs([['Home', ORIGIN + '/'], ['Resources', `${ORIGIN}/resources/`]])] } })}
 <main class="index">
 <div class="masthead night">
   <header class="hero wrap">
@@ -328,7 +343,22 @@ ${COMING.map(([t, s]) => `      <li><b>${esc(t)}</b><span>${esc(s)}</span></li>`
 ${feat.length ? `  <section class="featured${feat.length > 1 ? ' pair' : ''}" aria-label="Why Plumbline exists">
 ${feat.map((a) => essayCard(a)).join('\n')}
   </section>
-` : ctxArt('shelf')}${list.length ? `  <div class="grid">\n${cards}\n  </div>` : empty}
+` : ctxArt('shelf')}${answers.length ? `  <section class="index-head" id="answers">
+    <h2>Straight answers</h2>
+    <p>One question each, answered in the first few lines, then the steps.</p>
+  </section>
+  <div class="grid">
+${answers.map((a) => `  <a class="card" href="/answers/${a.slug}/">
+    <span class="cbody">
+      <h2>${a.title}</h2>
+      <p>${a.about}</p>
+    </span>
+  </a>`).join('\n')}
+  </div>
+  <section class="index-head" id="articles">
+    <h2>How I build</h2>
+  </section>
+` : ''}${list.length ? `  <div class="grid">\n${cards}\n  </div>` : empty}
 ${behind.length ? `  <section class="index-head" id="behind-the-work">
     <h2>Behind the work</h2>
     <p>How my own studio runs. This is not client work. Some of it is still being built, and each page shows where it stands.</p>
@@ -399,14 +429,15 @@ outputs.set(path.join(OUT, 'feed.xml'), feed(pub));
 for (const a of all) outputs.set(path.join(OUT, a.slug, 'index.html'), articlePage(a));
 for (const a of all.filter((x) => x.kind)) outputs.set(path.join(OUT, a.slug, 'app.webmanifest'), essayManifest(a));
 
+const changed = (a) => a.updated || a.date; // the day the page last changed, for the site map
 const sitemapFile = path.join(SITE, 'sitemap.xml');
 outputs.set(sitemapFile, replaceBlock(fs.readFileSync(sitemapFile, 'utf8'), 'resources',
-  [`  <url><loc>${ORIGIN}/resources/</loc></url>`].concat(pub.map((a) => `  <url><loc>${ORIGIN}/resources/${a.slug}/</loc><lastmod>${a.date}</lastmod></url>`)).join('\n'), sitemapFile));
+  [`  <url><loc>${ORIGIN}/resources/</loc><lastmod>${pub.map(changed).sort().pop()}</lastmod></url>`].concat(pub.map((a) => `  <url><loc>${ORIGIN}/resources/${a.slug}/</loc><lastmod>${changed(a)}</lastmod></url>`)).join('\n'), sitemapFile));
 
 const llmsFile = path.join(SITE, 'llms.txt');
 outputs.set(llmsFile, replaceBlock(fs.readFileSync(llmsFile, 'utf8'), 'resources',
-  ['## Resources', '', `Short, plain articles on how we build and on the tools our partners use; articles with code link a runnable example: ${ORIGIN}/resources/ (RSS: ${ORIGIN}/resources/feed.xml). Example code: ${EXAMPLES}`]
-    .concat(pub.length ? pub.map((a) => `- ${a.title}${/[.!?]$/.test(a.title) ? '' : ':'} ${a.summary} ${ORIGIN}/resources/${a.slug}/. Markdown: ${ORIGIN}/content/resources/${a.slug}.md`) : ['- No articles yet. The first is on the way.']).join('\n'), llmsFile));
+  ['## Resources', '', `Short, plain articles on how we build and on the tools our partners use; articles with code link a runnable example: [Resources](${ORIGIN}/resources/), [RSS](${ORIGIN}/resources/feed.xml), [example code](${EXAMPLES}).`]
+    .concat(pub.length ? pub.map((a) => `- [${a.title}](${ORIGIN}/resources/${a.slug}/): ${a.summary} [Markdown](${ORIGIN}/content/resources/${a.slug}.md)`) : ['- No articles yet. The first is on the way.']).join('\n'), llmsFile));
 
 // A folder for an article that no longer exists in content is stale: --check flags it, a build removes it.
 const keep = new Set(all.map((a) => a.slug));

@@ -1,12 +1,15 @@
 ---
 title: Two websites and the admin backend staff build on
 summary: Renaissance makes custom lighting and furniture in Roanoke. It sells under two brands. I built both websites and the admin backend its staff use to build on them. Staff now run it without me.
+search_title: Two catalog websites a manufacturer’s staff run
+search_description: A custom lighting and furniture maker in Roanoke, Virginia has two websites on one content system. How they were built and handed to the staff who edit them.
 client: A custom lighting and furniture maker
 client_name: Renaissance Contract Lighting & Furnishings
 signoff_by: Kyle Knight, studio decision (no written OK from the company)
 signoff_date: 2026-11-15
 visibility: public
 date: 2026-08-21
+updated: 2026-12-30
 role: Lead developer (in-house, as an employee)
 stack: Next.js · Sanity · Vercel
 reaches: Hotel and restaurant designers, landscape architects, public agencies, and the company's own staff

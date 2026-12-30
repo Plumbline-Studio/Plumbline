@@ -10,12 +10,13 @@ import { fileURLToPath } from 'node:url';
 const SITE = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'storefront');
 const ORCHESTRATOR = 'https://orchestrator.plumblinestudio.dev/';
 
-export const FONTS = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap';
-export const LOOK = `<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="${FONTS}" rel="stylesheet">
+// The type is served from here (storefront/fonts/), so a page asks no other company for it and draws sooner.
+export const LOOK = `<link rel="preload" href="/fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/js/theme.js"></script>
 <link rel="stylesheet" href="/css/look.css">`;
+/** The same four lines on a page written by hand, in today's form or the older one that called Google Fonts. */
+const LOOK_WAS = /<link rel="(?:preconnect" href="https:\/\/fonts\.googleapis\.com"|preload" href="\/fonts\/)[\s\S]*?<link rel="stylesheet" href="\/css\/look\.css">/;
 
 const PAGES = [['Products', '/products/'], ['How we work', '/partners/'], ['Proof', '/case-studies/'], ['About', '/about/'], ['Resources', '/resources/']];
 
@@ -40,7 +41,7 @@ export const ACCOUNTS = [
 ];
 const FOOT_LINKS = [
   ['Work', [['Products', '/products/'], ['Proof', '/case-studies/'], ['How a build runs', '/how-a-build-runs/'], ['Custom software in Roanoke', '/owners/']]],
-  ['Studio', [['Meet Kyle', '/about/'], ['How we work', '/partners/'], ['Resources', '/resources/'], ['Trust', '/trust/']]],
+  ['Studio', [['Meet Kyle', '/about/'], ['How we work', '/partners/'], ['Resources', '/resources/'], ['Straight answers', '/resources/#answers'], ['Trust', '/trust/']]],
   ['Start', [['The Orchestrator', ORCHESTRATOR], ['Book 30 minutes', 'https://calendly.com/plumblinestudio/30min'], ['Client sign in', 'https://clients.plumblinestudio.dev/']]],
 ];
 export const FOOT = `<footer class="foot night">
@@ -68,7 +69,7 @@ export function framePages(check) {
     const file = path.join(SITE, name), was = fs.readFileSync(file, 'utf8');
     const here = '/' + name.replace(/index\.html$/, '');
     const now = was
-      .replace(/<link rel="preconnect" href="https:\/\/fonts\.googleapis\.com">[\s\S]*?<link rel="stylesheet" href="\/css\/look\.css">/, () => LOOK)
+      .replace(LOOK_WAS, () => LOOK)
       .replace(/<header class="top night">[\s\S]*?<\/header>/, () => top(here))
       .replace(/<footer class="foot night">[\s\S]*?<\/footer>/, () => FOOT);
     if (now === was) continue;

@@ -1,12 +1,15 @@
 ---
 title: Role Playbook: staff run their own website, no developer needed
 summary: Every change to the old site needed a developer. Now staff add and change 2,400 products and 210 projects themselves. A 13-page handbook shows them how. It was built so they would not need me.
+search_title: A 2,400-product website staff edit themselves
+search_description: Every change used to need a developer. Now staff add products and projects themselves, with a 13-page handbook. How the site was built and handed over.
 client: A custom lighting and furniture maker
 client_name: Renaissance Contract Lighting & Furnishings
 signoff_by: Kyle Knight, studio decision (no written OK from the company)
 signoff_date: 2026-11-15
 visibility: public
 date: 2026-08-21
+updated: 2026-12-30
 role: Lead developer (in-house, as an employee)
 stack: Next.js · Sanity · Vercel
 reaches: Hotel, restaurant and hospitality designers

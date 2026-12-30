@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Safe Doc Drop: vendor bank papers no longer sit in email forever · Plumbline Studio</title>
-<meta name="description" content="Vendors sent bank papers to a portal with one shared password, and nothing was ever deleted. Now each vendor gets a link that works once. The papers are deleted 7 days after setup.">
+<title>Secure vendor document upload with one-time links · Plumbline Studio</title>
+<meta name="description" content="Vendor bank papers used to sit behind one shared password. Now each vendor gets a link that works once, and the papers are deleted 7 days after setup.">
 <link rel="canonical" href="https://plumblinestudio.dev/case-studies/vendor-enrollment/">
-<meta property="og:title" content="Safe Doc Drop: vendor bank papers no longer sit in email forever · Plumbline Studio">
-<meta property="og:description" content="Vendors sent bank papers to a portal with one shared password, and nothing was ever deleted. Now each vendor gets a link that works once. The papers are deleted 7 days after setup.">
+<meta property="og:title" content="Secure vendor document upload with one-time links · Plumbline Studio">
+<meta property="og:description" content="Vendor bank papers used to sit behind one shared password. Now each vendor gets a link that works once, and the papers are deleted 7 days after setup.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://plumblinestudio.dev/case-studies/vendor-enrollment/">
 <meta property="og:image" content="https://plumblinestudio.dev/case-studies/vendor-enrollment/img/dashboard.jpg">
@@ -25,14 +25,17 @@
   {
    "@type": "Article",
    "headline": "Safe Doc Drop: vendor bank papers no longer sit in email forever",
-   "description": "Vendors sent bank papers to a portal with one shared password, and nothing was ever deleted. Now each vendor gets a link that works once. The papers are deleted 7 days after setup.",
+   "description": "Vendor bank papers used to sit behind one shared password. Now each vendor gets a link that works once, and the papers are deleted 7 days after setup.",
    "url": "https://plumblinestudio.dev/case-studies/vendor-enrollment/",
+   "mainEntityOfPage": "https://plumblinestudio.dev/case-studies/vendor-enrollment/",
    "datePublished": "2026-11-05",
+   "dateModified": "2026-12-30",
    "image": "https://plumblinestudio.dev/case-studies/vendor-enrollment/img/dashboard.jpg",
    "author": {
     "@type": "Person",
+    "@id": "https://plumblinestudio.dev/#kyle",
     "name": "Kyle Knight",
-    "url": "https://plumblinestudio.dev/#kyle"
+    "url": "https://plumblinestudio.dev/about/"
    },
    "publisher": {
     "@type": "ProfessionalService",
@@ -74,9 +77,8 @@
  ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <script src="/js/theme.js"></script>
 <link rel="stylesheet" href="/css/look.css">
 </head>
@@ -107,7 +109,7 @@
     <button type="button" data-show="technical" aria-pressed="false">Technical</button>
   </div>
   <div class="glance" aria-label="At a glance"><div class="fact"><b>73</b><span>tests from my work</span></div><div class="fact"><b>0</b><span>typed bank or tax numbers stored</span></div><div class="fact"><b>7 days</b><span>until documents are deleted after setup</span></div></div>
-  <figure class="lead-shot"><a class="shot" href="/case-studies/vendor-enrollment/img/dashboard.jpg"><img src="/case-studies/vendor-enrollment/img/dashboard.jpg" alt="" loading="lazy"></a><figcaption>The Accounts Payable dashboard: who is waiting, and for how long.</figcaption></figure>
+  <figure class="lead-shot"><a class="shot" href="/case-studies/vendor-enrollment/img/dashboard.jpg"><img src="/case-studies/vendor-enrollment/img/dashboard.webp" srcset="/case-studies/vendor-enrollment/img/dashboard-800.webp 800w, /case-studies/vendor-enrollment/img/dashboard.webp 1600w" sizes="(min-width: 820px) 760px, 100vw" width="1600" height="1075" alt="The Accounts Payable dashboard" fetchpriority="high"></a><figcaption>The Accounts Payable dashboard: who is waiting, and for how long.</figcaption></figure>
   <dl class="meta"><div><dt>Client</dt><dd>A nonprofit's finance team</dd></div><div><dt>Role</dt><dd>Outside developer</dd></div><div><dt>Landed</dt><dd>Nov 5, 2026</dd></div><div><dt>Stack</dt><dd>Django · AWS S3 + KMS</dd></div><div><dt>Reaches</dt><dd>New vendors and Accounts Payable</dd></div><div><dt>Naming</dt><dd>Anonymized until the client signs off</dd></div></dl>
   <nav class="toc" aria-label="On this page"><span>On this page</span><a href="#the-story">The story</a><a href="#the-blueprint">The blueprint</a><a href="#what-it-looks-like">What it looks like</a><a href="#the-paperwork">The paperwork</a></nav>
   <article class="body" id="the-story" data-current="plain">
@@ -147,13 +149,13 @@
 <p>This project had no blueprint. A plan and mockups came first, but no written list of what &quot;done&quot; meant was agreed with the client before the build.</p>
 <h2 id="what-it-looks-like">What it looks like</h2>
 <hr class="rule">
-<figure><a class="shot" href="/case-studies/vendor-enrollment/img/form.jpg"><img src="/case-studies/vendor-enrollment/img/form.jpg" alt="The vendor's enrollment form" loading="lazy"></a><figcaption>The vendor's form, from a one-time link.</figcaption></figure>
-<figure><a class="shot" href="/case-studies/vendor-enrollment/img/review.jpg"><img src="/case-studies/vendor-enrollment/img/review.jpg" alt="The review page" loading="lazy"></a><figcaption>The review page. Every view and download is logged.</figcaption></figure>
+<figure><a class="shot" href="/case-studies/vendor-enrollment/img/form.jpg"><img src="/case-studies/vendor-enrollment/img/form.webp" srcset="/case-studies/vendor-enrollment/img/form-800.webp 800w, /case-studies/vendor-enrollment/img/form.webp 1200w" sizes="(min-width: 820px) 760px, 100vw" width="1200" height="2912" alt="The vendor's enrollment form" loading="lazy"></a><figcaption>The vendor's form, from a one-time link.</figcaption></figure>
+<figure><a class="shot" href="/case-studies/vendor-enrollment/img/review.jpg"><img src="/case-studies/vendor-enrollment/img/review.webp" srcset="/case-studies/vendor-enrollment/img/review-800.webp 800w, /case-studies/vendor-enrollment/img/review.webp 1600w" sizes="(min-width: 820px) 760px, 100vw" width="1600" height="1075" alt="The review page" loading="lazy"></a><figcaption>The review page. Every view and download is logged.</figcaption></figure>
 <h2 id="the-paperwork">The paperwork</h2>
 <hr class="rule">
 <p>This case study as a branded summary, to keep or pass along.</p>
 <div class="docs">
-<a class="doc" href="/case-studies/vendor-enrollment/docs/vendor-enrollment-summary.pdf"><span class="cover"><img src="/case-studies/vendor-enrollment/docs/vendor-enrollment-summary.jpg" alt="" loading="lazy"></span><span class="dbody"><b>Case study summary</b><span>Both versions of this page, plus the screenshots, as one document to share.</span><span class="dmeta">Nov 2026 · 5 pages · Open PDF</span></span></a>
+<a class="doc" href="/case-studies/vendor-enrollment/docs/vendor-enrollment-summary.pdf"><span class="cover"><img src="/case-studies/vendor-enrollment/docs/vendor-enrollment-summary.jpg" width="510" height="660" alt="" loading="lazy"></span><span class="dbody"><b>Case study summary</b><span>Both versions of this page, plus the screenshots, as one document to share.</span><span class="dmeta">Nov 2026 · 5 pages · Open PDF</span></span></a>
 </div>
   </article>
   <section class="series"><h2>The rest of the series</h2><hr class="rule"><p>Part of <a href="/case-studies/staff-platform-tools/">Priority Build: three tools landed Oct 22, Oct 28 and Nov 5</a>.</p><div class="parts"><a class="part" href="/case-studies/stipend-automation/"><b>Guided Workflow: a stipend check that runs itself</b><span>The process was written down, but someone had to chase every reply. Now the app sends each request, reminds every week, and tells the supervisor at two weeks.</span></a><a class="part" href="/case-studies/hr-position-finalization/"><b>Role to Post: an approved role becomes a job post in one queue</b><span>A new role was approved, then sat for weeks. Now HR has one queue. They confirm the details, the app drafts the job description, and one click sends it on.</span></a></div></section>
@@ -169,7 +171,7 @@
   <div class="wrap">
     <div class="foot-mark"><p class="tagline">Build it true.</p><p>Plumbline Studio LLC<br>Roanoke, Virginia<br><a href="mailto:kyle@plumblinestudio.dev">kyle@plumblinestudio.dev</a></p><p>In the Roanoke area? <a href="/owners/#roanoke">We can meet in person.</a></p></div>
     <div><h2>Work</h2><ul><li><a href="/products/">Products</a></li><li><a href="/case-studies/">Proof</a></li><li><a href="/how-a-build-runs/">How a build runs</a></li><li><a href="/owners/">Custom software in Roanoke</a></li></ul></div>
-    <div><h2>Studio</h2><ul><li><a href="/about/">Meet Kyle</a></li><li><a href="/partners/">How we work</a></li><li><a href="/resources/">Resources</a></li><li><a href="/trust/">Trust</a></li></ul></div>
+    <div><h2>Studio</h2><ul><li><a href="/about/">Meet Kyle</a></li><li><a href="/partners/">How we work</a></li><li><a href="/resources/">Resources</a></li><li><a href="/resources/#answers">Straight answers</a></li><li><a href="/trust/">Trust</a></li></ul></div>
     <div><h2>Start</h2><ul><li><a href="https://orchestrator.plumblinestudio.dev/">The Orchestrator</a></li><li><a href="https://calendly.com/plumblinestudio/30min">Book 30 minutes</a></li><li><a href="https://clients.plumblinestudio.dev/">Client sign in</a></li></ul></div>
     <div><h2>Follow</h2><ul><li><a href="https://www.linkedin.com/company/plumbline-studio-roanoke/" target="_blank" rel="noopener" aria-label="Plumbline Studio on LinkedIn">LinkedIn</a></li><li><a href="https://www.facebook.com/plumblinestudio" target="_blank" rel="noopener" aria-label="Plumbline Studio on Facebook">Facebook</a></li><li><a href="https://www.instagram.com/plumblinestudio/" target="_blank" rel="noopener" aria-label="Plumbline Studio on Instagram">Instagram</a></li><li><a href="https://x.com/plumblinestudio" target="_blank" rel="noopener" aria-label="Plumbline Studio on X">X</a></li><li><a href="https://www.reddit.com/user/plumblinestudio/" target="_blank" rel="noopener" aria-label="Plumbline Studio on Reddit">Reddit</a></li></ul></div>
     <div class="foot-end"><span class="mode" role="group" aria-label="Look"><button type="button" data-t="dark" aria-pressed="true">Dark</button><button type="button" data-t="light" aria-pressed="false">Light</button></span><button type="button" class="quiet-btn" aria-pressed="false">Quiet Mode</button><a href="/trust/#privacy">Privacy</a><a href="/resources/feed.xml">RSS</a></div>

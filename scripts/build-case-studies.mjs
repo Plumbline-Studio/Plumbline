@@ -13,6 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { FOOT, LOOK, top } from './frame.mjs';
+import { picture } from './pictures.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const SITE = path.join(ROOT, 'storefront');
@@ -64,6 +65,7 @@ function validate(cs, file) {
   }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(cs.date)) fail(file, 'date must be YYYY-MM-DD');
   if (!/^[a-z0-9-]+$/.test(cs.slug)) fail(file, 'file name must be a lowercase slug');
+  if (cs.updated && !/^\d{4}-\d{2}-\d{2}$/.test(cs.updated)) fail(file, 'updated must be YYYY-MM-DD');
   if (cs.listing && !LISTINGS.includes(cs.listing)) fail(file, `listing must be ${LISTINGS.join(', ')}`);
   for (const k of ['card', 'also']) if (cs[k] !== undefined && !/^\d+(\.\d+)?$/.test(cs[k])) fail(file, `${k} must be a number (its place on the Proof index)`);
   if (cs.also && !cs.also_title) fail(file, 'also needs also_title');
@@ -72,13 +74,14 @@ function validate(cs, file) {
 // ---------- a small markdown renderer: the subset the contract allows ----------
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 // A screenshot figure. With a live URL it opens the real site in a new tab, and the caption says so.
+// The lead picture is the first thing on the page, so it is fetched first instead of waiting for a scroll.
 function shot(src, alt, cap, live, cls) {
   const host = live ? new URL(live).hostname.replace(/^www\./, '') : '';
   const href = live || src;
   const ext = live ? ' target="_blank" rel="noopener"' : '';
   const note = live ? `<a href="${live}"${ext}>Visit ${host}</a>` : '';
   const caption = [cap ? inline(cap) : '', note].filter(Boolean).join(' ');
-  return `<figure${cls ? ` class="${cls}"` : ''}><a class="shot" href="${href}"${ext}><img src="${src}" alt="${esc(alt)}" loading="lazy"></a>${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
+  return `<figure${cls ? ` class="${cls}"` : ''}><a class="shot" href="${href}"${ext}><img ${picture(src)} alt="${esc(alt)}"${cls === 'lead-shot' ? ' fetchpriority="high"' : ' loading="lazy"'}></a>${caption ? `<figcaption>${caption}</figcaption>` : ''}</figure>`;
 }
 
 function inline(s) {
@@ -124,7 +127,7 @@ function render(md, slug, lead) {
         for (const f of [file, file.replace(/\.pdf$/, '.jpg')]) {
           if (!fs.existsSync(path.join(ROOT, 'storefront', base, f))) throw new Error(`${slug}: missing ${base}${f}`);
         }
-        return `<a class="doc" href="${base}${file}"><span class="cover"><img src="${base}${file.replace(/\.pdf$/, '.jpg')}" alt="" loading="lazy"></span>`
+        return `<a class="doc" href="${base}${file}"><span class="cover"><img ${picture(base + file.replace(/\.pdf$/, '.jpg'))} alt="" loading="lazy"></span>`
           + `<span class="dbody"><b>${inline(title)}</b><span>${inline(purpose)}</span><span class="dmeta">${inline(meta)} · Open PDF</span></span></a>`;
       }).join(''));
     } else {
@@ -175,7 +178,7 @@ function render(md, slug, lead) {
     if ((m = /^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)(?:\s*->\s*(https:\/\/\S+))?$/.exec(t))) {
       flush();
       // The lead screenshot already shows this image at the top: hand it the caption and link, and don't repeat it here.
-      if (lead && lead.show && m[2] === lead.src) { lead.cap = m[3] || ''; lead.live = m[4] || lead.live; continue; }
+      if (lead && lead.show && m[2] === lead.src) { lead.cap = m[3] || ''; lead.alt = m[1]; lead.live = m[4] || lead.live; continue; }
       out.push(shot(m[2], m[1], m[3] || '', m[4]));
       continue;
     }
@@ -292,8 +295,8 @@ function casePage(cs) {
     .concat(cs.reaches ? [['Reaches', cs.reaches]] : []).concat([['Naming', signoff]]);
   const toc = [['the-story', 'The story']].concat([...html.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)].map((x) => [x[1], x[2].replace(/<[^>]+>/g, '')]));
   return `${head({ title: `${cs.search_title || cs.title} · Plumbline Studio`, description: cs.search_description || cs.summary, canonical: url, noindex: cs.visibility === 'unlisted', image: (cs.og || cs.thumb) ? ORIGIN + (cs.og || cs.thumb) : null, jsonld: { '@context': 'https://schema.org', '@graph': [
-    { '@type': 'Article', headline: cs.title, description: cs.summary, url, datePublished: cs.date, image: cs.thumb ? ORIGIN + cs.thumb : undefined,
-      author: { '@type': 'Person', name: 'Kyle Knight', url: ORIGIN + '/#kyle' }, publisher: ORG, about: clientLabel(cs) },
+    { '@type': 'Article', headline: cs.title, description: cs.search_description || cs.summary, url, mainEntityOfPage: url, datePublished: cs.date, dateModified: cs.updated || cs.date, image: cs.thumb ? ORIGIN + cs.thumb : undefined,
+      author: { '@type': 'Person', '@id': ORIGIN + '/#kyle', name: 'Kyle Knight', url: ORIGIN + '/about/' }, publisher: ORG, about: clientLabel(cs) },
     crumbs([['Home', ORIGIN + '/'], [home[0], ORIGIN + home[1]]].concat(cs.parent ? [[cs.parent.title, `${ORIGIN}/case-studies/${cs.parent.slug}/`]] : []).concat([[cs.title, url]])),
   ] } })}
 <main class="case">
@@ -313,7 +316,7 @@ ${lead.show ? '' : ctxArt(cs.art)}${hasPlain && hasTech ? `  <div class="switch"
     <button type="button" data-show="technical" aria-pressed="false">Technical</button>
   </div>` : ''}
 ${glance(cs)}
-${cs.quote ? '  ' + quoteBlock(cs.quote, cs.quote_by) + '\n' : ''}${lead.show ? '  ' + shot(lead.src, '', lead.cap, lead.live, 'lead-shot') : ''}
+${cs.quote ? '  ' + quoteBlock(cs.quote, cs.quote_by) + '\n' : ''}${lead.show ? '  ' + shot(lead.src, cs.thumb_alt || lead.alt || '', lead.cap, lead.live, 'lead-shot') : ''}
   <dl class="meta">${meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
   ${toc.length > 1 ? `<nav class="toc" aria-label="On this page"><span>On this page</span>${toc.map(([id, t]) => `<a href="#${id}">${esc(t)}</a>`).join('')}</nav>` : ''}
   <article class="body" id="the-story" data-current="plain">
@@ -371,7 +374,7 @@ function card(c, level = 2) {
   const href = `/case-studies/${c.slug}/`;
   const art = ART[c.key];
   const img = art ? proofImg(art[0], art[1] || c.thumb_alt, THUMB, '(max-width: 560px) 96px, 300px')
-    : c.thumb ? `<img src="${c.thumb}" alt="${esc(c.thumb_alt || '')}" loading="lazy">` : '';
+    : c.thumb ? `<img ${picture(c.thumb, '300px')} alt="${esc(c.thumb_alt || '')}" loading="lazy">` : '';
   return `    <li class="entry${img ? '' : ' no-art'}">
       <div class="entry-text">
         <h${level}><a href="${href}">${esc(c.title)}</a></h${level}>
@@ -419,7 +422,8 @@ function indexPage(pub) {
   const proof = cardsFor(pub.filter((cs) => listingOf(cs) === 'proof'));
   const method = cardsFor(pub.filter((cs) => listingOf(cs) === 'method'));
   const [first, ...rest] = proof;
-  return `${head({ title: 'Case studies: business tools built and handed over · Plumbline Studio', description: 'Each card is one wall a client hit, the tool I built for it, and the kind of client it was for.', canonical: `${ORIGIN}/case-studies/`, jsonld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: 'Proof', url: `${ORIGIN}/case-studies/`, publisher: ORG }, crumbs([['Home', ORIGIN + '/'], ['Case studies', `${ORIGIN}/case-studies/`]])] } })}
+  return `${head({ title: 'Custom business software case studies · Plumbline Studio', description: 'Real builds, from a customer approval portal at a fabricator to an online spec catalog: what was going wrong, what I built and what changed after.', canonical: `${ORIGIN}/case-studies/`, jsonld: { '@context': 'https://schema.org', '@graph': [{ '@type': 'CollectionPage', name: 'Custom business software case studies', url: `${ORIGIN}/case-studies/`, publisher: ORG,
+    mainEntity: { '@type': 'ItemList', itemListElement: proof.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.title, url: `${ORIGIN}/case-studies/${c.slug}/` })) } }, crumbs([['Home', ORIGIN + '/'], ['Case studies', `${ORIGIN}/case-studies/`]])] } })}
 <main class="proof-page">
 <div class="masthead night">
   <header class="hero wrap">
@@ -498,13 +502,15 @@ const outputs = new Map();
 outputs.set(path.join(OUT, 'index.html'), indexPage(pub));
 for (const cs of all) outputs.set(path.join(OUT, cs.slug, 'index.html'), casePage(cs));
 
+// The site map gives the day a page last changed, which is not the day the work landed.
+const changed = (cs) => cs.updated || cs.date;
 const sitemapFile = path.join(SITE, 'sitemap.xml');
 outputs.set(sitemapFile, replaceBlock(fs.readFileSync(sitemapFile, 'utf8'), 'case-studies',
-  [`  <url><loc>${ORIGIN}/case-studies/</loc></url>`].concat(pub.map((cs) => `  <url><loc>${ORIGIN}/case-studies/${cs.slug}/</loc><lastmod>${cs.date}</lastmod></url>`)).join('\n'), sitemapFile));
+  [`  <url><loc>${ORIGIN}/case-studies/</loc><lastmod>${pub.map(changed).sort().pop()}</lastmod></url>`].concat(pub.map((cs) => `  <url><loc>${ORIGIN}/case-studies/${cs.slug}/</loc><lastmod>${changed(cs)}</lastmod></url>`)).join('\n'), sitemapFile));
 
 const llmsFile = path.join(SITE, 'llms.txt');
 outputs.set(llmsFile, replaceBlock(fs.readFileSync(llmsFile, 'utf8'), 'case-studies',
-  ['## Case studies', '', `All case studies: ${ORIGIN}/case-studies/`].concat(pub.map((cs) => `- ${cs.title} (${clientLabel(cs)}): ${cs.summary} ${ORIGIN}/case-studies/${cs.slug}/. Markdown: ${ORIGIN}/content/case-studies/${cs.slug}.md`)).join('\n'), llmsFile));
+  ['## Case studies', '', `[All case studies](${ORIGIN}/case-studies/)`].concat(pub.map((cs) => `- [${cs.title}](${ORIGIN}/case-studies/${cs.slug}/) (${clientLabel(cs)}): ${cs.summary} [Markdown](${ORIGIN}/content/case-studies/${cs.slug}.md)`)).join('\n'), llmsFile));
 
 // The home page shows this case study in full above the fold, and its row of three shows client work only.
 const HOME_FEATURE = 'staff-platform-tools';

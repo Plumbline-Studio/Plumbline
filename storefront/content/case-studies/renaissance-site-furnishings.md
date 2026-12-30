@@ -1,12 +1,15 @@
 ---
 title: Spec Catalog: buyers pick from what the maker really makes
 summary: Buyers asked for things the shop does not make. Now 262 outdoor models sit in 13 groups, each with a spec sheet a buyer can print. A landscape architect can choose without a phone call.
+search_title: Online product catalog with printable spec sheets
+search_description: Buyers kept asking for things the shop doesn’t make. Now 262 outdoor models sit in 13 groups, each with a spec sheet, so an architect can choose without a call.
 client: A custom lighting and furniture maker
 client_name: Renaissance Contract Lighting & Furnishings
 signoff_by: Kyle Knight, studio decision (no written OK from the company)
 signoff_date: 2026-11-15
 visibility: public
 date: 2026-06-25
+updated: 2026-12-30
 role: Lead developer (in-house, as an employee)
 stack: Next.js · Sanity · pdf-lib
 reaches: Landscape architects, public agencies and dealers

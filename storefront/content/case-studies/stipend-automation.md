@@ -1,9 +1,12 @@
 ---
 title: Guided Workflow: a stipend check that runs itself
 summary: The process was written down, but someone had to chase every reply. Now the app sends each request, reminds every week, and tells the supervisor at two weeks.
+search_title: Automating a stipend check with reminders
+search_description: The process was written down, but someone chased every reply. Now the app sends each request, reminds every week and tells the supervisor at two weeks.
 client: A nonprofit
 visibility: public
 date: 2026-10-22
+updated: 2026-12-30
 role: Outside developer
 stack: Django · ADP · AWS S3
 reaches: Every employee with the stipend

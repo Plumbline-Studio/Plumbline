@@ -1,12 +1,15 @@
 ---
 title: One Record: a product sold under two brands is edited once
 summary: The same products were typed into two websites. Now each product is one record in the admin backend. Staff change it once, and both sites show it. 99.7% of old photos were matched to the right project.
+search_title: Ending double entry across two websites
+search_description: The same products were typed into two websites. Now each product is one record that staff change once, and both sites show it. How the content system was built.
 client: A custom lighting and furniture maker
 client_name: Renaissance Contract Lighting & Furnishings
 signoff_by: Kyle Knight, studio decision (no written OK from the company)
 signoff_date: 2026-11-15
 visibility: public
 date: 2026-08-21
+updated: 2026-12-30
 role: Lead developer (in-house, as an employee)
 stack: Sanity · TypeScript · Node scripts
 reaches: The company's own staff

@@ -1,9 +1,12 @@
 ---
 title: Safe Doc Drop: vendor bank papers no longer sit in email forever
 summary: Vendors sent bank papers to a portal with one shared password, and nothing was ever deleted. Now each vendor gets a link that works once. The papers are deleted 7 days after setup.
+search_title: Secure vendor document upload with one-time links
+search_description: Vendor bank papers used to sit behind one shared password. Now each vendor gets a link that works once, and the papers are deleted 7 days after setup.
 client: A nonprofit's finance team
 visibility: public
 date: 2026-11-05
+updated: 2026-12-30
 role: Outside developer
 stack: Django · AWS S3 + KMS
 reaches: New vendors and Accounts Payable

@@ -1,7 +1,10 @@
 ---
 title: How I run my one-person shop on a pocket recorder and AI
 summary: I meet a lot of people. Here is how nothing they say gets lost, and what the same setup could do for a leadership team.
+search_title: How a one-person business keeps meeting notes with AI
+meta: I meet a lot of people. How a pocket recorder and AI keep what they say from getting lost, what it costs, and what the same setup could do for a leadership team.
 date: 2026-12-01
+updated: 2026-12-30
 art: recorder
 visibility: public
 tags: [How I work, AI]

@@ -22,6 +22,18 @@
     else return;
     sync();
   });
+  // The booking window comes from Calendly. It is fetched at the first sign of a person (a touch, a key, a
+  // moving pointer, a scroll), not while the page draws. Until it is here, the link simply opens Calendly.
+  var signs = ['pointerdown', 'pointermove', 'touchstart', 'keydown', 'scroll'];
+  function booking() {
+    signs.forEach(function (s) { removeEventListener(s, booking); });
+    if (window.Calendly || !document.querySelector('a[onclick*="Calendly"]')) return;
+    var css = document.createElement('link'), js = document.createElement('script');
+    css.rel = 'stylesheet'; css.href = 'https://assets.calendly.com/assets/external/widget.css';
+    js.src = 'https://assets.calendly.com/assets/external/widget.js'; js.async = true;
+    document.head.appendChild(css); document.head.appendChild(js);
+  }
+  signs.forEach(function (s) { addEventListener(s, booking, { passive: true }); });
   // The menu on a phone closes with Escape.
   document.addEventListener('keydown', function (e) {
     var open = e.key === 'Escape' && document.querySelector('.top.open'); if (!open) return;

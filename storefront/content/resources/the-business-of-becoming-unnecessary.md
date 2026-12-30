@@ -7,6 +7,7 @@ home: Philosophy
 summary: A business should reward its owner for creating durable value, not for remaining indispensable. On ownership, automation, and building toward freedom.
 meta: Why business owners should build durable assets, reduce dependency, and use automation to reclaim their lives rather than simply increase productivity.
 date: 2026-12-07
+updated: 2026-12-30
 visibility: public
 featured: true
 tags: [Philosophy, Founder essay]
