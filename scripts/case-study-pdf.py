@@ -5,8 +5,8 @@ usage (from the plumbline-pdf-toolkit repo root, its requirements installed):
 
 Writes storefront/case-studies/<slug>/docs/<slug>-summary.pdf, its cover image (.jpg), and a
 contact sheet in /tmp for review. Only for case studies whose paperwork is ours to make (the
-client's own documents are redacted copies, not rebuilt). Uses the same anonymized text and
-blurred screenshots as the page, so it is as safe to publish as the page is.
+client's own documents are redacted copies, not rebuilt). Uses the same words and screenshots
+as the page, so it is as safe to publish as the page is.
 """
 import re
 import sys
@@ -111,7 +111,7 @@ def emit(doc, lines, slug):
             doc.h2(inline(t[3:]), keep_space=4.6 * inch if t == "## What it looks like" else 2.4 * inch); continue
         if t.startswith("### "):
             flush(); doc.h3(inline(t[4:])); continue
-        img = re.match(r'^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$', t)
+        img = re.match(r'^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)(?:\s*->\s*https://\S+)?$', t)
         if img:
             flush()
             path = SITE / img.group(2).lstrip("/")
@@ -138,10 +138,16 @@ def build(slug):
     out_dir.mkdir(parents=True, exist_ok=True)
     out = out_dir / f"{slug}-summary.pdf"
     when = fm["date"]
-    doc = BrandedDocument(out, brand="plumbline", title=fm["title"], running_head=f"Case study · {fm['client']}")
-    doc.cover(Cover(kicker="CASE STUDY", title=fm["title"], subtitle=fm["summary"],
-                    # One short credit line: a long title plus a lede and a byline overflows the cover.
-                    byline="" if len(fm["title"]) > 40 else f"{fm['client']} · Kyle Knight, Plumbline Studio · landed {when}"))
+    client = fm.get("client_name") or fm["client"]  # a named client goes by name, as on the page
+    doc = BrandedDocument(out, brand="plumbline", title=fm["title"], running_head=f"Case study · {client}")
+    # A cover holds a long title or a lede with a credit line, not both: past 40 characters the tool's
+    # name ("Smart Intake: ...") moves to the kicker and the title stands over the client's name alone.
+    long = len(fm["title"]) > 40
+    label = f"{client}, {fm['client'][0].lower()}{fm['client'][1:]}" if fm.get("client_name") else client
+    tool, _, rest = fm["title"].partition(": ") if long else ("", "", fm["title"])
+    kicker, title = (f"CASE STUDY · {tool.upper()}", rest[0].upper() + rest[1:]) if rest and tool else ("CASE STUDY", fm["title"])
+    doc.cover(Cover(kicker=kicker, title=title, subtitle=label if long else fm["summary"],
+                    byline="" if long else f"{client} · Kyle Knight, Plumbline Studio · landed {when}"))
     b = sections(body)
     doc.h1("The short version", kicker="FOR OWNERS")
     emit(doc, b["plain"], slug)
