@@ -1,23 +1,29 @@
 ---
 title: Smart Intake: the wrong work is turned away before it costs an hour
-summary: Wrong leads ate the week. Now the site has one door for each kind of work the shop wants. One short form asks only what is needed. The wrong work is turned away kindly.
-search_title: Quote request form that screens leads for a shop
-search_description: A custom metal and wood shop was losing its week to the wrong inquiries. Now one short form asks first, and work the shop doesn’t want is turned away kindly.
-client: A custom metal and wood shop
+summary: The right buyers had no clear way to find Christopher's work or ask for a job. Now his site has one door for each kind of work he wants. Each says what fits and what doesn't, and one short form starts a project.
+search_title: Quote request form for a custom shop: Iron Roots Custom
+search_description: Iron Roots Custom makes metal and wood pieces in Hardy, Virginia. Its site has a door for each kind of work and one short form to start a project. How it was built.
+client: A metal and wood shop in Hardy, Virginia
+client_name: Iron Roots Custom
+signoff_by: Christopher Mullen's okay, passed on by Kyle Knight
+signoff_date: 2027-01-01
 visibility: public
 date: 2026-10-02
-updated: 2026-12-30
+updated: 2027-01-01
 role: Builder and studio partner
 stack: Next.js · Supabase · Google Drive
 reaches: The owner, and buyers looking for custom work
 order: 1
 thumb: /case-studies/maker-storefront/img/home.jpg
-thumb_alt: The shop's home page: "Wood and iron, made by hand," with three pieces of selected work. Names blurred.
+thumb_alt: The Iron Roots Custom home page: "Wood and iron, made by hand," over a photo of Christopher Mullen at the anvil, with three pieces of selected work.
+thumb_link: https://ironrootscustom.com/
 tags: [Next.js, Storefront, Intake]
 card: 3
 solutions_line: This is [Smart Intake](/products/#intake) on the Products page.
-source: Facts from the project repo, its pull requests, the Linear project and the blueprint, checked November 15, 2026. "Unknown" means none of them shows it. Screenshots are of the live site, with the owner's name, the shop's name and logo, and the town blurred.
+source: Facts from the project repo, its pull requests, the blueprint and the live site, checked January 1, 2027. Screenshots are of the live site that day.
 ---
+
+See it live: [ironrootscustom.com](https://ironrootscustom.com/)
 
 ::: plain
 
@@ -27,18 +33,18 @@ source: Facts from the project repo, its pull requests, the Linear project and t
 
 ### Before
 
-A skilled maker with a body of finished work, and no clear way for the right buyers to find it or to ask for a job. A review in August named the problem: the people who needed his work could not see it.
+Christopher Mullen had a body of finished work in wood and iron, and no clear way for the right buyers to find it or to ask for a job.
 
 ### After
 
-The site has three doors, one for each kind of work the shop wants: trade fabrication, hearth and architectural metalwork, and outdoor cooking. Each door says plainly what comes through it and what doesn't. One intake asks what a buyer wants made and how to reach them, nothing more required. A portfolio shows 43 finished pieces, each with its own page, and any piece can start a project.
+The Iron Roots site has four doors, one for each kind of work the shop wants: furniture, hearth and architectural metalwork, outdoor cooking, and trade fabrication. Each door says plainly what comes through it and what doesn't. One short form asks what a buyer wants made and how to reach them. Everything else on it is optional. The work is sorted into seven groups, each piece has its own page, and any piece can start a project.
 
 :::
 
 ## What the client got
 
-- A site that turns away the wrong work before it costs him an hour.
-- No published prices or lead times, on purpose. Every job is quoted after a design review.
+- A site that says up front which work fits the shop and which doesn't.
+- A price and timeline quoted for each project, after Christopher has worked out the design, instead of a number on a page.
 - A structured record of every inquiry, with photos and files filed for him.
 - One referral ask after each inquiry, and nothing pushy.
 
@@ -48,11 +54,11 @@ The site has three doors, one for each kind of work the shop wants: trade fabric
 
 ## What I built
 
-- A Next.js storefront with three offer doors over one qualifying intake. Every screen has to answer one of three questions: what work belongs here, what proof makes this buyer trust the maker, and what lets us decide quickly whether the job is worth his time. That is why there is no About page and no services grid.
-- An intake that writes a structured project record to the shop's own database. Every table has row-level security forced on with no public policies; all reads go through the server.
+- A Next.js storefront with four offer doors over one qualifying intake. Every screen has to answer one of three questions: what work belongs here, what proof makes this buyer trust the maker, and what lets us decide quickly whether the job is a good fit. That is why there is no About page and no services grid.
+- An intake that writes a structured project record to the shop's own database. Customer records are closed to the public, and only the server can read them.
 - File uploads relayed through the app into the shop's Google Drive, so a buyer's photos never sit in a public bucket.
-- Passwordless email sign-in, so a buyer and the maker can both see the same project. Customer emails go out only when the maker chooses to send one.
-- A 43-piece portfolio with a page per piece, and a "start a project from this piece" path.
+- Passwordless email sign-in, so a buyer and the maker can both see the same project.
+- A page for every piece, each with a "start a project from this piece" path.
 - Structured business data and an `llms.txt`, so search engines and AI assistants can read what the shop does and doesn't do.
 - Guards that fail the build rather than ship a mistake, like a placeholder contact address on an indexable site.
 - A pull-request gate that runs typecheck, lint, tests and build, plus weekly dependency updates.
@@ -67,45 +73,30 @@ The site has three doors, one for each kind of work the shop wants: trade fabric
 ## By the numbers
 
 ::: facts
-- 43 | finished pieces, one page each
-- 3 | offer doors over one intake
-- 163 | tests in the repo
-- 48 | pull requests
-- 0 | published prices or lead times, by design
-- Unknown | inquiries since launch
-:::
-
-::: note
-This is a pilot, and the blueprint below says so honestly: the site is live, but the proof that it brings in work week after week is still open. The brand work was parked by choice so the site could carry the engagement first.
+- 4 | offer doors over one intake
+- 7 | groups of work, one page per piece
+- 388 | tests in the repo
+- 74 | pull requests merged
 :::
 
 :::
+
+## What isn't proven yet
+
+The site is live on Christopher's own domain and working. It opened in October 2026, so it is too new to show how much work it brings in, and this page doesn't claim a result. What it shows is what was built and how it works.
 
 ## The blueprint
 
-After the first version went up, the owner and I agreed in writing what "done" would mean: a short list of conditions, each one either true or not. This is that list as of November 15, 2026. What is still open is shown as open, and what was set aside on purpose is shown as parked. Agreed October 12, 2026.
+After the first version went up, I wrote down what "done" would mean: a short list of conditions, each one either true or not. Dated October 12, 2026, and checked again January 1, 2027. This is the part of the list about the site itself. Conditions about the shop's own business, and some upkeep items, are left out.
 
 ::: blueprint
-- met | Nov 1, 2026 | The site carries one intake path and one referral ask. |
-- met | Oct 6, 2026 | A portfolio of the owner's work is live, one page per piece. | 43 pieces.
-- met | Oct 26, 2026 | One buyer type is chosen for the first outreach push. | Interior designers and custom home builders nearby.
-- met | Oct 26, 2026 | A first list of 10 named targets for that buyer type. | Drafts only. Nothing has been sent.
-- met | Oct 6, 2026 | An architecture note lists every layer and connection, who owns it, and where its secret is kept. |
+- met | Oct 6, 2026 | A portfolio of Christopher's work is live, one page per piece. | 43 pieces that day. The catalog has grown since.
+- met | Oct 6, 2026 | An architecture note lists every layer and connection, and who owns it. |
 - met | Oct 8, 2026 | A README a newcomer can run from, and a handoff note kept current. |
+- met | Nov 1, 2026 | The site carries one intake path and one referral ask. |
 - met | Nov 1, 2026 | Every pull request runs typecheck, lint, tests and build, and posts the result. |
-- open | | A site in the chosen brand is live on a domain the owner controls. | The site is live on his domain; the brand it waits for is parked.
-- open | | The pilot's terms are written down: what I earn, and when. |
-- open | | A test inquiry reaches the owner the same day and lands in the shared record, with no one relaying it. |
-- open | | Local and AI-search discoverability is verified, ending with a cold search that finds the shop. | The structured data is live. A cold search on November 5 did not find the shop yet.
-- open | | Four weeks in a row each bring at least one new inquiry through the site. |
-- open | | A preview for every pull request, production changes only by merge, and a rollback tried once. |
-- open | | Uptime checks, error tracking and automated dependency updates. | Dependency updates run weekly. The rest is open.
-- open | | Clean: no dead branches, no stray TODOs, no secrets in code. |
-- parked | Oct 13, 2026 | At least 15 hand-drawn marks are photographed and filed. | The brand track was parked so the site could carry the engagement.
-- parked | Oct 13, 2026 | Three brand systems are assembled from those sketches. |
-- parked | Oct 13, 2026 | The owner picks one in a sit-down and gets the final files. |
-- parked | Oct 13, 2026 | The brand is locked as a versioned brand file with a guide. |
-- parked | Nov 4, 2026 | A per-inquiry Trade Sheet with a PDF export, styled the way the owner chooses. | Parked to put leads first.
+- met | Dec 28, 2026 | A test inquiry reaches Christopher the same day and lands in the shared record, with no one relaying it. | Tested December 19.
+- open | | The site brings in new inquiries week after week. | Too new to say.
 :::
 
 Ruled out before the build:
@@ -113,27 +104,25 @@ Ruled out before the build:
 - An online shop, inventory or a fixed pricing engine.
 - A public lead-time calculator.
 - Large CRM automation.
-- A finished brand system as a dependency for the site.
-- Marketing one product line the owner asked never to market.
 
 ## What it looks like
 
-![The home page](/case-studies/maker-storefront/img/home.jpg "The home page: the work first, and two ways in.")
+![The Iron Roots Custom home page](/case-studies/maker-storefront/img/home.jpg "The home page: the work first, then the ways in.") -> https://ironrootscustom.com/
 
-![One of the three offer doors](/case-studies/maker-storefront/img/trade.jpg "An offer door says what comes through it, and what doesn't.")
+![The hearth and architectural metalwork door](/case-studies/maker-storefront/img/hearth.jpg "One of the four doors: who it's for, a way to start, and the work.")
 
-![The portfolio](/case-studies/maker-storefront/img/work.jpg "The portfolio: 43 finished pieces, filtered by kind.")
+![The catalog, sorted into groups](/case-studies/maker-storefront/img/what-we-make.jpg "The catalog: seven groups, each piece on its own page.")
 
-![One piece's page](/case-studies/maker-storefront/img/piece.jpg "Each piece has its own page and can start a project.")
+![The page for the tree fire screen](/case-studies/maker-storefront/img/piece.jpg "Each piece has its own page and can start a project.")
 
-![The intake](/case-studies/maker-storefront/img/inquire.jpg "The intake: two things required, the rest helpful if you have it.")
+![The project form](/case-studies/maker-storefront/img/start-a-project.jpg "The form: what you'd like made and how to reach you. The rest helps if you have it.")
 
-![The home page on a phone](/case-studies/maker-storefront/img/phone-home.jpg "The same page on a phone.")
+![The home page on a phone](/case-studies/maker-storefront/img/phone-home.jpg "The same home page on a phone.")
 
 ## The paperwork
 
 This case study as a branded summary, to keep or pass along.
 
 ::: docs
-- Case study summary | maker-storefront-summary.pdf | Both versions of this page, the blueprint and the screenshots, as one document to share. | Nov 2026 · 8 pages
+- Case study summary | maker-storefront-summary.pdf | Both versions of this page, the blueprint and the screenshots, as one document to share. | Jan 2027 · 7 pages
 :::

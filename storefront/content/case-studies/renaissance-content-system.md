@@ -9,7 +9,7 @@ signoff_by: Kyle Knight, studio decision (no written OK from the company)
 signoff_date: 2026-11-15
 visibility: public
 date: 2026-08-21
-updated: 2026-12-30
+updated: 2027-01-01
 role: Lead developer (in-house, as an employee)
 stack: Sanity · TypeScript · Node scripts
 reaches: The company's own staff
@@ -21,6 +21,8 @@ card: 9
 solutions_line: This is [One Record](/products/#one-record) on the Products page.
 source: Facts from the content schemas, migration scripts and design notes in the renaissance-hospitality repo (now owned by the company), checked November 15, 2026. The diagram is drawn from the schema files. Screenshots of the Studio itself are to come; it sits behind the company's login.
 ---
+
+See the two sites it feeds: [rclfinc.com](https://www.rclfinc.com/) (hospitality) and [rclfsitefurnishings.com](https://www.rclfsitefurnishings.com/) (site furnishings)
 
 ::: plain
 

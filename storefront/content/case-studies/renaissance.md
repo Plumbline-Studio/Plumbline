@@ -9,7 +9,7 @@ signoff_by: Kyle Knight, studio decision (no written OK from the company)
 signoff_date: 2026-11-15
 visibility: public
 date: 2026-08-21
-updated: 2026-12-30
+updated: 2027-01-01
 role: Lead developer (in-house, as an employee)
 stack: Next.js · Sanity · Vercel
 reaches: Hotel and restaurant designers, landscape architects, public agencies, and the company's own staff
@@ -21,6 +21,8 @@ tags: [Next.js, Sanity, Catalog, Content system]
 solutions_line: Each part is one tool on the [Products page](/products/).
 source: Facts from the two website repos (now owned by the company), their live sites and my design notes, checked November 15, 2026. "Unknown" means none of them shows it. Product pages shown; pages naming the client's customers are left out.
 ---
+
+See them live: [rclfinc.com](https://www.rclfinc.com/) (hospitality) and [rclfsitefurnishings.com](https://www.rclfsitefurnishings.com/) (site furnishings)
 
 ::: plain
 

@@ -9,7 +9,7 @@ signoff_by: Kyle Knight, studio decision (no written OK from the company)
 signoff_date: 2026-11-15
 visibility: public
 date: 2026-08-21
-updated: 2026-12-30
+updated: 2027-01-01
 role: Lead developer (in-house, as an employee)
 stack: Next.js · Sanity · Vercel
 reaches: Hotel, restaurant and hospitality designers
@@ -22,6 +22,8 @@ card: 5
 solutions_line: This is the [Role Playbook](/products/#playbook) on the Products page.
 source: Facts from the renaissance-hospitality repo (now owned by the company), its handoff notes and the live site, checked November 15, 2026. "Unknown" means none of them shows it.
 ---
+
+See it live: [rclfinc.com](https://www.rclfinc.com/)
 
 ::: plain
 

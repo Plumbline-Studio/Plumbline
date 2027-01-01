@@ -9,7 +9,7 @@ signoff_by: Kyle Knight, studio decision (no written OK from the company)
 signoff_date: 2026-11-15
 visibility: public
 date: 2026-06-25
-updated: 2026-12-30
+updated: 2027-01-01
 role: Lead developer (in-house, as an employee)
 stack: Next.js · Sanity · pdf-lib
 reaches: Landscape architects, public agencies and dealers
@@ -22,6 +22,8 @@ card: 2
 solutions_line: This is the [Spec Catalog](/products/#catalog) on the Products page.
 source: Facts from the renaissance-site-furnishings repo (now owned by the company), the shared content schemas and the live site, checked November 15, 2026. "Unknown" means none of them shows it.
 ---
+
+See it live: [rclfsitefurnishings.com](https://www.rclfsitefurnishings.com/)
 
 ::: plain
 
