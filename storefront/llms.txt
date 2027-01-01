@@ -8,6 +8,7 @@ The first step is free: the Plumbline Orchestrator asks a few questions, maps wh
 
 - [Tools and prices](https://plumblinestudio.dev/products/): twelve custom builds, each with its starting price
 - [Custom business software in Roanoke](https://plumblinestudio.dev/owners/): for owners who want to hire Plumbline directly
+- [Customer portals for custom manufacturers](https://plumblinestudio.dev/manufacturers/): one sample order from the customer’s side and the shop’s, how J2 Systems kept its own tracker, and the price
 - [How a build runs](https://plumblinestudio.dev/how-a-build-runs/): nine steps from the first call to handover
 - [Case studies](https://plumblinestudio.dev/case-studies/): real builds, with what changed and what is still open
 - [For consultants and agencies](https://plumblinestudio.dev/partners/): white-label, co-branded or working beside your team
@@ -110,6 +111,8 @@ Answers for owner operators who want to automate (all of them: https://plumbline
   column, and a worked example: https://plumblinestudio.dev/answers/did-the-job-make-money/
 - Should I buy software, build it with AI, or pay someone? Where each one works and who looks after it
   in six months: https://plumblinestudio.dev/answers/buy-software-or-build-it/
+- Should I buy a customer portal or have one built? What to try by hand first, when shop software is enough, and when to build:
+  https://plumblinestudio.dev/answers/buy-or-build-a-customer-portal/
 
 ## The Orchestrator (start here, free)
 
