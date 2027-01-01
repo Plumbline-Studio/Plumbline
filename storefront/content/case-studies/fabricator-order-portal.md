@@ -12,7 +12,7 @@ quote_short: Kyle helped us map out our process and built an interface where cus
 quote_by: Mark Hollingshead, Owner and Head of Sales and Marketing, J2 Systems
 visibility: public
 date: 2026-09-09
-updated: 2026-12-30
+updated: 2027-01-01
 role: Builder (sole developer)
 stack: Static site · Vercel functions · Google Sheets + Drive · SendGrid
 reaches: The fabricator's customers and production team
@@ -24,8 +24,8 @@ tags: [Customer portal, Google Sheets, AppSheet]
 card: 1
 solutions_line: This is the [Approvals Portal](/products/#approvals) on the Products page.
 also: 6
-also_title: One Truth: 39 of 39 jobs kept their date
-also_summary: Due dates follow one rule now. I rewired 171 cells on the live tracker. All 39 open jobs kept their date to the day.
+also_title: One Truth: 39 jobs kept their date to the day
+also_summary: Due dates follow one rule now. I rewired 171 cells on the live tracker. 39 jobs kept their due dates to the day. Jobs nobody had confirmed now show no date until the customer confirms.
 also_thumb: /case-studies/fabricator-order-portal/img/design-tracker.jpg
 also_thumb_alt: The tracker gains new columns and keeps every old one. Sample data.
 source: Facts from the project repo, its pull requests, the Linear project and the blueprint, checked November 16, 2026. "Unknown" means none of them shows it. Screenshots show the real portal page with a fake order. J2 Systems agreed to be named on December 10, 2026; their phone and email stay blurred.
@@ -49,7 +49,7 @@ Each customer gets a private link to their own order. They see where it stands, 
 
 ## Also on this job: One Truth
 
-Due dates follow one rule now. I rewired 171 cells on the live tracker. All 39 open jobs kept their date to the day. This is [One Truth](/products/#one-truth) on the Products page.
+Due dates follow one rule now. I rewired 171 cells on the live tracker. 39 jobs kept their due dates to the day. Jobs nobody had confirmed now show no date until the customer confirms. This is [One Truth](/products/#one-truth) on the Products page.
 
 ## What the client got
 
@@ -57,7 +57,7 @@ Due dates follow one rule now. I rewired 171 cells on the live tracker. All 39 o
 - No new system for the team. They keep working in the tracker they already use; the portal reads from it and writes back to it.
 - One link per order, no passwords, and no customer ever sees another customer's order.
 - Reminders that go out on their own, and every customer change logged where the team can see it.
-- The switch made safely: every job's existing due date stayed exactly where it was.
+- The switch made safely: 39 jobs kept their due dates to the day. Jobs nobody had confirmed now show no date until the customer confirms.
 
 :::
 
@@ -65,7 +65,7 @@ Due dates follow one rule now. I rewired 171 cells on the live tracker. All 39 o
 
 ## What I built
 
-- **One rule for due dates (the re-anchor).** The tracker's `Due` formula moved from the deposit date to a new `Confirmation Complete` anchor. 171 cells were rewritten on the live tracker by script, after a backup, and checked against it: 39 of 39 open jobs kept their due date to the day. A dry-run tool now catches any new row that arrives on the old formula.
+- **One rule for due dates (the re-anchor).** The tracker's `Due` formula moved from the deposit date to a new `Confirmation Complete` anchor. 171 cells were rewritten on the live tracker by script, after a backup, and checked against it: 39 jobs kept their due dates to the day, and jobs nobody had confirmed now show no date until the customer confirms. A dry-run tool now catches any new row that arrives on the old formula.
 - **A portal with no database of its own.** A static page plus Vercel serverless functions in Node. The client's Google Sheet, behind their AppSheet app, stays the system of record. The portal reads it and writes single cells back through the Sheets API.
 - **Private links without accounts.** Each order link carries an HMAC token. A wrong token gets a bare 404, so a probe can't tell "no such order" from "wrong link".
 - **An allow-list, not a copy.** The order response is built field by field from an allow-list, so a new internal column on the tracker can never reach a customer by default.
@@ -85,7 +85,7 @@ Due dates follow one rule now. I rewired 171 cells on the live tracker. All 39 o
 
 ::: facts
 - 171 | tracker cells re-anchored on the live sheet
-- 39 / 39 | open jobs kept their due date to the day
+- 39 | jobs kept their due dates to the day; unconfirmed jobs show no date yet
 - ~326 | automated tests
 - 99 | pull requests merged
 - ~50 | open orders on the tracker when measured (Sept 21, 2026)
@@ -93,7 +93,7 @@ Due dates follow one rule now. I rewired 171 cells on the live tracker. All 39 o
 :::
 
 ::: note
-The client's team made the app-side changes in their own AppSheet app and granted read-only access to their Drive. Rollout is careful by design: the portal went live against the real tracker in a review period, with mail going to the client's own reviewers before customers. Since November 3, named customers have received their own order's mail directly. The owner has walked the whole flow and signed off. The shop is keeping the review period on a little longer by its own choice.
+The tracker is an AppSheet app the client's team built and still runs. I added the portal's fields and the invite button to it, and the client granted read-only access to their Drive. Rollout is careful by design: the portal went live against the real tracker in a review period, with mail going to the client's own reviewers before customers. Since November 3, named customers have received their own order's mail directly. The owner has walked the whole flow and signed off. The shop is keeping the review period on a little longer by its own choice.
 :::
 
 :::
