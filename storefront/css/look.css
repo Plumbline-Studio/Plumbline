@@ -591,22 +591,28 @@ pre { overflow-x: auto; margin-block: 0 1.4em; padding: 18px 20px; border: 1px s
 .mode { display: inline-flex; gap: 18px; }
 .mode button[aria-pressed="true"], .quiet-btn[aria-pressed="true"] { color: var(--ink); box-shadow: inset 0 -1px 0 var(--mark); }
 
-/* ---------- custom manufacturers: one order from both sides, and the two drawings ----------
-   The sample order is drawn in paper colors in both looks, because it stands for real screens. */
+/* ---------- custom manufacturers: J2's real screens ---------- */
+.real { margin-top: 40px; }
+.hero > .real { max-width: none; }
+.masthead:has(.real)::before { display: none; }
+.masthead:has(.real) .hero { padding-block: clamp(40px, 5vw, 64px); }
+.real a { display: block; }
+.real img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+.real figcaption { margin-top: 14px; color: var(--soft); font-size: .95rem; }
+@media (max-width: 720px) { .real img { max-width: 420px; } .real.after { display: none; } }
+
+/* ---------- the sample order, now only on the portal cost answer ---------- */
 .order { --o-ink: #1d2b33; --o-soft: #52626b; --o-line: #d9e1e4; --o-navy: #1f3a4b; --o-new: #e3f0d8; --o-newink: #2f5a1a; margin-top: 40px; }
 .hero > .order { max-width: none; }
 .masthead:has(.order)::before { display: none; }
 .masthead:has(.order) .hero { padding-block: clamp(40px, 5vw, 64px); }
 .order-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 28px; margin-bottom: 20px; }
 .order-top h2 { font-size: 1.5rem; }
-.order-mid .ar { color: var(--gold); }
-.order .switch { margin: 0; }
 .order-pair { display: grid; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr); align-items: stretch; }
 .order-mid { align-self: center; justify-self: center; }
 .screen { display: flex; flex-direction: column; overflow: hidden; border-radius: 14px; background: #fff; color: var(--o-ink); font-size: 1rem; line-height: 1.45; }
 .screen-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 14px; padding: 13px 22px; background: var(--o-navy); color: #fff; font-size: .93rem; }
 .screen-h b { font-weight: 600; }
-.shop .screen-h { background: #e9eef0; color: var(--o-ink); }
 .screen-b { flex: 1; padding: 20px 22px 22px; }
 .screen-b > p { margin: 0 0 12px; }
 .screen-b .po { font-size: 1.5rem; font-weight: 500; line-height: 1.2; }
@@ -614,48 +620,16 @@ pre { overflow-x: auto; margin-block: 0 1.4em; padding: 18px 20px; border: 1px s
 .screen dl > div { display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 11fr); gap: 2px 16px; padding: 10px 0; border-top: 1px solid var(--o-line); }
 .screen dt { color: var(--o-soft); }
 .screen dd { font-weight: 600; }
-.screen dd small { display: block; margin-top: 2px; color: var(--o-newink); font-size: .84rem; font-weight: 600; }
 .screen dl > div.new { margin-inline: -10px; padding-inline: 10px; border-radius: 8px; background: var(--o-new); }
 .screen .blank { color: var(--o-soft); font-weight: 400; }
-.screen .field { padding: 9px 12px; border: 1px solid #8fa0a8; border-radius: 8px; font-weight: 500; }
-.screen .press { display: inline-flex; align-items: center; min-height: 46px; margin-top: 16px; padding: 0 20px; border: 0; border-radius: 9px; background: #3f7a25; color: #fff; font-weight: 600; cursor: pointer; }
-.screen .press:hover { background: #34661e; }
 .screen :focus-visible { outline-color: var(--o-navy); }
-.screen .said { margin: 16px 0 0; color: var(--o-newink); font-weight: 600; }
 .mail { margin-top: 14px; padding: 14px 16px; border: 1px solid var(--o-line); border-radius: 10px; font-size: .95rem; }
 .mail p { margin: 0 0 4px; }
 .order-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; margin-top: 14px; color: var(--soft); font-size: .95rem; }
 .order-foot p { margin: 0; }
-.again { min-height: 44px; padding: 0; border: 0; background: none; color: var(--gold); font-weight: 500; text-decoration: underline; text-underline-offset: .22em; cursor: pointer; }
-.order[data-act="confirm"] .in-ship, .order[data-act="ship"] .in-confirm, .order[data-done="no"] .then, .order[data-done="yes"] .first { display: none !important; }
 
 .drawing { margin-top: 30px; padding: clamp(20px, 2.6vw, 34px); border: 1px solid var(--line); border-radius: var(--round); background: var(--pane); }
 .drawing > figcaption { margin: 0 0 20px; color: var(--mark); font-size: .95rem; font-weight: 500; }
-.box { padding: 18px 18px 20px; border: 1px solid var(--edge); border-radius: 12px; background: var(--solid); font-size: .96rem; line-height: 1.45; text-align: center; }
-.box b { display: block; margin-bottom: 5px; font: 500 1.16rem/1.3 var(--say); }
-.box span { display: block; color: var(--soft); }
-.box .by { margin-top: 8px; color: var(--mark); font-size: .88rem; }
-.box.hand { border: 1.5px solid var(--stop); }
-.box.hand b, .box.hand em { color: var(--stop); font-style: normal; }
-.box.out { border-style: dashed; background: none; }
-.box.key { border: 1.5px solid var(--gold); }
-.arr { color: var(--soft); font-size: .9rem; line-height: 1.35; text-align: center; }
-.ar { display: block; margin: 0 auto 4px; color: var(--gold); }
-.ar.left { transform: rotate(180deg); }
-.ar.down { margin-block: 8px 12px; transform: rotate(90deg); }
-.ar.up { margin-block: 8px 12px; transform: rotate(-90deg); }
-.was { display: grid; grid-template-columns: minmax(0, 10fr) 30px minmax(0, 11fr) 30px minmax(0, 10fr) minmax(90px, 6fr) minmax(0, 9fr); gap: 0 8px; align-items: center; }
-.was .stopped .ar, .was .by-hand .ar { color: var(--stop); }
-.turn { display: none; }
-.zone { margin: 0 0 12px; color: var(--dim); font-size: .88rem; }
-.zone.line { margin: 6px 0 14px; padding-top: 12px; border-top: 1.5px dashed var(--mark); }
-.now-top { display: grid; grid-template-columns: minmax(0, 8fr) minmax(90px, 4fr) minmax(0, 12fr) minmax(40px, 2fr) minmax(0, 8fr); gap: 0 8px; align-items: center; }
-.now-mid, .now-low { display: grid; grid-template-columns: minmax(0, 8fr) minmax(90px, 4fr) minmax(0, 6fr) minmax(0, 6fr) minmax(40px, 2fr) minmax(0, 8fr); gap: 0 8px; }
-.now-mid { padding-block: 10px 4px; }
-.now-mid .down { grid-column: 3; }
-.now-mid .up { grid-column: 4; }
-.now-mid .mailup { grid-column: 6; }
-.now-low .box { grid-column: 3 / 7; }
 .half { max-width: 46em; }
 .half h2 + p { margin-top: 16px; }
 .half p { color: var(--soft); }
@@ -697,16 +671,7 @@ pre { overflow-x: auto; margin-block: 0 1.4em; padding: 18px 20px; border: 1px s
 }
 @media (max-width: 860px) {
   .order-pair { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .order-mid .ar, .was .ar, .now-top .ar { margin-block: 8px 12px; transform: rotate(90deg); }
-  .was .ar.left { transform: rotate(-90deg); }
   .screen-h, .screen-b { padding-inline: 18px; }
-  .was, .now-top, .now-mid, .now-low { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-  .now-mid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .now-mid .down { grid-column: 1; }
-  .now-mid .up { grid-column: 2; }
-  .now-low .box { grid-column: 1; }
-  .now-top .inbox, .now-top .gap, .now-mid .mailup { display: none; }
-  .turn { display: block; margin-top: 8px; }
 }
 @media (max-width: 899px) {
   /* A phone would have to blur what is under the bar again on every step of a scroll. At nine tenths solid, plain plum looks the same. */

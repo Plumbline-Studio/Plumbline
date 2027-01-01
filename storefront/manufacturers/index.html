@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Customer portals for custom manufacturers · Plumbline Studio</title>
-<meta name="description" content="Customers confirm order details on a private page, and the answers go back into the tracker your shop already uses. See one order from both sides at J2 Systems.">
+<meta name="description" content="Customers confirm order details on a private page, and the answers go back into the tracker your shop already uses. See the real screens at J2 Systems.">
 <link rel="canonical" href="https://plumblinestudio.dev/manufacturers/">
 <meta property="og:title" content="Customer portals for custom manufacturers · Plumbline Studio">
-<meta property="og:description" content="Customers confirm order details on a private page, and the answers go back into the tracker your shop already uses. See one order from both sides at J2 Systems.">
+<meta property="og:description" content="Customers confirm order details on a private page, and the answers go back into the tracker your shop already uses. See the real screens at J2 Systems.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://plumblinestudio.dev/manufacturers/">
 <meta property="og:image" content="https://plumblinestudio.dev/og/plumbline-studio.jpg">
@@ -26,7 +26,7 @@
    "@type": "Service",
    "name": "Customer portals for custom manufacturers",
    "serviceType": "Customer portal",
-   "description": "Customers confirm order details on a private page, and the answers go back into the tracker your shop already uses. See one order from both sides at J2 Systems.",
+   "description": "Customers confirm order details on a private page, and the answers go back into the tracker your shop already uses. See the real screens at J2 Systems.",
    "provider": {
     "@type": "ProfessionalService",
     "@id": "https://plumblinestudio.dev/#studio",
@@ -36,7 +36,7 @@
    "areaServed": "United States",
    "audience": {
     "@type": "BusinessAudience",
-    "audienceType": "Custom manufacturers: architectural metalwork, cabinetry, lighting and furnishings, signs and fabrication"
+    "audienceType": "Custom manufacturers"
    },
    "offers": {
     "@type": "Offer",
@@ -68,22 +68,6 @@
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "How many things need a yes, whether it writes back to your system, and how many emails it sends. Changes later are $100 an hour, and there’s no monthly fee to me."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "What if they change their mind after confirming?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Shipping details stay open. Anything else goes through the shop as a change."
-     }
-    },
-    {
-     "@type": "Question",
-     "name": "Could I buy this instead?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Sometimes, and some shop software already has it."
      }
     }
    ]
@@ -129,133 +113,31 @@
   <p class="kicker">Customer portals for custom manufacturers</p>
   <h1>Your shop already has a system. Let’s make it work together.</h1>
   <p class="lede">Give customers a place to confirm order details and see what happens next. Their answers go back into the tools your team already uses.</p>
-  <div class="btns"><a class="cta btn" href="https://calendly.com/plumblinestudio/30min" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/plumblinestudio/30min'});return false;}">Book a free 30-minute call</a><a class="cta ghost btn" href="#order">See how J2 does it</a></div>
+  <div class="btns"><a class="cta btn" href="https://calendly.com/plumblinestudio/30min" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/plumblinestudio/30min'});return false;}">Book a free 30-minute call</a></div>
   <span class="subcta">Usually $6,000 to $12,000. Half to start, half when it’s done.</span>
 
-  <section class="order" id="order" data-act="confirm" data-done="yes" aria-labelledby="order-h">
-    <div class="order-top">
-      <h2 id="order-h">One order. Two perspectives.</h2>
-      <div class="switch" role="group" aria-label="Choose what the customer does" data-live hidden><button type="button" data-pick="confirm" aria-pressed="true">Confirm the order</button><button type="button" data-pick="ship" aria-pressed="false">Change the shipping address</button></div>
-    </div>
-    <div class="order-pair">
-      <div class="screen customer">
-        <div class="screen-h"><b>What the customer sees</b><span>Customer portal</span></div>
-        <div class="screen-b">
-          <p class="po">PO-1042</p>
-          <dl class="in-confirm">
-            <div><dt>Colors, sizes and quantities</dt><dd>Checked</dd></div>
-            <div><dt>Shop drawings and submittal</dt><dd>Not needed</dd></div>
-            <div><dt>Lead time</dt><dd>6 weeks</dd></div>
-            <div class="first"><dt>Estimated ship</dt><dd>Set on confirmation</dd></div>
-            <div class="then new"><dt>Estimated ship</dt><dd>December 29, 2026</dd></div>
-          </dl>
-          <dl class="in-ship">
-            <div><dt>Estimated ship</dt><dd>December 29, 2026</dd></div>
-            <div class="first"><dt>Shipping to</dt><dd>100 Example Street, Anytown, UT 84000</dd></div>
-            <div class="first"><dt>New address</dt><dd class="field">250 Example Street, Anytown, UT 84000</dd></div>
-            <div class="then new"><dt>Shipping to</dt><dd>250 Example Street, Anytown, UT 84000</dd></div>
-          </dl>
-          <button type="button" class="press in-confirm first" data-live hidden>Confirm order details</button>
-          <button type="button" class="press in-ship first" data-live hidden>Save &amp; confirm</button>
-          <p class="said in-confirm then">Order confirmed</p>
-          <p class="said in-ship then">Address saved</p>
-        </div>
-      </div>
-      <div class="order-mid"><svg class="ar right" viewBox="0 0 32 16" width="32" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8h27"/><path d="M23 3l6 5-6 5"/></svg></div>
-      <div class="screen shop">
-        <div class="screen-h"><b>What the shop sees</b><span>J2’s AppSheet tracker, sample view</span></div>
-        <div class="screen-b">
-          <p class="po">PO-1042</p>
-          <dl>
-            <div><dt>Lead Time</dt><dd>6 weeks</dd></div>
-            <div class="in-confirm first"><dt>Confirmation Complete</dt><dd class="blank">Blank</dd></div>
-            <div class="in-confirm first"><dt>Due</dt><dd class="blank">Blank, waiting on the customer</dd></div>
-            <div class="in-confirm then new"><dt>Confirmation Complete</dt><dd>11/17/2026<small>From the customer</small></dd></div>
-            <div class="in-confirm then new"><dt>Due</dt><dd>12/29/2026<small>Six weeks from the yes</small></dd></div>
-            <div class="in-ship"><dt>Due</dt><dd>12/29/2026</dd></div>
-            <div class="in-ship first"><dt>Confirmed Ship To Address</dt><dd>100 Example Street, Anytown, UT 84000</dd></div>
-            <div class="in-ship then new"><dt>Confirmed Ship To Address</dt><dd>250 Example Street, Anytown, UT 84000<small>From the customer</small></dd></div>
-          </dl>
-          <div class="mail in-ship then"><p><b>Email to production</b></p><p>Was: 100 Example Street, Anytown, UT 84000</p><p>Now: 250 Example Street, Anytown, UT 84000</p></div>
-        </div>
-      </div>
-    </div>
-    <div class="order-foot"><p>A made-up order. J2’s tracker shows an answer the next time it syncs.</p><p role="status"></p><button type="button" class="again then" data-live hidden>Start over</button></div>
-  </section>
+  <figure class="real" id="order">
+    <a href="/case-studies/fabricator-order-portal/#what-it-looks-like"><picture><source media="(max-width: 720px)" srcset="/case-studies/fabricator-order-portal/img/phone-top.webp" width="600" height="1166"><img src="/case-studies/fabricator-order-portal/img/waiting-top.webp" width="1400" height="1056" alt="J2’s customer portal, open on one order: its lead time, its dates and where it stands" fetchpriority="high"></picture></a>
+    <figcaption>J2 Systems’ real portal, with a made-up order.</figcaption>
+  </figure>
 </header>
 </div>
 
 <div class="wrap">
-<section id="before">
-  <div class="half">
-    <h2>Where does the information get lost?</h2>
-    <p>J2 Systems built its own production tracker in Google AppSheet. The team retyped order details from QuickBooks, and customers had to call to find out where their jobs stood.</p>
-  </div>
-  <figure class="drawing">
-<figcaption>Before the portal</figcaption>
-<div class="was">
-<div class="box"><b>QuickBooks</b><span>Estimate, invoice, deposit</span></div>
-<div class="arr by-hand"><svg class="ar right" viewBox="0 0 32 16" width="32" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8h27" stroke-dasharray="5 4"/><path d="M23 3l6 5-6 5"/></svg></div>
-<div class="box hand"><b>Manual re-entry</b><span>Customer, job, dates, lead time, ship-to</span><span><em>Typed a second time, by hand</em></span></div>
-<div class="arr"><svg class="ar right" viewBox="0 0 32 16" width="32" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8h27"/><path d="M23 3l6 5-6 5"/></svg></div>
-<div class="box"><b>AppSheet tracker</b><span>Runs the shop</span><span>Internal only</span></div>
-<div class="arr stopped"><svg class="ar left" viewBox="0 0 32 16" width="32" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8h27" stroke-dasharray="5 4"/><path d="M23 3l6 5-6 5"/></svg>Phone, email and a PDF form</div>
-<div class="box out"><b>Customer</b><span>Can’t see the order</span><span>Calls to ask</span></div>
-</div>
-</figure>
-</section>
-
 <section id="today">
   <div class="half">
     <h2>J2 kept the app it built</h2>
-    <p>Plumbline extended it and connected it to a private customer portal. The team sends the invitation from the job record. When the customer confirms, the tracker records it and the lead time starts.</p>
+    <p>J2 Systems built its own production tracker in Google AppSheet. Plumbline extended it and connected it to a private customer portal. When the customer confirms, the tracker records it and the lead time starts.</p>
   </div>
-  <figure class="drawing">
-<figcaption>How it works today</figcaption>
-<p class="zone">Inside J2</p>
-<div class="now-top">
-<div class="box"><b>Estimate PDF</b><span>The shop’s own quote</span></div>
-<div class="arr"><svg class="ar right" viewBox="0 0 32 16" width="32" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8h27"/><path d="M23 3l6 5-6 5"/></svg>Fills empty boxes, so there’s less to retype</div>
-<div class="box key"><b>AppSheet tracker</b><span>Still the one place J2 looks</span><span class="by">Built by J2. Plumbline added fields and an invite button.</span></div>
-<div class="gap"></div>
-<div class="box inbox"><b>Production’s inbox</b><span>Old and new value of every change</span></div>
-</div>
-<div class="now-mid">
-<div class="arr down"><svg class="ar down" viewBox="0 0 32 16" width="32" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8h27"/><path d="M23 3l6 5-6 5"/></svg>Dates, status, documents</div>
-<div class="arr up"><svg class="ar up" viewBox="0 0 32 16" width="32" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8h27"/><path d="M23 3l6 5-6 5"/></svg>The customer’s answers</div>
-<div class="arr mailup"><svg class="ar up" viewBox="0 0 32 16" width="32" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8h27"/><path d="M23 3l6 5-6 5"/></svg>Changes</div>
-</div>
-<p class="zone line">What the customer can open: their own order</p>
-<div class="now-low">
-<div class="box"><b>Customer portal</b><span>Confirm the order, change shipping details, see the date</span><span class="by">Built by Plumbline</span></div>
-</div>
-<p class="turn arr"><svg class="ar down" viewBox="0 0 32 16" width="32" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M1 8h27"/><path d="M23 3l6 5-6 5"/></svg>Changes also go to production’s inbox, old value beside new</p>
-</figure>
+  <figure class="real after">
+    <a href="/case-studies/fabricator-order-portal/#what-it-looks-like"><img src="/case-studies/fabricator-order-portal/img/confirmed-top.webp" width="1400" height="604" alt="The same order after the customer confirms: 44 days of lead time remaining and an estimated ship date of December 29, 2026" loading="lazy"></a>
+    <figcaption>The same order, once the customer confirms.</figcaption>
+  </figure>
 </section>
 
 <section id="j2">
-  <div class="sec-h">
-    <h2>What changed for J2</h2>
-  </div>
-  <div class="sec-b">
     <figure class="testimonial pull"><blockquote><p>In the past our customers were often in the dark about their project status, timeline and next steps after placing an order. We reached out to Plumbline to help us provide our customers a new level of transparency.</p></blockquote><figcaption>Mark Hollingshead, Owner and Head of Sales and Marketing, J2 Systems</figcaption></figure>
-    <p>A blank due date now means one thing: waiting on the customer. Reminders go out until they finish, then stop.</p>
-    <p class="links-row"><a href="/case-studies/fabricator-order-portal/">See J2’s real screens</a><a href="https://ironrootscustom.com/">Related work: Iron Roots Custom</a></p>
-  </div>
-</section>
-
-<section id="yours">
-  <div class="sec-h">
-    <h2>What could we connect in your shop?</h2>
-  </div>
-  <div class="sec-b">
-    <div class="rows">
-      <div><div class="lab">Architectural metalwork</div><p>Field dimensions and shop drawings</p></div>
-      <div><div class="lab">Custom cabinetry</div><p>Finish samples and door selections</p></div>
-      <div><div class="lab">Lighting and furnishings</div><p>Specifications and production releases</p></div>
-      <div><div class="lab">Signs and fabrication</div><p>Proofs and installation details</p></div>
-    </div>
-  </div>
+    <p class="links-row"><a href="/case-studies/fabricator-order-portal/">Read the J2 case study</a><a href="https://ironrootscustom.com/">Related work: Iron Roots Custom</a></p>
 </section>
 
 <section id="faq">
@@ -265,18 +147,8 @@
   <div class="sec-b">
     <div class="qa">
       <details><summary>Does my customer need an account?</summary><p>No. At J2, each order has its own private link and no password.</p></details>
-      <details><summary>What moves the price?</summary><p>How many things need a yes, whether it writes back to your system, and how many emails it sends. Changes later are $100 an hour, and there’s no monthly fee to me. <a href="/answers/customer-approval-portal-cost/">What a portal costs, with two sample jobs</a></p></details>
-      <details><summary>What if they change their mind after confirming?</summary><p>Shipping details stay open. Anything else goes through the shop as a change.</p></details>
-      <details><summary>Could I buy this instead?</summary><p>Sometimes, and some shop software already has it. <a href="/answers/buy-or-build-a-customer-portal/">When to buy, when to build, and how to try it by hand first</a></p></details>
+      <details><summary>What moves the price?</summary><p>How many things need a yes, whether it writes back to your system, and how many emails it sends. Changes later are $100 an hour, and there’s no monthly fee to me.</p></details>
     </div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="action">
-    <h2>Bring me the order that’s stuck</h2>
-    <p class="muted">We’ll trace where the information stops and what it would take to get that order moving again.</p>
-    <div class="btns"><a class="cta btn" href="https://calendly.com/plumblinestudio/30min" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/plumblinestudio/30min'});return false;}">Book a free 30-minute call</a></div>
   </div>
 </section>
 
@@ -296,6 +168,5 @@
 
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a95101c74d0f4101aeef196ecb64de1e"}'></script><!-- End Cloudflare Web Analytics -->
 
-<script src="/js/order.js" defer></script>
 </body>
 </html>
