@@ -113,6 +113,8 @@ Answers for owner operators who want to automate (all of them: https://plumbline
   in six months: https://plumblinestudio.dev/answers/buy-software-or-build-it/
 - Should I buy a customer portal or have one built? What to try by hand first, when shop software is enough, and when to build:
   https://plumblinestudio.dev/answers/buy-or-build-a-customer-portal/
+- How much does a customer approval portal cost? Usually $6,000 to $12,000 from Plumbline Studio; what moves it, what other builders publish, and when renting is enough:
+  https://plumblinestudio.dev/answers/customer-approval-portal-cost/
 
 ## The Orchestrator (start here, free)
 

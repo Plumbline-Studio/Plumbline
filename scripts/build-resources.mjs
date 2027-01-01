@@ -300,6 +300,7 @@ const ANSWERS = [
   ['what-to-automate-first', 'What should I automate first in my business?', 'Four questions to score the work on your plate, and the rule to write before you touch any software.'],
   ['buy-software-or-build-it', 'Should I buy software, build it with AI, or pay someone?', 'Where each one works, and who looks after it in six months.'],
   ['buy-or-build-a-customer-portal', 'Should I buy a customer portal or have one built?', 'What to try by hand first, when shop software is enough, and when to build.'],
+  ['customer-approval-portal-cost', 'How much does a customer approval portal cost?', 'Two sample jobs, what other builders publish, and when renting software is enough.'],
   ['did-the-job-make-money', 'How do I know if a job made what I quoted?', 'Five lines per job, a column for approved changes, and a worked example.'],
   ['keep-old-revisions-off-the-shop-floor', 'How do I keep old revisions off the shop floor?', 'How to recall paper after a change, and when paper stops being enough.'],
 ];
