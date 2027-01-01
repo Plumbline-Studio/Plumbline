@@ -660,6 +660,19 @@ pre { overflow-x: auto; margin-block: 0 1.4em; padding: 18px 20px; border: 1px s
 .half h2 + p { margin-top: 16px; }
 .half p { color: var(--soft); }
 
+/* ---------- what a portal costs: published build prices on one scale, $0 to $80,000 ---------- */
+.order-pair.uneven { align-items: start; }
+.span { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr) 178px; gap: 6px 26px; align-items: center; padding: 16px 0; border-top: 1px solid var(--line); }
+.span p { margin: 0; }
+.span-who b, .span-who span { display: block; }
+.span-who span { color: var(--soft); font-size: .92rem; }
+.span-bar { position: relative; height: 14px; border-radius: 7px; background: var(--line); }
+.span-bar i { position: absolute; top: 0; bottom: 0; border-radius: 7px; background: var(--edge); }
+.span.mine .span-bar i { background: var(--gold); }
+.span.mine .span-sum { color: var(--gold); }
+.span-sum { font-weight: 600; text-align: right; white-space: nowrap; }
+.read { margin-top: 16px; }
+
 /* ---------- smaller screens ---------- */
 @media (max-width: 1000px) {
   section:has(> .sec-h), .local, .who, .feat, .for-grid, .who-why, .ask, .vow:has(> .vow-text), .entry, .entry.no-art { grid-template-columns: minmax(0, 1fr); }
@@ -724,6 +737,8 @@ pre { overflow-x: auto; margin-block: 0 1.4em; padding: 18px 20px; border: 1px s
   .me h2 { align-self: start; }
   .clock-row, .ledger-rows > div, .terms.ruled > div, .who .terms > div, dl.glance > div, .rows > div, .years li, .defs { grid-template-columns: minmax(0, 1fr); }
   .rows p { grid-column: 1; }
+  .span { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .span-sum { text-align: left; }
   .rows > div > p:only-of-type { grid-row: auto; }
   .defs dd { margin-bottom: 10px; }
   .journey > li > *:not(h3) { margin-left: 0; }
