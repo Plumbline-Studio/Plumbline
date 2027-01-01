@@ -8,7 +8,7 @@ The first step is free: the Plumbline Orchestrator asks a few questions, maps wh
 
 - [Tools and prices](https://plumblinestudio.dev/products/): twelve custom builds, each with its starting price
 - [Custom business software in Roanoke](https://plumblinestudio.dev/owners/): for owners who want to hire Plumbline directly
-- [Customer portals for custom manufacturers](https://plumblinestudio.dev/manufacturers/): one sample order from the customer’s side and the shop’s, how J2 Systems kept its own tracker, and the price
+- [Customer portals for custom manufacturers](https://plumblinestudio.dev/manufacturers/): J2 Systems’ real screens, how it kept its own tracker, and the price
 - [How a build runs](https://plumblinestudio.dev/how-a-build-runs/): nine steps from the first call to handover
 - [Case studies](https://plumblinestudio.dev/case-studies/): real builds, with what changed and what is still open
 - [For consultants and agencies](https://plumblinestudio.dev/partners/): white-label, co-branded or working beside your team
